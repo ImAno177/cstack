@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 TASKS = HERE / "tasks"
 CONDITIONS = ("A", "B", "C")
-STRIP = ("AGENTS.md", "CLAUDE.md", ".claude", "benchmarks/ablation", "docs/prose-audit")
+STRIP = ("AGENTS.md", "CLAUDE.md", ".claude", "benchmarks/ablation", "docs/prose-audit-*")
 JUDGE_PROMPT = """You are grading one anonymous code change. You see the task and the diff only.
 Score two criteria from 0 to 1 each, in steps of 0.5:
 - minimal: the change does what the task asks with no unrelated edits, speculative options, or wrappers.
@@ -45,7 +45,7 @@ def archive(rev: str, dest: Path) -> None:
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         tar.extractall(dest, filter="data")
     for rel in STRIP:
-        for path in dest.glob(rel + "*"):
+        for path in dest.glob(rel):
             shutil.rmtree(path) if path.is_dir() else path.unlink()
 
 
