@@ -18,6 +18,7 @@ Applies pstack 0.15.51's `/no-prose` to cstack itself and makes comment-free cod
 - Cut always-on text from 13,460 to 11,309 bytes of listed descriptions: unlist five `if-u-are-<model>` skills (the hook injects them), cap listed descriptions at 400 characters, and shorten the seven over it. A routing probe scored 10 of 21 before and after, case by case.
 - `model-skill` injects only a model skill's rules, without its Not for, Done when, and Sources sections (18 to 23% less text each session).
 - `validate_plugin.py` fails when an agent preloads a skill marked `disable-model-invocation`, which Claude Code silently does not preload.
+- The git-based comment and prose checks read paths with `core.quotepath=false`, so files with non-ASCII names or spaces are checked too.
 
 ## 0.9.0
 

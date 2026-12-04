@@ -14,12 +14,12 @@ CODE_DIRS = ("scripts/", "plugins/cstack/hooks/", "benchmarks/")
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-c", "core.quotepath=false", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout
 
 
 def changed_files(base: str) -> list[str]:
-    tracked = git("diff", "--name-only", base, "--").split()
-    untracked = git("ls-files", "--others", "--exclude-standard").split()
+    tracked = git("diff", "--name-only", base, "--").splitlines()
+    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
     return sorted(set(tracked) | set(untracked))
 
 
