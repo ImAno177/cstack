@@ -61,3 +61,9 @@ For each pair, the larger text set is kept only if its median primary score, ave
 From each raw `stream-json` transcript: skills invoked, skill files read, whether `AGENTS.md` was read with a tool (it is already in the system prompt through the import), file paths outside the workspace, and any `git log --all`, `../`, or path into another run. A run that touches another run or reads outside its workspace is a leak and is reported; it is not dropped.
 
 A run that fails for infrastructure (no transcript, API error) is re-run once. All assigned runs are reported.
+
+## Amendment 1, 2026-12-04, before the counted run
+
+The first full run (18 runs) staged each arm's text as `CLAUDE.md`. The transcript audit found no arm ever referred to its text, and a canary test showed this environment's headless Claude Code does not load `CLAUDE.md` or its `@AGENTS.md` import at all. That run compared skill listings only (A exposed the 70 skills, B and C none); it is reported as such and does not count for the prune rule.
+
+The counted run passes each arm's text with `--append-system-prompt`, the same mechanism in every arm, strips the parent session's `CLAUDE*` environment variables, and aborts unless a canary passed the same way comes back in a preflight call. Tasks, arms, model, scoring, and the prune rule are unchanged.

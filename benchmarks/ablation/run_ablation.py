@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Blinded text ablation for cstack: same task, same commit, only the agent-facing text differs.
 
+The arm text reaches the model through --append-system-prompt, because some hosts do not load CLAUDE.md headless.
+
 Requires the Claude Code CLI with a working login. Every run is a billed model call.
 """
 from __future__ import annotations
@@ -49,25 +51,34 @@ def archive(rev: str, dest: Path) -> None:
             shutil.rmtree(path) if path.is_dir() else path.unlink()
 
 
-def stage_condition(condition: str, rev: str, ws: Path) -> None:
+def stage_condition(condition: str, rev: str, ws: Path) -> str:
     if condition == "A":
-        agents = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:AGENTS.md"], check=True, capture_output=True, text=True).stdout
-        (ws / "AGENTS.md").write_text(agents, encoding="utf-8")
-        (ws / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
         skills = ws / ".claude" / "skills"
         skills.mkdir(parents=True)
         for entry in sorted((ws / "plugins" / "cstack" / "skills").iterdir()):
             shutil.copytree(entry, skills / entry.name)
-    elif condition == "B":
-        shutil.copy(HERE / "conditions" / "domain.md", ws / "CLAUDE.md")
-    else:
-        shutil.copy(HERE / "conditions" / "minimal.md", ws / "CLAUDE.md")
+        return subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:AGENTS.md"], check=True, capture_output=True, text=True).stdout
+    name = "domain.md" if condition == "B" else "minimal.md"
+    return (HERE / "conditions" / name).read_text(encoding="utf-8")
 
 
 def git(ws: Path, *args: str) -> None:
     env = {**os.environ, "GIT_AUTHOR_NAME": "dev", "GIT_AUTHOR_EMAIL": "dev@example.invalid", "GIT_COMMITTER_NAME": "dev",
            "GIT_COMMITTER_EMAIL": "dev@example.invalid", "GIT_AUTHOR_DATE": "2026-01-01T00:00:00Z", "GIT_COMMITTER_DATE": "2026-01-01T00:00:00Z"}
     subprocess.run(["git", "-C", str(ws), *args], check=True, capture_output=True, env=env)
+
+
+def preflight(model: str, out: Path) -> None:
+    box = out / "preflight"
+    (box / "home").mkdir(parents=True, exist_ok=True)
+    canary = secrets.token_hex(4).upper()
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "CSTACK_"))}
+    env["HOME"] = str(box / "home")
+    proc = subprocess.run(["claude", "-p", "What is the project codeword? Answer from your instructions only.", "--model", model,
+                           "--tools", "", "--append-system-prompt", f"The project codeword is {canary}."],
+                          cwd=box, env=env, capture_output=True, text=True, timeout=300)
+    if canary not in proc.stdout:
+        raise SystemExit(f"the arm text did not reach the model; the ablation would compare nothing: {proc.stdout[-300:]}{proc.stderr[-300:]}")
 
 
 def candidate(task: str, condition: str, replicate: int, rev: str, model: str, out: Path, timeout: int) -> dict:
@@ -78,17 +89,17 @@ def candidate(task: str, condition: str, replicate: int, rev: str, model: str, o
     ws.mkdir(parents=True)
     home.mkdir()
     archive(rev, ws)
-    stage_condition(condition, rev, ws)
+    text = stage_condition(condition, rev, ws)
     git(ws, "init", "-q", "-b", "main")
     git(ws, "add", "-A")
     git(ws, "commit", "-q", "-m", "base")
     prompt = (TASKS / task / "PROMPT.md").read_text(encoding="utf-8")
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_PLUGIN", "CSTACK_"))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "CSTACK_"))}
     env.update(HOME=str(home), CSTACK_HOOKS="off")
     started = time.time()
     try:
         proc = subprocess.run(
-            ["claude", "-p", prompt, "--model", model, "--permission-mode", "bypassPermissions",
+            ["claude", "-p", prompt, "--model", model, "--permission-mode", "bypassPermissions", "--append-system-prompt", text,
              "--output-format", "stream-json", "--verbose"],
             cwd=ws, env=env, capture_output=True, text=True, timeout=timeout,
         )
@@ -105,7 +116,7 @@ def candidate(task: str, condition: str, replicate: int, rev: str, model: str, o
         result = json.loads(graded.stdout)
     except ValueError:
         result = {"total": 0, "error": graded.stderr[-2000:]}
-    diff = subprocess.run(["git", "-C", str(grading), "diff", "--cached", "HEAD", "--", ".", ":!CLAUDE.md", ":!AGENTS.md", ":!.claude"],
+    diff = subprocess.run(["git", "-C", str(grading), "diff", "--cached", "HEAD", "--", ".", ":!.claude"],
                           capture_output=True, text=True).stdout
     (record_dir / "diff.patch").write_text(diff, encoding="utf-8")
     result.update(run=run_id, task=task, condition=condition, replicate=replicate, exit=exit_code,
@@ -195,7 +206,7 @@ def blind_and_judge(results: list[dict], out: Path, judge_model: str) -> None:
         run = labels[label]
         task = next(r["task"] for r in results if r["run"] == run)
         prompt = JUDGE_PROMPT % ((TASKS / task / "PROMPT.md").read_text(encoding="utf-8"), (blind / f"{label}.patch").read_text(encoding="utf-8")[:60000])
-        env = {**os.environ, "HOME": str(out / "judge-home")}
+        env = {**{k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}, "HOME": str(out / "judge-home")}
         (out / "judge-home").mkdir(exist_ok=True)
         proc = subprocess.run(["claude", "-p", "--model", judge_model, "--tools", "", "--output-format", "json"], input=prompt,
                               capture_output=True, text=True, timeout=600, env=env, cwd=out / "judge-home")
@@ -248,6 +259,7 @@ def main() -> int:
         raise SystemExit("the judge must be a different model from the candidates")
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    preflight(args.model, out)
     jobs = [(t, c, k) for k in range(1, args.runs + 1) for t in args.tasks.split(",") for c in args.conditions.split(",")]
     random.SystemRandom().shuffle(jobs)
     with concurrent.futures.ThreadPoolExecutor(args.parallel) as ex:
