@@ -74,9 +74,21 @@ function appendLog(name, record) {
   fs.appendFileSync(path.join(dir, name), JSON.stringify({ ts: new Date().toISOString(), ...record }) + '\n');
 }
 
+const codeExt = /\.(c|cc|cpp|cs|cjs|cts|dart|ex|exs|go|gradle|h|hpp|java|js|jsx|kt|kts|lua|m|mjs|mts|php|ps1|py|rb|rs|scala|sh|svelte|swift|ts|tsx|vue|zig)$/i;
+
+function projectDir(input) {
+  return process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
+}
+
+function inProject(file, input) {
+  const root = path.resolve(projectDir(input));
+  const rel = path.relative(root, path.resolve(root, file));
+  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+}
+
 function shellCommand(input) {
   const ti = input.tool_input || {};
   return String(ti.command || ti.cmd || '');
 }
 
-module.exports = { pluginRoot, dataDir, run, sessionState, writeJson, readJson, appendLog, shellCommand };
+module.exports = { pluginRoot, dataDir, run, sessionState, writeJson, readJson, appendLog, shellCommand, codeExt, projectDir, inProject };

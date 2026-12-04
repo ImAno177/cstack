@@ -2,7 +2,7 @@
   "version": 1,
   "plugins": {
     "cstack": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "components": {
         "skills": [
           {
@@ -23,11 +23,11 @@
           },
           {
             "name": "blast-radius",
-            "description": "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it is safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you do not trust. Not for a general quality review of the change (use `change-review`), a whole-repository audit (use `repo-audit`), or a threat model and secrets review (use `security-audit`)."
+            "description": "Find what a change could break outside its diff before it ships, and prove the one fact that makes it safe by running real code. Use for \"what could this break\" or a small diff you do not trust. Not for a quality review of the change (`change-review`), a whole-repo audit (`repo-audit`), or threats and secrets (`security-audit`)."
           },
           {
             "name": "change-review",
-            "description": "Review a diff, commit, branch, or pull request before merge. Quality review of one change (uncommitted work, a commit, a branch or a PR): is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", or \"is this over-engineered\". Not for a whole repository (use `repo-audit`), a threat model or secrets sweep (use `security-audit`), or running code to prove what a small change breaks elsewhere (use `blast-radius`); for adversarial, run-proven findings use `interrogate`."
+            "description": "Review one change (uncommitted work, a commit, a branch, or a PR) before merge: correctness, safety, load, untested risk, speed, and lines that are not needed, reading the connected code. Use for \"review this\", \"review my PR\", or \"is this over-engineered\". Not for a whole repo (`repo-audit`), threats or secrets (`security-audit`), or proving what it breaks elsewhere (`blast-radius`)."
           },
           {
             "name": "conventional-commit",
@@ -116,6 +116,14 @@
           {
             "name": "md-docs",
             "description": "Manages project documentation: CLAUDE.md, AGENTS.md, README.md, CONTRIBUTING.md, DOCS.md. Use when asked to update, create, or init these context files. Not for general markdown editing or sentence-level prose style; use `technical-writing`."
+          },
+          {
+            "name": "no-comments",
+            "description": "Sweep a diff or named files for code comments, delete them, and turn the intent they carried into names, types, extracted functions, or tests. Use for /no-comments. Comments added during a session are already flagged by cstack's comment-guard hook; this skill clears an existing branch or files."
+          },
+          {
+            "name": "no-prose",
+            "description": "Audit agent-facing text (AGENTS.md, CLAUDE.md, skills, rules, prompts, architecture docs), replace every rule a machine can check with a test, lint, type, or hook, and prune the remaining text by a pre-registered blinded ablation. Use for /no-prose. cstack's prose-guard hook points here when an agent grows agent-facing text."
           },
           {
             "name": "pin-rule",
@@ -231,11 +239,11 @@
           },
           {
             "name": "repo-audit",
-            "description": "Quality audit of a whole repo or folder: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", or \"what can I delete\". Not for one diff, commit or PR (use `change-review`), a dedicated threat model or secrets review (use `security-audit`), or proving by running code what a small change breaks elsewhere (use `blast-radius`)."
+            "description": "Audit a whole repo or folder: bugs, security holes, load failures, untested risky code, slow paths, and what to delete, merge, or split, as one ranked report that changes nothing. Use for \"audit this codebase\" or \"what can I delete\". Not for one diff or PR (`change-review`), a threat model or secrets (`security-audit`), or what a change breaks elsewhere (`blast-radius`)."
           },
           {
             "name": "security-audit",
-            "description": "Security review of a repository or change - threat model, secrets, dependencies, authentication and authorization, injection, and unsafe data handling - where every finding comes with proof and a fix. Use for \"security audit\", \"is this safe\", threat modeling, pre-release security checks, or reviewing auth, input handling, or secrets. Not for a general quality audit of the whole repository (use `repo-audit`), a correctness and quality review of one diff or PR (use `change-review`), or proving what a small change breaks elsewhere (use `blast-radius`)."
+            "description": "Security review of a repository or change: threat model, secrets, dependencies, authentication and authorization, injection, and unsafe data handling, each finding with proof and a fix. Use for \"is this safe\", threat modeling, or pre-release checks. Not for a general quality audit (`repo-audit`), one diff's quality (`change-review`), or what a change breaks elsewhere (`blast-radius`)."
           },
           {
             "name": "sharpen",
@@ -279,11 +287,11 @@
           },
           {
             "name": "webapp-testing",
-            "description": "Host-neutral browser QA that proves a web app works the way a user would: start the app, drive flows in a real browser with Playwright using role and label locators, assert what the user sees and what the system stored, and keep screenshots, console errors, and failed requests as rerunnable evidence. Use for QA of a web UI, reproducing a browser bug, writing or fixing Playwright tests, or verifying a frontend change. Not for a reusable project harness; use create-verification-skill."
+            "description": "Prove a web app works the way a user would: drive its flows in a real browser with Playwright, assert what the user sees and what was stored, and keep screenshots, console errors, and failed requests as evidence. Use for web UI QA, reproducing a browser bug, or Playwright tests. Not for a reusable project harness; use create-verification-skill."
           },
           {
             "name": "why",
-            "description": "Investigate why code or a design has its current shape - design rationale, tradeoffs, regressions, postmortems, or data-backed thresholds - by querying every available evidence source (git history and PRs, issue tracker, docs, chat, observability, error tracking, analytics) in parallel and returning a cited read that separates facts from inference. Use for \"why does X work this way\" or \"why did we pick Y\". Not for what code does at runtime (use `how`) or for what a change would break (use `blast-radius`)."
+            "description": "Find why code or a design has its current shape (rationale, tradeoffs, regressions, thresholds) from git history, PRs, issues, docs, chat, and telemetry, citing sources and separating fact from inference. Use for \"why does X work this way\" or \"why did we pick Y\". Not for what code does at runtime (`how`) or what a change would break (`blast-radius`)."
           }
         ],
         "hooks": [
@@ -293,7 +301,7 @@
           },
           {
             "name": "PostToolUse",
-            "description": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|apply_patch, SubagentHandback, Skill|Read"
+            "description": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|apply_patch, Bash|PowerShell|Write|Edit|MultiEdit|apply_patch, SubagentHandback, Skill|Read"
           },
           {
             "name": "PostToolUseFailure",
@@ -327,7 +335,7 @@
       }
     },
     "cstack-harness": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "components": {
         "skills": [
           {
@@ -370,7 +378,7 @@
       }
     },
     "cstack-research": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "components": {
         "skills": [
           {
@@ -395,7 +403,7 @@
           },
           {
             "name": "write-kaggle-benchmarks",
-            "description": "Write, push, run, publish, and manage Kaggle Benchmark tasks using the kaggle CLI and the kaggle-benchmarks Python SDK. Use when the user wants to create or push a benchmark task (optionally with attached Kaggle datasets), run benchmarks against LLM models, check task/run status, stream or fetch execution logs, download results and source notebooks, publish a task to make it public, or troubleshoot benchmark workflows."
+            "description": "Write, push, run, publish, and manage Kaggle Benchmark tasks with the kaggle CLI and the kaggle-benchmarks SDK: create tasks with datasets, run them against models, check status and logs, fetch results, and troubleshoot. Use for any Kaggle Benchmarks workflow."
           }
         ]
       }

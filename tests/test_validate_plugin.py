@@ -81,6 +81,16 @@ class MarketplaceTests(unittest.TestCase):
         self.assertIn("description over 1024", errors)
         self.assertIn("skills/<name>/SKILL.md", errors)
 
+    def test_agent_cannot_preload_an_unlisted_skill(self):
+        skill(self.root, self.names[0], "hidden", extra="disable-model-invocation: true\n")
+        agents = self.root / "plugins" / self.names[0] / "agents"
+        agents.mkdir()
+        (agents / "probe.md").write_text("---\nname: probe\ndescription: Probe.\nskills:\n  - alpha\n  - hidden\n---\nBody.\n", encoding="utf-8")
+        self.build()
+        errors = run("validate_plugin.py", self.root).stderr
+        self.assertIn("agent probe.md preloads hidden, which sets disable-model-invocation", errors)
+        self.assertNotIn("preloads alpha", errors)
+
     def test_plugin_folder_missing_from_catalog_is_rejected(self):
         skill(self.root, "stray", "delta")
         self.build()

@@ -1,6 +1,7 @@
 ---
 name: if-u-are-gpt-6-1-sol
 description: Load once at the start of non-trivial work when your harness names you as GPT-6.1 Sol (gpt-6.1-sol). Applies OpenAI's GPT-6 family guidance to this model. Not for any other model.
+disable-model-invocation: true
 ---
 
 # If you are GPT-6.1 Sol

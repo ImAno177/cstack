@@ -63,8 +63,12 @@ def validate_plugin_dir(root: Path, plugin: str, errors: list[str], seen: dict[s
         if not meta.get("name") or not meta.get("description"):
             errors.append(f"agent needs name and description: {agent}")
         for skill in meta.get("skills") or []:
-            if not (base / "skills" / skill / "SKILL.md").is_file():
+            target = base / "skills" / skill / "SKILL.md"
+            if not target.is_file():
                 errors.append(f"agent {agent.name} preloads a skill outside its plugin: {skill}")
+            elif frontmatter(target).get("disable-model-invocation"):
+                errors.append(f"agent {agent.name} preloads {skill}, which sets disable-model-invocation; "
+                              "Claude Code does not preload such a skill. Remove the flag or the preload.")
     hooks = base / "hooks" / "hooks.json"
     if hooks.is_file():
         text = hooks.read_text(encoding="utf-8")

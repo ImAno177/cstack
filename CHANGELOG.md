@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+## 0.10.0
+
+Applies pstack 0.15.51's `/no-prose` to cstack itself and makes comment-free code the default. Evidence and decisions: `docs/prose-audit-2026-12-04.md`.
+
+- Add the `comment-guard` hook: it flags every code comment an agent adds, once, with the exceptions and the fix. It reads Write, Edit, MultiEdit, and apply_patch input, and after a shell command compares the git working tree with a baseline taken at session start, so comments written with `cat`, `sed`, or a script are caught and the user's earlier uncommitted work is not. `comment-guard.js --diff [base]` sweeps a branch.
+- Add the `prose-guard` hook: when an agent grows `AGENTS.md`, `CLAUDE.md`, a `SKILL.md`, or a rule file, by a tool edit or a shell command, it injects the no-prose rule and the path to the skill.
+- Add `no-prose` (from pstack 0.15.51) with `scripts/inventory.py`, and `no-comments`; both user-started and routed from `default-mode`.
+- Bring pstack 0.15.51's eval controls into `default-mode/playbooks/eval.md`: preregistration, paired and negative controls, ablation, deterministic checks before a judge, swapped-order judging, pilots, repeat trials, transcript audits, plus a delivery canary.
+- Breaking: cut `AGENTS.md` from 7,614 to 1,337 bytes, keeping only authority and destructive-action guards, after a pre-registered blinded ablation found the full text scored 1.5 points below four domain rules. Drop the enforced merge and check rules from `standing-rules.md`.
+- Add this repository's `CLAUDE.md` domain rules, which beat a one-line instruction by 2 points in the same ablation.
+- Add `scripts/check_change_rules.py` and run it on pull requests: a CHANGELOG line, a test for code changes, and no new comments.
+- `validate_skill_stack.py` enforces byte budgets for always-on text from `.cstack/skill-policy.json`.
+- Add `benchmarks/ablation/` (pre-registration, harness, graders, results). Remove the restated validator rules from `CONTRIBUTING.md`.
+- Cut always-on text from 13,460 to 11,309 bytes of listed descriptions: unlist five `if-u-are-<model>` skills (the hook injects them), cap listed descriptions at 400 characters, and shorten the seven over it. A routing probe scored 10 of 21 before and after, case by case.
+- `model-skill` injects only a model skill's rules, without its Not for, Done when, and Sources sections (18 to 23% less text each session).
+- `validate_plugin.py` fails when an agent preloads a skill marked `disable-model-invocation`, which Claude Code silently does not preload.
+- The git-based comment and prose checks read paths with `core.quotepath=false` and drop the tab git appends to a spaced path in a diff header, so files with non-ASCII names or spaces are checked too.
+
 ## 0.9.0
 
 Breaking: the repository is now a marketplace of three plugins instead of one plugin at the root. See `docs/architecture.md` for the research behind each change.

@@ -33,21 +33,9 @@ python scripts/validate_plugin.py
 python scripts/validate_skill_stack.py
 python -m unittest discover -s tests -p 'test_*.py'
 python -m py_compile benchmarks/reproduction/run_codex_ab.py benchmarks/reproduction/micrograd/grade.py
+python scripts/check_change_rules.py --base origin/main
 ```
 
+`check_change_rules.py` fails a change that touches plugins, scripts, CI, policy, or benchmarks without a `CHANGELOG.md` line, changes code without a test, or adds code comments. The validators' messages name the fix for every other rule.
+
 The Python dependency is `pyyaml`; the hook tests need Node.js. Run `claude plugin validate plugins/<plugin>` when Claude Code is installed.
-
-## Rules the validators enforce
-
-- Skill names are lowercase kebab-case, at most 64 characters, unique across all plugins, and equal to their folder name. Every `SKILL.md` sits at `skills/<name>/SKILL.md`.
-- Descriptions are non-empty and at most 1,024 characters.
-- Each plugin lists no more than the policy's limit of model-invoked skills.
-- Skills in an `overlap_groups` entry name each other in their descriptions.
-- Internal links resolve and stay inside their plugin.
-- Skill files do not contain the host-specific markers listed in the policy.
-- Generated manifests match `.cstack/catalog.json`.
-- Every hook command in `hooks.json` points at an existing script, and every agent's preloaded skill exists in its plugin.
-
-## Changelog
-
-Update [CHANGELOG.md](CHANGELOG.md) for user-visible skill behavior, manifests, agents, hooks, validators, or CI. One line per change.

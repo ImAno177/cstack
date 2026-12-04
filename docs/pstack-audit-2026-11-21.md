@@ -104,3 +104,16 @@ Reviewed on 2026-11-24 against cursor/plugins commit 005d8f6e8ec057b738adcd08a08
 | Version bump to 0.15.48 | Not applicable. |
 
 The earlier statechart fix for native Windows (#1292, pstack 0.15.46) replaces `/bin/sh` with Node.js `kill.ts` and `janitor.ts` and splits TLC output on `\r?\n`. cstack's statechart scripts have diverged and carry no tests, and a line-ending fix alone does not make Windows work while the scripts still spawn `/bin/sh`. It remains a candidate for a dedicated PR with its own tests.
+
+## Update: pstack 0.15.51
+
+Reviewed on 2026-12-04 against cursor/plugins commit aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb (2026-12-03).
+
+| Upstream change | cstack outcome |
+| --- | --- |
+| New `/no-prose` skill (#1422) | Added as `no-prose`, user-started, with `scripts/inventory.py` for the byte inventory and the blinded ablation pointed at `default-mode`'s eval playbook. cstack ran it on itself: see `docs/prose-audit-2026-12-04.md`. cstack's `prose-guard` hook points an agent at it when the agent grows agent-facing text. |
+| Eval playbook controls (#1422): preregistration, paired and negative controls, ablation, deterministic checks before judging, swapped-order pairwise judging, verbosity check, baseline pilot, repeat trials, adherence and contamination audits, blinded pairs | Merged into `default-mode/playbooks/eval.md`, plus a delivery canary, a failure the cstack ablation hit. |
+| `no-comments` and the `comment-sicko` agent (earlier) | The 2026-11-21 decision not to copy them is reversed for the default behavior, at the user's request: the `comment-guard` hook flags every comment an agent adds, once, with the keep-list, and `no-comments` sweeps an existing branch with the same detector. cstack still has no auto-deleting subagent; the agent deletes after reading the flag. |
+| `/reframe` recipe in `poteto-help` (#1422) | Not copied: cstack has no router skill. |
+| Lean 4 proof compilation for `/statechart` (#1366) and tighter statechart prose (#1389) | Deferred. It adds a 1,466-line Lean extractor and about 4,800 lines of TypeScript passes that need a Lean toolchain, and the prose change is written against those scripts. A candidate for its own PR with tests. |
+| Version bumps, regenerated `harness/pstack/` | Not applicable. |

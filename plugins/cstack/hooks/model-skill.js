@@ -39,7 +39,11 @@ run('model-skill', (input) => {
   if (!skill) return null;
   const file = path.join(pluginRoot, 'skills', skill, 'SKILL.md');
   if (!fs.existsSync(file)) return null;
-  const body = fs.readFileSync(file, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
+  const body = fs
+    .readFileSync(file, 'utf8')
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+    .replace(/^## (Not for|Done when|Sources)\b[\s\S]*?(?=^## |(?![\s\S]))/gm, '')
+    .trim();
   const text = `The harness reports your model as ${model}. The cstack skill ${skill} follows; apply it for this session and do not open it again.\n\n${body}`;
   if (text.length > 9500) return null;
   appendLog('skill-usage.jsonl', {

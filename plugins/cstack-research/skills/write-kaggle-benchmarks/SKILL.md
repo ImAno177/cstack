@@ -1,9 +1,6 @@
 ---
 name: write-kaggle-benchmarks
-description: Write, push, run, publish, and manage Kaggle Benchmark tasks using the kaggle CLI and the kaggle-benchmarks Python
-  SDK. Use when the user wants to create or push a benchmark task (optionally with attached Kaggle datasets), run benchmarks
-  against LLM models, check task/run status, stream or fetch execution logs, download results and source notebooks, publish
-  a task to make it public, or troubleshoot benchmark workflows.
+description: "Write, push, run, publish, and manage Kaggle Benchmark tasks with the kaggle CLI and the kaggle-benchmarks SDK: create tasks with datasets, run them against models, check status and logs, fetch results, and troubleshoot. Use for any Kaggle Benchmarks workflow."
 ---
 
 # write-kaggle-benchmarks

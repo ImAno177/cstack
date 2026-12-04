@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it is safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you do not trust. Not for a general quality review of the change (use `change-review`), a whole-repository audit (use `repo-audit`), or a threat model and secrets review (use `security-audit`)."
+description: "Find what a change could break outside its diff before it ships, and prove the one fact that makes it safe by running real code. Use for \"what could this break\" or a small diff you do not trust. Not for a quality review of the change (`change-review`), a whole-repo audit (`repo-audit`), or threats and secrets (`security-audit`)."
 ---
 
 # Blast radius

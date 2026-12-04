@@ -4,11 +4,11 @@ A skill marketplace for coding agents. One repository holds three plugins; insta
 
 | Plugin | Install id | What it holds | Skills (listed / total) |
 | --- | --- | --- | --- |
-| `cstack` | `cstack@cstack` | Engineering workflow: `default-mode` and its task playbooks, test-first fixes, change review and audits, commit and PR conventions, user-started workflows (`/cstack:arena`, `/cstack:swarm`, `/cstack:interrogate`, …), the principles, the verifier, researcher, and implementer subagents, and the enforcement hooks. | 27 / 70 |
+| `cstack` | `cstack@cstack` | Engineering workflow: `default-mode` and its task playbooks, test-first fixes, change review and audits, commit and PR conventions, user-started workflows (`/cstack:arena`, `/cstack:swarm`, `/cstack:interrogate`, …), the principles, the verifier, researcher, and implementer subagents, and the enforcement hooks. | 22 / 72 |
 | `cstack-harness` | `cstack-harness@cstack` | Building and running agents: harness design, long-run context, completion checks, multi-agent work, tool orchestration, evaluation, prompt and skill audits. | 9 / 9 |
 | `cstack-research` | `cstack-research@cstack` | Research and ML: literature reviews with verified citations, scientific figures and slides, Kaggle benchmarks, LoRA fine-tuning, quantization. | 6 / 6 |
 
-"Listed" skills have their description in the model's context on every turn, and the model picks them on its own. The other skills run only when you type them (`/cstack:<name>`) or when a listed skill, usually `default-mode`, links to them. Of the 27 listed in `cstack`, six are the `if-u-are-<model>` skills; each applies to one model only.
+"Listed" skills have their description in the model's context on every turn, and the model picks them on its own. The other skills run only when you type them (`/cstack:<name>`) or when a listed skill, usually `default-mode`, links to them. Five of the six `if-u-are-<model>` skills are not listed: the `model-skill` hook injects the one for the model the host reports. `if-u-are-haiku-5-5` stays listed because the Haiku subagents preload it, and Claude Code does not preload an unlisted skill.
 
 ## Layout
 
@@ -91,6 +91,8 @@ The `cstack` plugin ships `plugins/cstack/hooks/hooks.json`. The hooks back the 
 | `check-gate` | Blocks a stop once when code changed and no test, build, or run of it followed. |
 | `merge-gate` | Blocks `gh pr merge` and API or MCP merges unless they name the full head SHA and a verifier recorded `PASS` or `PASS+NOTES` for it. |
 | `verdict-record` | Records the final `VERDICT:` line of a `cstack:verifier` report against the SHA on its `Head:` line. |
+| `comment-guard` | Flags each code comment an agent adds through an edit tool or a shell command, once, with the exceptions (license, tool directive, public API contract, external constraint). `node plugins/cstack/hooks/comment-guard.js --diff [base]` sweeps a branch; `/cstack:no-comments` clears one. |
+| `prose-guard` | When an agent grows `AGENTS.md`, `CLAUDE.md`, a `SKILL.md`, or a rule file, tells it to turn checkable rules into checks and points it at `/cstack:no-prose`. |
 | `usage-log` | Logs which skills were injected and opened; `python scripts/skill_usage_report.py` summarizes the log. |
 
 `CSTACK_HOOKS=off` turns every hook off, and `CSTACK_HOOKS_DISABLE=check-gate,merge-gate` turns off named ones. The hooks need Node.js. Claude Code runs all of them. Codex runs plugin hooks only after you review and trust them in `/hooks`. Grok Build honors only their blocking decisions. Hooks are a guardrail at the tool layer, not a sandbox.
@@ -102,9 +104,10 @@ python scripts/build_manifests.py      # regenerate every host manifest from .cs
 python scripts/validate_plugin.py      # catalog, manifests, skill and agent frontmatter, hook paths
 python scripts/validate_skill_stack.py # links, entry size, overlap groups, listing budget per plugin
 python -m unittest discover -s tests -p 'test_*.py'
+python scripts/check_change_rules.py    # CHANGELOG line, a test for code, no new comments
 ```
 
-CI runs the same commands. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for adding a skill or a plugin, [docs/releasing.md](docs/releasing.md) the release steps, and [docs/routing-benchmark.md](docs/routing-benchmark.md) and [docs/skill-effect-benchmark.md](docs/skill-effect-benchmark.md) how to measure a change.
+CI runs the same commands. [docs/prose-audit-2026-12-04.md](docs/prose-audit-2026-12-04.md) records the blinded ablation that cut `AGENTS.md` to its guardrails; `benchmarks/ablation/run_ablation.py` repeats it. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for adding a skill or a plugin, [docs/releasing.md](docs/releasing.md) the release steps, and [docs/routing-benchmark.md](docs/routing-benchmark.md) and [docs/skill-effect-benchmark.md](docs/skill-effect-benchmark.md) how to measure a change.
 
 ## License
 
