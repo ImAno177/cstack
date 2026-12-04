@@ -1,6 +1,7 @@
 ---
 name: if-u-are-gpt-5-6-luna
 description: Load once at the start of a task when your harness names you as GPT-5.6 Luna (gpt-5.6-luna), including as a subagent. Applies OpenAI's GPT-5.6 guidance to the small tier. Not for any other model.
+disable-model-invocation: true
 ---
 
 # If you are GPT-5.6 Luna

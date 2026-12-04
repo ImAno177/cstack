@@ -1,6 +1,6 @@
 ---
 name: webapp-testing
-description: "Host-neutral browser QA that proves a web app works the way a user would: start the app, drive flows in a real browser with Playwright using role and label locators, assert what the user sees and what the system stored, and keep screenshots, console errors, and failed requests as rerunnable evidence. Use for QA of a web UI, reproducing a browser bug, writing or fixing Playwright tests, or verifying a frontend change. Not for a reusable project harness; use create-verification-skill."
+description: "Prove a web app works the way a user would: drive its flows in a real browser with Playwright, assert what the user sees and what was stored, and keep screenshots, console errors, and failed requests as evidence. Use for web UI QA, reproducing a browser bug, or Playwright tests. Not for a reusable project harness; use create-verification-skill."
 license: MIT
 ---
 

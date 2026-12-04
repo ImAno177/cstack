@@ -1,6 +1,6 @@
 ---
 name: repo-audit
-description: "Quality audit of a whole repo or folder: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", or \"what can I delete\". Not for one diff, commit or PR (use `change-review`), a dedicated threat model or secrets review (use `security-audit`), or proving by running code what a small change breaks elsewhere (use `blast-radius`)."
+description: "Audit a whole repo or folder: bugs, security holes, load failures, untested risky code, slow paths, and what to delete, merge, or split, as one ranked report that changes nothing. Use for \"audit this codebase\" or \"what can I delete\". Not for one diff or PR (`change-review`), a threat model or secrets (`security-audit`), or what a change breaks elsewhere (`blast-radius`)."
 ---
 
 Audit the whole repo like the senior developer who just inherited it and

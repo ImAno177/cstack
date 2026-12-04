@@ -1,6 +1,7 @@
 ---
 name: if-u-are-opus-5-5
 description: Load once at the start of non-trivial work when your harness names you as Claude Opus 5.5 (claude-opus-5-5). Corrects this model's documented habits. Not for any other model.
+disable-model-invocation: true
 ---
 
 # If you are Claude Opus 5.5

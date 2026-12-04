@@ -1,6 +1,7 @@
 ---
 name: if-u-are-fable-5-2
 description: Load once at the start of non-trivial work when your harness names you as Claude Fable 5.2 or Claude Mythos 5.2 (claude-fable-5-2). Corrects this model's documented habits. Not for any other model.
+disable-model-invocation: true
 ---
 
 # If you are Claude Fable 5.2

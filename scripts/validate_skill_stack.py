@@ -104,6 +104,10 @@ def main() -> int:
                 descriptions[name] = description
             if listed(metadata):
                 listed_count += 1
+                cap = policy.get("max_listed_description_chars")
+                if cap is not None and isinstance(description, str) and len(description) > int(cap):
+                    errors.append(f"{entrypoint}: listed description is {len(description)} characters; the cap is {cap}. "
+                                  "Keep what it does, when to use it, and the sibling to use instead; cut the rest.")
                 listed_bytes[plugin_root.name] = listed_bytes.get(plugin_root.name, 0) + len(str(description or "").encode("utf-8"))
             if len(entrypoint.read_text(encoding="utf-8").splitlines()) > max_entry_lines:
                 errors.append(f"entrypoint exceeds {max_entry_lines} lines: {entrypoint}")

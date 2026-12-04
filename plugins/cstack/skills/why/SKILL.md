@@ -1,6 +1,6 @@
 ---
 name: why
-description: Investigate why code or a design has its current shape - design rationale, tradeoffs, regressions, postmortems, or data-backed thresholds - by querying every available evidence source (git history and PRs, issue tracker, docs, chat, observability, error tracking, analytics) in parallel and returning a cited read that separates facts from inference. Use for "why does X work this way" or "why did we pick Y". Not for what code does at runtime (use `how`) or for what a change would break (use `blast-radius`).
+description: "Find why code or a design has its current shape (rationale, tradeoffs, regressions, thresholds) from git history, PRs, issues, docs, chat, and telemetry, citing sources and separating fact from inference. Use for \"why does X work this way\" or \"why did we pick Y\". Not for what code does at runtime (`how`) or what a change would break (`blast-radius`)."
 ---
 
 # Why

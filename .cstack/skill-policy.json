@@ -41,5 +41,6 @@
     "CLAUDE.md": 500,
     "plugins/cstack/hooks/standing-rules.md": 400
   },
-  "max_listed_description_bytes_per_plugin": 8600
+  "max_listed_description_bytes_per_plugin": 6600,
+  "max_listed_description_chars": 400
 }

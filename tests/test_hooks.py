@@ -385,6 +385,13 @@ class HookTests(unittest.TestCase):
         text = self.context(self.run_hook("model-skill.js", {"hook_event_name": "PostModelSwitch", "to_model": "claude-haiku-5-5"}))
         self.assertIn("if-u-are-haiku-5-5", text)
 
+    def test_model_skill_injects_only_the_rules(self):
+        text = self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "claude-opus-5-5"}))
+        self.assertIn("## Your habits and the correction", text)
+        self.assertIn("## Reported by users", text)
+        for section in ("## Not for", "## Done when", "## Sources"):
+            self.assertNotIn(section, text)
+
     def test_usage_report_lists_never_opened_skills(self):
         self.run_hook("usage-log.js", {"hook_event_name": "PostToolUse", "session_id": "s1", "tool_name": "Skill", "tool_input": {"skill": "cstack:tdd"}})
         report = subprocess.run(

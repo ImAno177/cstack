@@ -67,5 +67,30 @@ class ProseBudgetTests(unittest.TestCase):
             self.assertEqual(errors, [])
 
 
+
+class ListedDescriptionCapTests(unittest.TestCase):
+    def run_stack(self, description: str, hidden: bool) -> "subprocess.CompletedProcess":
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".cstack").mkdir()
+            (root / ".cstack" / "skill-policy.json").write_text('{"max_listed_description_chars": 40}', encoding="utf-8")
+            skill = root / "plugins" / "p" / "skills" / "s"
+            skill.mkdir(parents=True)
+            extra = "disable-model-invocation: true\n" if hidden else ""
+            (skill / "SKILL.md").write_text(f"---\nname: s\ndescription: {description}\n{extra}---\n# S\n", encoding="utf-8")
+            script = Path(__file__).resolve().parents[1] / "scripts" / "validate_skill_stack.py"
+            return subprocess.run([sys.executable, str(script), "--root", str(root)], capture_output=True, text=True)
+
+    def test_long_listed_description_fails_with_the_fix(self):
+        result = self.run_stack("x" * 41, hidden=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("listed description is 41 characters; the cap is 40", result.stderr)
+
+    def test_short_or_unlisted_description_passes(self):
+        self.assertEqual(self.run_stack("x" * 40, hidden=False).returncode, 0)
+        self.assertEqual(self.run_stack("x" * 400, hidden=True).returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

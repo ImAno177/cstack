@@ -15,6 +15,9 @@ Applies pstack 0.15.51's `/no-prose` to cstack itself and makes comment-free cod
 - Add `scripts/check_change_rules.py` and run it on pull requests: a CHANGELOG line, a test for code changes, and no new comments.
 - `validate_skill_stack.py` enforces byte budgets for always-on text from `.cstack/skill-policy.json`.
 - Add `benchmarks/ablation/` (pre-registration, harness, graders, results). Remove the restated validator rules from `CONTRIBUTING.md`.
+- Cut always-on text from 13,460 to 11,309 bytes of listed descriptions: unlist five `if-u-are-<model>` skills (the hook injects them), cap listed descriptions at 400 characters, and shorten the seven over it. A routing probe scored 10 of 21 before and after, case by case.
+- `model-skill` injects only a model skill's rules, without its Not for, Done when, and Sources sections (18 to 23% less text each session).
+- `validate_plugin.py` fails when an agent preloads a skill marked `disable-model-invocation`, which Claude Code silently does not preload.
 
 ## 0.9.0
 

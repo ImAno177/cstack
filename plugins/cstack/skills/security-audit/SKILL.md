@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: "Security review of a repository or change - threat model, secrets, dependencies, authentication and authorization, injection, and unsafe data handling - where every finding comes with proof and a fix. Use for \"security audit\", \"is this safe\", threat modeling, pre-release security checks, or reviewing auth, input handling, or secrets. Not for a general quality audit of the whole repository (use `repo-audit`), a correctness and quality review of one diff or PR (use `change-review`), or proving what a small change breaks elsewhere (use `blast-radius`)."
+description: "Security review of a repository or change: threat model, secrets, dependencies, authentication and authorization, injection, and unsafe data handling, each finding with proof and a fix. Use for \"is this safe\", threat modeling, or pre-release checks. Not for a general quality audit (`repo-audit`), one diff's quality (`change-review`), or what a change breaks elsewhere (`blast-radius`)."
 license: MIT
 ---
 

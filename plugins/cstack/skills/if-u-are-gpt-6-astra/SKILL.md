@@ -1,6 +1,7 @@
 ---
 name: if-u-are-gpt-6-astra
 description: Load once at the start of non-trivial work when your harness names you as GPT-6 Astra (gpt-6-astra). Corrects this model's documented habits. Not for any other model.
+disable-model-invocation: true
 ---
 
 # If you are GPT-6 Astra

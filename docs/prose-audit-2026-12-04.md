@@ -74,6 +74,16 @@ Averaged medians: A 8.5, B 10.0, C 8.0. Every arm passed every probe; the arms d
 | A model with no `if-u-are` skill told to open one | 2 of 6 A runs | Instruction deleted; `model-skill` injects only skills that exist |
 | Instruction file silently not loaded | the whole first run | Canary preflight in `run_ablation.py` |
 
+## Second pass: listed descriptions and injected text
+
+The ablation showed the 70 listed skills were never opened, so the second pass went after text loaded on every turn without changing what any skill tells an agent to do.
+
+- Five `if-u-are-<model>` skills are no longer listed: `model-skill` injects the right one, so their listing only repeated the hook. `if-u-are-haiku-5-5` stays listed: a probe showed Claude Code does not preload a skill marked `disable-model-invocation` into a subagent, and the three Haiku subagents preload it. `validate_plugin.py` now fails on that combination.
+- `model-skill` drops the Not for, Done when, and Sources sections when it injects a model skill; the files keep them for maintainers.
+- Listed descriptions are capped at 400 characters (`max_listed_description_chars`); seven were shortened.
+
+Pre-registered rule: keep the new descriptions only if no case loses more than one of its three runs and the total does not fall. A probe ran each of the 7 affected routing cases 3 times with all 87 skills installed as project skills and recorded the first skill the agent invoked: 10 of 21 before, 10 of 21 after, the same on every case. Listed description bytes fell from 13,460 to 11,309; injected model-skill text fell from 3,163–4,947 to 2,437–4,321 characters.
+
 ## Limits
 
 One model and two small tasks in one repository; three replicates detect only large effects. The judge is another model from the same vendor, so it is reported and does not decide anything. Arm text went through `--append-system-prompt`, not `CLAUDE.md`, because the host does not load `CLAUDE.md` headless. The guards kept in `AGENTS.md`, the hook-injected text, and the skill bodies were not ablated; they need tasks that exercise them.
