@@ -179,7 +179,7 @@ function diffComments(cwd, ref) {
   for (const line of git(['diff', '--unified=0', '--no-color', '--no-ext-diff', ref, '--'], cwd).split('\n')) {
     if (line.startsWith('+++ ')) {
       flush();
-      file = line.startsWith('+++ b/') ? line.slice(6) : null;
+      file = line.startsWith('+++ b/') ? line.slice(6).replace(/\t$/, '') : null;
       added = [];
     } else if (line.startsWith('@@')) {
       const m = line.match(/\+(\d+)/);
