@@ -35,5 +35,11 @@
       "webapp-testing"
     ]
   ],
-  "max_listed_skills_per_plugin": 30
+  "max_listed_skills_per_plugin": 30,
+  "prose_budget_bytes": {
+    "AGENTS.md": 1400,
+    "CLAUDE.md": 500,
+    "plugins/cstack/hooks/standing-rules.md": 400
+  },
+  "max_listed_description_bytes_per_plugin": 8600
 }

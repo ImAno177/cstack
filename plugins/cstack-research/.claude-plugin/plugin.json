@@ -1,6 +1,6 @@
 {
   "name": "cstack-research",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Research and ML: literature reviews with verified citations, scientific figures and slides, Kaggle benchmarks, LoRA fine-tuning, and quantization.",
   "author": {
     "name": "ImAno177",

@@ -1,6 +1,6 @@
 {
   "name": "cstack-harness",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Building and running agents: harness design, long-run context, completion checks, multi-agent work, tool orchestration, evaluation, and prompt and skill audits.",
   "author": {
     "name": "ImAno177",

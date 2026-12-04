@@ -1,8 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { dataDir, run, shellCommand } = require('./lib');
-
-const codeExt = /\.(c|cc|cpp|cs|cjs|cts|dart|ex|exs|go|gradle|h|hpp|java|js|jsx|kt|kts|lua|m|mjs|mts|php|ps1|py|rb|rs|scala|sh|svelte|swift|ts|tsx|vue|zig)$/i;
+const { dataDir, run, shellCommand, codeExt, inProject } = require('./lib');
 
 const checkCommand = new RegExp(
   [
@@ -23,16 +21,6 @@ const checkCommand = new RegExp(
 );
 
 const interpreter = /\b(python3?|py|node|bun|deno\s+run|ruby|go\s+run|bash|sh|pwsh|powershell|php|perl|rscript|dotnet\s+run|java)\b/i;
-
-function project(input) {
-  return process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
-}
-
-function inProject(file, input) {
-  const root = path.resolve(project(input));
-  const rel = path.relative(root, path.resolve(root, file));
-  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
-}
 
 function editedFiles(input) {
   const ti = input.tool_input || {};

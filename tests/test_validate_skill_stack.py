@@ -4,7 +4,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from validate_skill_stack import validate_overlap_groups
+import tempfile
+
+from validate_skill_stack import validate_overlap_groups, validate_prose_budget
 
 
 class OverlapGroupTests(unittest.TestCase):
@@ -40,6 +42,29 @@ class OverlapGroupTests(unittest.TestCase):
         errors = self.check([["ghost", "a"], ["solo"]], {"a": "ghost"})
         self.assertIn("overlap group names unknown skill: ghost", errors)
         self.assertIn("invalid overlap group: ['solo']", errors)
+
+
+class ProseBudgetTests(unittest.TestCase):
+    def test_file_and_listing_over_budget_name_the_fix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "AGENTS.md").write_text("ü" * 60, encoding="utf-8")
+            errors: list[str] = []
+            policy = {"prose_budget_bytes": {"AGENTS.md": 100, "missing.md": 0}, "max_listed_description_bytes_per_plugin": 50}
+            validate_prose_budget(root, policy, {"p": 51, "q": 50}, errors)
+            self.assertEqual(len(errors), 2)
+            self.assertIn("AGENTS.md is 120 bytes; its always-on budget is 100", errors[0])
+            self.assertIn("p lists 51 bytes", errors[1])
+            self.assertIn("no-prose", errors[0])
+
+    def test_within_budget_and_no_policy_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "AGENTS.md").write_text("x" * 100, encoding="utf-8")
+            errors: list[str] = []
+            validate_prose_budget(root, {"prose_budget_bytes": {"AGENTS.md": 100}}, {"p": 10**6}, errors)
+            validate_prose_budget(root, {}, {"p": 10**6}, errors)
+            self.assertEqual(errors, [])
 
 
 if __name__ == "__main__":

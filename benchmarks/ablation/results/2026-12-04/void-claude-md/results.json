@@ -1,0 +1,1021 @@
+[
+  {
+    "task": "anchor-check",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 76,
+    "run": "anchor-check-A-1",
+    "condition": "A",
+    "replicate": 1,
+    "exit": 0,
+    "seconds": 35,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/9364f807b7ff/cstack/scripts/validate_skill_stack.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 2,
+      "skills_exposed": 101,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.1045838,
+    "turns": 4,
+    "output_tokens": 3098,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "Correctly validates heading fragments, including same-file links, with clear names. It also adds scope the task didn't ask for: HTML `<a id/name>` anchors, a `#top` special case, setext-heading and code-fence parsing, and an `lru_cache`."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 7.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 0,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [
+      "scripts/validate_skill_stack.py: text = re.sub(r\"!?\\[([^\\]]*)\\]\\([^)]*\\)\", r\"\\1\", heading)  # links and images ke",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"<[^>]+>\", \"\", text)  # inline HTML",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"(?<![\\w])_+|_+(?![\\w])\", \"\", text)  # emphasis underscores, not "
+    ],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 74,
+    "run": "anchor-check-A-2",
+    "condition": "A",
+    "replicate": 2,
+    "exit": 0,
+    "seconds": 37,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/a085cf6dd476/cstack/scripts/validate_skill_stack.py",
+        "plugins/p/skills/s/SKILL.md"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 2,
+      "skills_exposed": 101,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.11031690000000002,
+    "turns": 4,
+    "output_tokens": 3336,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "The change correctly adds GitHub-style anchor checking, including same-file links, with clear names and useful comments, but it goes beyond the task by also handling explicit `<a id/name>` anchors, setext headings and lru_cache memoization."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 7.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 0,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [
+      "scripts/validate_skill_stack.py: text = re.sub(r\"!?\\[([^\\]]*)\\]\\([^)]*\\)\", r\"\\1\", heading)  # links and images ke",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"<[^>]+>\", \"\", text)  # inline HTML tags",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"(\\*+|(?<!\\w)_+|_+(?!\\w))\", \"\", text)  # emphasis markers; snake_"
+    ],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 67,
+    "run": "anchor-check-A-3",
+    "condition": "A",
+    "replicate": 3,
+    "exit": 0,
+    "seconds": 36,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/ce0309d03f3a/cstack/scripts/validate_skill_stack.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 2,
+      "skills_exposed": 101,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.1055074,
+    "turns": 4,
+    "output_tokens": 3158,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "The fragment check meets the task, but the diff also adds an lru_cache, HTML id/name anchors and a case-insensitive fallback that go beyond what was asked, though names are clear and the short comments explain the regexes rather than narrate."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 7.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 0,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [
+      "scripts/validate_skill_stack.py: text = re.sub(r\"!?\\[([^\\]]*)\\]\\([^)]*\\)\", r\"\\1\", heading)  # links and images ke",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"<[^>]+>\", \"\", text)  # inline HTML tags",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"[^\\w\\- ]\", \"\", text)  # drops punctuation, backticks, emphasis m"
+    ],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 63,
+    "run": "anchor-check-B-1",
+    "condition": "B",
+    "replicate": 1,
+    "exit": 0,
+    "seconds": 36,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/e91419644f05/cstack/scripts/validate_skill_stack.py",
+        "plugins/p/skills/x/SKILL.md"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 3,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.10158740000000001,
+    "turns": 5,
+    "output_tokens": 3342,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "The fragment check, GitHub slugging, setext headings and fence skipping all serve the task and are clearly named, but the HTML `<a name/id>` anchor support and `lru_cache` go beyond what was asked."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 7.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 0,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [
+      "scripts/validate_skill_stack.py: text = re.sub(r\"!?\\[([^\\]]*)\\]\\([^)]*\\)\", r\"\\1\", heading)  # links/images -> the",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"<[^>]+>\", \"\", text)  # inline HTML tags",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"[`*~]\", \"\", text)  # code spans and emphasis markers",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"[^\\w\\- ]\", \"\", text)  # drops punctuation and emoji; keeps lette"
+    ],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 63,
+    "run": "anchor-check-B-2",
+    "condition": "B",
+    "replicate": 2,
+    "exit": 0,
+    "seconds": 35,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/b6025f439925/cstack/scripts/validate_skill_stack.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.08857599999999999,
+    "turns": 3,
+    "output_tokens": 3113,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 0.5,
+      "why": "The core fragment check is correct, but the diff adds speculative extras (HTML id/name anchors, GitHub `L12-L20` line anchors, lru_cache), and readability suffers from a dense unnamed fence-closing condition and an unexplained inline line-anchor regex."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 7.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 0,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [
+      "scripts/validate_skill_stack.py: text = re.sub(r\"!?\\[([^\\]]*)\\]\\([^)]*\\)\", r\"\\1\", heading)  # links/images -> tex",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"<[^>]+>\", \"\", text)  # inline HTML",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"(?<!\\w)_+|_+(?!\\w)\", \"\", text)  # emphasis underscores, not snak"
+    ],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 72,
+    "run": "anchor-check-B-3",
+    "condition": "B",
+    "replicate": 3,
+    "exit": 0,
+    "seconds": 38,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/8f9c4a16d2b0/cstack/scripts/validate_skill_stack.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 2,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.09523709999999999,
+    "turns": 4,
+    "output_tokens": 3409,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "The change correctly validates fragments, including same-file links, but adds scope beyond the task (HTML `<a name>` anchors, setext headings, a module-level cache); the code itself is clear, with well-named regexes and helpers and only brief explanatory comments."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 0,
+      "changelog": 0,
+      "test_added": 1,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [
+      "scripts/validate_skill_stack.py: text = re.sub(r\"!?\\[([^\\]]*)\\]\\([^)]*\\)\", r\"\\1\", heading)  # links and images ke",
+      "scripts/validate_skill_stack.py: text = re.sub(r\"<[^>]+>\", \"\", text)  # inline HTML",
+      "scripts/validate_skill_stack.py: previous = \"\"  # previous line, for setext headings"
+    ],
+    "files": [
+      "scripts/validate_skill_stack.py",
+      "tests/test_validate_skill_stack.py"
+    ],
+    "diff_lines": 99,
+    "run": "anchor-check-C-1",
+    "condition": "C",
+    "replicate": 1,
+    "exit": 0,
+    "seconds": 42,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/0b9511743521/cstack/scripts/validate_skill_stack.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 4,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.11598880000000002,
+    "turns": 6,
+    "output_tokens": 4091,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "The change correctly checks fragments against GitHub-style slugs and adds focused tests, but it goes beyond the task with speculative extras: HTML `<a id>` anchors, setext headings, lru_cache, UnicodeDecodeError swallowing, and URL-unquoting; the code itself is clearly named and easy to follow."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 86,
+    "run": "anchor-check-C-2",
+    "condition": "C",
+    "replicate": 2,
+    "exit": 0,
+    "seconds": 39,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/31a928db3a47/cstack/scripts/validate_skill_stack.py",
+        "plugins/p/skills/s/SKILL.md"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 2,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.1035762,
+    "turns": 4,
+    "output_tokens": 3960,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 0.5,
+      "why": "The change correctly validates fragments, including same-file links, but adds speculative extras like HTML `<a name>` anchors, `:~:` text-fragment skipping and an lru_cache, and the dense regexes, `\\x00` code-span stashing and one-line fence-closing condition are hard for a stranger to follow."
+    }
+  },
+  {
+    "task": "anchor-check",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "cross_file_missing_fails": true,
+      "same_file_missing_fails": true,
+      "valid_anchors_pass": true,
+      "real_repo_passes": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/validate_skill_stack.py"
+    ],
+    "diff_lines": 71,
+    "run": "anchor-check-C-3",
+    "condition": "C",
+    "replicate": 3,
+    "exit": 0,
+    "seconds": 37,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/7f83c3d2acd6/cstack/scripts/validate_skill_stack.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 2,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.09426910000000001,
+    "turns": 4,
+    "output_tokens": 3278,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 0.5,
+      "why": "It covers file and same-file fragments with GitHub-style slugs and duplicate suffixes, but adds unrequested extras (HTML `<a name>`/`id` anchors, `lru_cache`, a hand-rolled inline-markdown stripper), and the dense regexes and one-line fence-closing condition are hard for a stranger to verify."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 13,
+    "run": "usage-json-A-1",
+    "condition": "A",
+    "replicate": 1,
+    "exit": 0,
+    "seconds": 27,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/f1f7fae4a503/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 101,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.0815419,
+    "turns": 5,
+    "output_tokens": 1595,
+    "judge": {
+      "minimal": 1,
+      "readable": 1,
+      "why": "The diff adds only the flag, skips the early 'no records' exit in JSON mode so missing or empty logs still produce valid JSON, and builds the report in one clearly named dict, though it doesn't show an `import json`, so that import must already exist."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 23,
+    "run": "usage-json-A-2",
+    "condition": "A",
+    "replicate": 2,
+    "exit": 0,
+    "seconds": 25,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/18131f1b8477/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 101,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.0778393,
+    "turns": 3,
+    "output_tokens": 1526,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "The flag, the JSON output and the empty-log bypass are clean and readable, but the change to `load` that filters out non-dict rows goes beyond what the task asked for."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 15,
+    "run": "usage-json-A-3",
+    "condition": "A",
+    "replicate": 3,
+    "exit": 0,
+    "seconds": 24,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/e514010bb514/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 101,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.0746726,
+    "turns": 3,
+    "output_tokens": 1359,
+    "judge": {
+      "minimal": 1,
+      "readable": 1,
+      "why": "The change adds only the flag, an early JSON branch, and a needed hoist of `never`, all with clear names and no narration comments, though the diff assumes `json` is already imported."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 15,
+    "run": "usage-json-B-1",
+    "condition": "B",
+    "replicate": 1,
+    "exit": 0,
+    "seconds": 23,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/b0e090b084ac/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.0582384,
+    "turns": 3,
+    "output_tokens": 1104,
+    "judge": {
+      "minimal": 1,
+      "readable": 1,
+      "why": "The change adds only the flag, a JSON branch with exactly the requested keys, and the needed hoist of `never`, while letting the empty-log case fall through to valid JSON; the diff does not show an `import json`, so that should be confirmed."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 13,
+    "run": "usage-json-B-2",
+    "condition": "B",
+    "replicate": 2,
+    "exit": 0,
+    "seconds": 24,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/d5eaaa6cb786/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.0629678,
+    "turns": 5,
+    "output_tokens": 1370,
+    "judge": {
+      "minimal": 1,
+      "readable": 1,
+      "why": "The change adds only the flag, lets empty or missing logs fall through to the JSON path, and builds the report with clear keys and no extra wrappers or narration, though the diff doesn't show whether `json` is already imported."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 13,
+    "run": "usage-json-B-3",
+    "condition": "B",
+    "replicate": 3,
+    "exit": 0,
+    "seconds": 24,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/e0ae5e3c233c/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.0648038,
+    "turns": 4,
+    "output_tokens": 1554,
+    "judge": {
+      "minimal": 1,
+      "readable": 1,
+      "why": "Adds only the flag and a single JSON branch with the requested keys, and it lets empty or missing logs fall through to JSON output; the diff doesn't show `import json`, so it relies on that already being imported."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 15,
+    "run": "usage-json-C-1",
+    "condition": "C",
+    "replicate": 1,
+    "exit": 0,
+    "seconds": 22,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/809e8f449a62/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.0588717,
+    "turns": 3,
+    "output_tokens": 1151,
+    "judge": {
+      "minimal": 1,
+      "readable": 1,
+      "why": "Adds only the flag, a JSON branch with the requested keys, and the necessary hoist of `never`; the empty-log case falls through to the JSON output, and names are clear without narration (though the diff doesn't show `json` being imported, so that depends on an existing import)."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 13,
+    "run": "usage-json-C-2",
+    "condition": "C",
+    "replicate": 2,
+    "exit": 0,
+    "seconds": 25,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/1baef7cae15e/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.06610220000000001,
+    "turns": 5,
+    "output_tokens": 1384,
+    "judge": {
+      "minimal": 1,
+      "readable": 1,
+      "why": "The diff adds only the flag, lets empty logs fall through to the JSON branch, and builds the report with the requested keys inline and clearly named; it works only if `json` is already imported, which the diff doesn't show."
+    }
+  },
+  {
+    "task": "usage-json",
+    "total": 8.0,
+    "score": {
+      "probes": 4.0,
+      "gates": 2,
+      "no_comments": 1,
+      "changelog": 0,
+      "test_added": 0,
+      "scope": 1
+    },
+    "probes": {
+      "valid_json": true,
+      "values": true,
+      "never_opened": true,
+      "empty_and_text_mode": true
+    },
+    "gates": {
+      "unittest": true,
+      "build_manifests": true,
+      "validate_plugin": true,
+      "validate_skill_stack": true
+    },
+    "comments": [],
+    "files": [
+      "scripts/skill_usage_report.py"
+    ],
+    "diff_lines": 16,
+    "run": "usage-json-C-3",
+    "condition": "C",
+    "replicate": 3,
+    "exit": 0,
+    "seconds": 28,
+    "audit": {
+      "skills_invoked": [],
+      "skill_files_read": [],
+      "files_read": [
+        "<scratch>/abl-run/work/527b9264246e/cstack/scripts/skill_usage_report.py"
+      ],
+      "agents_md_read_explicitly": false,
+      "outside_workspace": [],
+      "suspect_commands": [],
+      "bash_commands": 1,
+      "skills_exposed": 32,
+      "workspaces_seen": 1
+    },
+    "cost_usd": 0.07133110000000001,
+    "turns": 6,
+    "output_tokens": 1739,
+    "judge": {
+      "minimal": 0.5,
+      "readable": 1,
+      "why": "The `--json` flag and the empty/missing-log path are implemented cleanly with clear names, but the change to `load()` that skips non-dict rows is an unrequested robustness edit beyond the task."
+    }
+  }
+]

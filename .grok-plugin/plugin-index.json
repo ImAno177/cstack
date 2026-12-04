@@ -2,7 +2,7 @@
   "version": 1,
   "plugins": {
     "cstack": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "components": {
         "skills": [
           {
@@ -116,6 +116,14 @@
           {
             "name": "md-docs",
             "description": "Manages project documentation: CLAUDE.md, AGENTS.md, README.md, CONTRIBUTING.md, DOCS.md. Use when asked to update, create, or init these context files. Not for general markdown editing or sentence-level prose style; use `technical-writing`."
+          },
+          {
+            "name": "no-comments",
+            "description": "Sweep a diff or named files for code comments, delete them, and turn the intent they carried into names, types, extracted functions, or tests. Use for /no-comments. Comments added during a session are already flagged by cstack's comment-guard hook; this skill clears an existing branch or files."
+          },
+          {
+            "name": "no-prose",
+            "description": "Audit agent-facing text (AGENTS.md, CLAUDE.md, skills, rules, prompts, architecture docs), replace every rule a machine can check with a test, lint, type, or hook, and prune the remaining text by a pre-registered blinded ablation. Use for /no-prose. cstack's prose-guard hook points here when an agent grows agent-facing text."
           },
           {
             "name": "pin-rule",
@@ -293,7 +301,7 @@
           },
           {
             "name": "PostToolUse",
-            "description": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|apply_patch, SubagentHandback, Skill|Read"
+            "description": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|apply_patch, Bash|PowerShell|Write|Edit|MultiEdit|apply_patch, SubagentHandback, Skill|Read"
           },
           {
             "name": "PostToolUseFailure",
@@ -327,7 +335,7 @@
       }
     },
     "cstack-harness": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "components": {
         "skills": [
           {
@@ -370,7 +378,7 @@
       }
     },
     "cstack-research": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "components": {
         "skills": [
           {

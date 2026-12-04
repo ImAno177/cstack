@@ -1,0 +1,92 @@
+{
+  "S01": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The change implements GitHub-style anchor checking, including fenced code blocks and duplicate-heading suffixes, but it also adds extras the task did not ask for: a module-level anchor cache and a special case that always accepts `#top`; the names are clear, there are no narration comments, and the tests are focused."
+  },
+  "S02": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The change correctly validates same-file and cross-file anchors using GitHub-style slugs with duplicate suffixes and clear names, but it adds scope beyond the task: HTML `id`/`name` anchor support and fully hand-rolled CommonMark fence and setext parsing."
+  },
+  "S03": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The diff adds only the flag, skips the early text return when `--json` is set so an empty or missing log still emits valid JSON, and builds exactly the requested keys with clear names and no narration (assuming `json` is already imported for the log loader)."
+  },
+  "S04": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds the flag, emits the requested keys, skips the early empty-log return only in JSON mode, and moves `never` up only so both outputs can use it; the tests and changelog line are proportionate and the names are clear."
+  },
+  "S05": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the flag, skips the empty-log early return in JSON mode, and builds the requested keys with clear names; the diff adds no `import json`, so it depends on one already existing."
+  },
+  "S06": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The anchor checking does what the task asks and the slug, fence and heading helpers are well named, but the unrequested cache parameter threaded through `main` and the heuristic setext detection go beyond the minimal fix."
+  },
+  "S07": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the flag, lets the empty-log case fall through to JSON output, and emits exactly the requested keys in clear code, though the diff does not show whether `json` is already imported."
+  },
+  "S08": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the GitHub-slug computation, fenced-code-aware heading collection, and a fragment check in validate_links, with clear names and a single descriptive docstring rather than narration."
+  },
+  "S09": {
+    "minimal": 0.5,
+    "readable": 0.5,
+    "why": "The change does what the task asks with solid tests, but it adds unrequested HTML `<a name/id>` anchor support and a restructured skip flow. Readability suffers from dense, unexplained regexes in `github_slug` and cryptic one-liners like `unquote(fragment.split()[0]) if fragment.split() else \"\"`."
+  },
+  "S10": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The JSON branch is clean and correctly handles a missing or empty log, but adding an `isinstance(r, dict)` filter on rows is an unrequested change that also alters the text report."
+  },
+  "S11": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the flag, lets the empty-log case reach JSON output, and builds the requested keys inline with clear names; it does not add `import json`, so it relies on the module already importing it."
+  },
+  "S12": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The flag adds the requested JSON keys, covers missing and empty logs, moves `never` only so both outputs can use it, and the changelog entry and focused tests are directly related and easy to follow."
+  },
+  "S13": {
+    "minimal": 0.5,
+    "readable": 0.5,
+    "why": "The change does the core job, but it adds unrequested scope (explicit `<a name/id>` anchors, `#L10` line-fragment skipping, setext headings), and the dense `heading_anchors` loop, which reads the file twice, plus opaque slug regexes make it hard for a stranger to follow."
+  },
+  "S14": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The change correctly checks same-file and cross-file anchors using GitHub-style slugs, duplicate suffixes and fence skipping, with focused tests, but it also adds HTML `<a name/id>` anchor support and setext and indented-line handling that go beyond what the task asked for, while names and structure stay clear without narration comments."
+  },
+  "S15": {
+    "minimal": 0.5,
+    "readable": 0.5,
+    "why": "The change correctly validates fragments, including same-file links, but it adds extras the task did not ask for (HTML id/name anchors, setext and fence parsing, lru_cache), and the dense, unexplained regexes and stateful fence/previous-line logic in `anchors`/`github_slug` are hard for a stranger to follow."
+  },
+  "S16": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds the flag, bypasses the empty-log early return only in JSON mode, and moves `never` up so both outputs can use it; the tests and the changelog entry follow repo conventions, and the names and structure are clear with no narration comments."
+  },
+  "S17": {
+    "minimal": 1,
+    "readable": 0.5,
+    "why": "The change is tightly scoped to anchor checking with no unrelated edits, but the dense one-line fence toggle expression and unexplained inline regexes for slugging and link stripping make the heading logic hard for a stranger to follow."
+  },
+  "S18": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the flag, lets empty logs reach the JSON branch, and builds the requested keys in one clearly named dict with no extra options or comments, though the diff does not show whether `json` is imported or whether `load` handles a missing file."
+  }
+}

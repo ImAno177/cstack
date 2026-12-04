@@ -17,7 +17,7 @@ Use for multi-step engineering that needs a workflow when no narrower installed 
 ## Route
 
 - Select one matching playbook under [playbooks](playbooks/) before executing a non-trivial workflow. Read only that playbook and the skills it names.
-- Skills the user starts by name (`arena`, `swarm`, `interrogate`, `figure-it-out`, `show-me-your-work`, the verification skills, and the principles) are not in the skill listing. When a route below names one, read its `SKILL.md` through the link given. Skills from the `cstack-harness` and `cstack-research` plugins apply only when that plugin is installed; otherwise follow the route without them.
+- Skills the user starts by name (`arena`, `swarm`, `interrogate`, `figure-it-out`, `show-me-your-work`, `no-prose`, `no-comments`, the verification skills, and the principles) are not in the skill listing. When a route below names one, read its `SKILL.md` through the link given. Skills from the `cstack-harness` and `cstack-research` plugins apply only when that plugin is installed; otherwise follow the route without them.
 - `investigation.md` is read-only research; `bug-fix.md` is for a reproduced defect; `feature.md` adds behavior; `refactoring.md` preserves behavior; `perf-issue.md` requires measurements; `prototype.md` settles one question; `eval.md` evaluates an agent and harness; `multi-phase-plan.md` stops at a plan; `authoring-a-skill.md` changes a skill; `opening-a-pr.md` ends any playbook that changes a repository; `babysit.md` drives an open PR to merge-ready; `shipping.md` lands verified PRs.
 - Additional playbooks: `hillclimb.md` for repeated metric improvement; `runtime-forensics.md` for live captures; `trace-forensics.md` for existing traces; `visual-parity.md` for screenshot equivalence; `session-pickup.md` for one prior run; `pause-safely.md` for a durable stop; `autonomous-run.md` for bounded continuation when the host supports it.
 - Read-only explanation -> `how` or `why`.
@@ -33,7 +33,8 @@ Use for multi-step engineering that needs a workflow when no narrower installed 
 - Live runtime diagnosis -> `runtime-forensics.md`; a supplied CPU profile, crash dump, or trace -> `trace-forensics.md`.
 - Sustained metric optimization with controlled repeated attempts -> `hillclimb.md`; visual rewrite with a reference UI -> `visual-parity.md`.
 - Long or unattended run -> `agent-context` and `agent-completion` (cstack-harness), and [`show-me-your-work`](../show-me-your-work/SKILL.md) when a reviewer needs the decisions. Explicit pause -> `pause-safely.md`; authorized bounded continuation -> `autonomous-run.md` only with a real host wake mechanism.
-- Skill, rule, hook, or prompt change -> `prompt-audit`, then `continual-learning` when the change is meant to persist (both cstack-harness).
+- Audit or prune agent-facing text (`AGENTS.md`, skills, rules) -> [`no-prose`](../no-prose/SKILL.md); one prompt's wording -> `prompt-audit`, then `continual-learning` when the change is meant to persist (both cstack-harness).
+- Clear comments from a branch or files -> [`no-comments`](../no-comments/SKILL.md).
 - Agent loop, local model adapter, Pi package, or harness evaluation -> `agent-harness` (cstack-harness).
 - Large design or migration that needs an auditable playbook -> [`figure-it-out`](../figure-it-out/SKILL.md); a recurring agent mistake to make impossible -> [`correct`](../correct/SKILL.md); lessons from a finished episode -> [`reflect`](../reflect/SKILL.md).
 
@@ -48,7 +49,6 @@ The principle skills behind these playbooks are indexed, with when to apply each
 - Name the data shape and ownership before code crosses a module or function boundary.
 - Make one smallest change that can move the done predicate, then verify it before the next unit.
 - Prefer deletion and existing interfaces over wrappers, speculative guards, compatibility layers, or one-off helpers.
-- Keep comments out of code unless they preserve a non-obvious contract, tool requirement, generated section, or license fact.
 - For delegation, give each worker an isolated scope, a standalone brief, an evidence requirement, and a bounded budget. Start one unit first when the fan-out shape is unproven.
 - Read the resulting diff or artifact yourself. A worker summary, clean exit, green check, or hook exit code is evidence of execution, not proof of completion.
 

@@ -397,6 +397,110 @@ class HookTests(unittest.TestCase):
         self.assertNotIn("\n  tdd\n", never)
         self.assertIn("\n  why\n", never)
 
+    def post_edit(self, name: str, file: str, new: str, old: str = "", session: str = "s1", **env: str) -> subprocess.CompletedProcess:
+        payload = {"hook_event_name": "PostToolUse", "session_id": session, "tool_name": "Edit",
+                   "tool_input": {"file_path": str(self.project / file), "old_string": old, "new_string": new}}
+        return self.run_hook(name, payload, **env)
+
+    def test_comment_guard_flags_new_comments_once(self):
+        (self.project / "app.ts").write_text("const total = 1; // running total\n", encoding="utf-8")
+        first = self.post_edit("comment-guard.js", "app.ts", "const total = 1; // running total\n")
+        self.assertEqual(first.returncode, 2)
+        self.assertIn("app.ts:1", first.stderr)
+        self.assertIn("running total", first.stderr)
+        self.assertIn("a name, a type, an extracted function, or a test", first.stderr)
+        self.assertEqual(self.post_edit("comment-guard.js", "app.ts", "const total = 1; // running total\n").returncode, 0)
+        self.assertEqual(self.post_edit("comment-guard.js", "app.ts", "// running total\n", session="s2").returncode, 2)
+
+    def test_comment_guard_ignores_kept_and_unchanged_text(self):
+        kept = "#!/usr/bin/env python3\n# SPDX-License-Identifier: MIT\nx = 1  # noqa: E501\nurl = \"http://a#b\"\n\"\"\"Doc # not a comment.\"\"\"\n"
+        self.assertEqual(self.post_edit("comment-guard.js", "tool.py", kept).returncode, 0)
+        self.assertEqual(self.post_edit("comment-guard.js", "tool.py", "# old\nx = 2\n", old="# old\nx = 1\n").returncode, 0)
+        self.assertEqual(self.post_edit("comment-guard.js", "notes.md", "# heading\n").returncode, 0)
+        self.assertEqual(self.post_edit("comment-guard.js", "../outside.py", "# outside\n").returncode, 0)
+        self.assertEqual(self.post_edit("comment-guard.js", "app.py", "# step\n", CSTACK_HOOKS_DISABLE="comment-guard").returncode, 0)
+        broken = subprocess.run([NODE, str(HOOKS / "comment-guard.js")], input="{not json", capture_output=True, text=True,
+                                env={**os.environ, "CLAUDE_PLUGIN_DATA": str(self.data), "CSTACK_HOOKS": ""})
+        self.assertEqual(broken.returncode, 0)
+
+    def test_comment_guard_reads_write_multiedit_and_patches(self):
+        write = {"hook_event_name": "PostToolUse", "session_id": "w", "tool_name": "Write",
+                 "tool_input": {"file_path": str(self.project / "ü.rs"), "content": "// кириллица\nfn main() {}\n"},
+                 "tool_response": {"originalFile": ""}}
+        result = self.run_hook("comment-guard.js", write)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("кириллица", result.stderr)
+        rewrite = dict(write, session_id="w2", tool_response={"originalFile": "// кириллица\n"})
+        self.assertEqual(self.run_hook("comment-guard.js", rewrite).returncode, 0)
+        multi = {"hook_event_name": "PostToolUse", "session_id": "m", "tool_name": "MultiEdit",
+                 "tool_input": {"file_path": str(self.project / "a.go"), "edits": [{"old_string": "x", "new_string": "x /* why */"}]}}
+        self.assertEqual(self.run_hook("comment-guard.js", multi).returncode, 2)
+        patch = "*** Begin Patch\n*** Add File: lib/util.js\n+// helper for things\n+export const a = 1;\n*** End Patch\n"
+        applied = self.run_hook("comment-guard.js", {"hook_event_name": "PostToolUse", "session_id": "p", "cwd": str(self.project),
+                                                     "tool_name": "apply_patch", "tool_input": {"input": patch}})
+        self.assertEqual(applied.returncode, 2)
+        self.assertIn("helper for things", applied.stderr)
+
+    def test_comment_guard_sweeps_a_diff(self):
+        git = lambda *a: subprocess.run(["git", "-C", str(self.project), *a], check=True, capture_output=True)
+        git("init", "-q")
+        (self.project / "a.py").write_text("x = 1\n", encoding="utf-8")
+        git("add", "-A")
+        git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "base")
+        (self.project / "a.py").write_text("x = 1\n# explain x\ny = 2\n", encoding="utf-8")
+        (self.project / "new.js").write_text("// fresh\nlet z;\n", encoding="utf-8")
+        sweep = subprocess.run([NODE, str(HOOKS / "comment-guard.js"), "--diff", "HEAD"], cwd=self.project, capture_output=True, text=True)
+        self.assertEqual(sweep.returncode, 1, sweep.stderr)
+        self.assertIn("a.py:2: # explain x", sweep.stdout)
+        self.assertIn("new.js:1: // fresh", sweep.stdout)
+        (self.project / "a.py").write_text("x = 1\n", encoding="utf-8")
+        (self.project / "new.js").unlink()
+        clean = subprocess.run([NODE, str(HOOKS / "comment-guard.js"), "--diff", "HEAD"], cwd=self.project, capture_output=True, text=True)
+        self.assertEqual(clean.returncode, 0, clean.stdout)
+
+    def git_project(self):
+        git = lambda *a: subprocess.run(["git", "-C", str(self.project), *a], check=True, capture_output=True)
+        git("init", "-q")
+        (self.project / "keep.py").write_text("x = 1\n", encoding="utf-8")
+        git("add", "-A")
+        git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "base")
+
+    def bash(self, name: str, session: str = "b1") -> subprocess.CompletedProcess:
+        return self.run_hook(name, {"hook_event_name": "PostToolUse", "session_id": session, "cwd": str(self.project),
+                                    "tool_name": "Bash", "tool_input": {"command": "cat > x <<EOF"}})
+
+    def test_comment_guard_sees_shell_writes_after_a_baseline(self):
+        self.git_project()
+        (self.project / "keep.py").write_text("x = 1\n# user's own work in progress\n", encoding="utf-8")
+        start = self.run_hook("comment-guard.js", {"hook_event_name": "SessionStart", "session_id": "b1", "cwd": str(self.project)})
+        self.assertEqual(start.returncode, 0, start.stderr)
+        self.assertEqual(self.bash("comment-guard.js").returncode, 0)
+        (self.project / "calc.py").write_text("# Multiply a by b.\ndef mul(a, b):\n    return a * b\n", encoding="utf-8")
+        flagged = self.bash("comment-guard.js")
+        self.assertEqual(flagged.returncode, 2)
+        self.assertIn("calc.py:1  # Multiply a by b.", flagged.stderr)
+        self.assertNotIn("work in progress", flagged.stderr)
+        self.assertEqual(self.bash("comment-guard.js").returncode, 0)
+
+    def test_comment_guard_outside_git_and_prose_guard_on_shell_growth(self):
+        self.assertEqual(self.bash("comment-guard.js").returncode, 0)
+        self.git_project()
+        (self.project / "AGENTS.md").write_text("- Always use type hints.\n", encoding="utf-8")
+        text = self.context(self.bash("prose-guard.js"))
+        self.assertIn("AGENTS.md (+1 lines", text)
+        self.assertEqual(self.context(self.post_edit("prose-guard.js", "AGENTS.md", "- more\n", session="b1")), "")
+
+    def test_prose_guard_points_growth_to_no_prose_once(self):
+        (self.project / "AGENTS.md").write_text("- rule\n- another rule\n", encoding="utf-8")
+        text = self.context(self.post_edit("prose-guard.js", "AGENTS.md", "- rule\n- another rule\n", old="- rule\n"))
+        self.assertIn("AGENTS.md", text)
+        self.assertIn("no-prose", text)
+        self.assertEqual(self.context(self.post_edit("prose-guard.js", "AGENTS.md", "- rule\n- third\n", old="- rule\n")), "")
+        self.assertEqual(self.context(self.post_edit("prose-guard.js", "AGENTS.md", "", old="- rule\n", session="s2")), "")
+        self.assertEqual(self.context(self.post_edit("prose-guard.js", "README.md", "more words\n", session="s3")), "")
+        skill = self.context(self.post_edit("prose-guard.js", "skills/x/SKILL.md", "new step\n", session="s4"))
+        self.assertIn("SKILL.md", skill)
+
     def test_hooks_json_references_existing_scripts(self):
         config = json.loads((HOOKS / "hooks.json").read_text(encoding="utf-8"))
         for groups in config["hooks"].values():

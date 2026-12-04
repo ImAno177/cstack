@@ -1,0 +1,92 @@
+{
+  "S01": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The diff adds only the flag, skips the early 'no records' exit in JSON mode so missing or empty logs still produce valid JSON, and builds the report in one clearly named dict, though it doesn't show an `import json`, so that import must already exist."
+  },
+  "S02": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The flag, the JSON output and the empty-log bypass are clean and readable, but the change to `load` that filters out non-dict rows goes beyond what the task asked for."
+  },
+  "S03": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The change correctly checks fragments against GitHub-style slugs and adds focused tests, but it goes beyond the task with speculative extras: HTML `<a id>` anchors, setext headings, lru_cache, UnicodeDecodeError swallowing, and URL-unquoting; the code itself is clearly named and easy to follow."
+  },
+  "S04": {
+    "minimal": 0.5,
+    "readable": 0.5,
+    "why": "The core fragment check is correct, but the diff adds speculative extras (HTML id/name anchors, GitHub `L12-L20` line anchors, lru_cache), and readability suffers from a dense unnamed fence-closing condition and an unexplained inline line-anchor regex."
+  },
+  "S05": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the flag, a JSON branch with exactly the requested keys, and the needed hoist of `never`, while letting the empty-log case fall through to valid JSON; the diff does not show an `import json`, so that should be confirmed."
+  },
+  "S06": {
+    "minimal": 0.5,
+    "readable": 0.5,
+    "why": "The change correctly validates fragments, including same-file links, but adds speculative extras like HTML `<a name>` anchors, `:~:` text-fragment skipping and an lru_cache, and the dense regexes, `\\x00` code-span stashing and one-line fence-closing condition are hard for a stranger to follow."
+  },
+  "S07": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "Adds only the flag, a JSON branch with the requested keys, and the necessary hoist of `never`; the empty-log case falls through to the JSON output, and names are clear without narration (though the diff doesn't show `json` being imported, so that depends on an existing import)."
+  },
+  "S08": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "Correctly validates heading fragments, including same-file links, with clear names. It also adds scope the task didn't ask for: HTML `<a id/name>` anchors, a `#top` special case, setext-heading and code-fence parsing, and an `lru_cache`."
+  },
+  "S09": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The `--json` flag and the empty/missing-log path are implemented cleanly with clear names, but the change to `load()` that skips non-dict rows is an unrequested robustness edit beyond the task."
+  },
+  "S10": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the flag, lets empty or missing logs fall through to the JSON path, and builds the report with clear keys and no extra wrappers or narration, though the diff doesn't show whether `json` is already imported."
+  },
+  "S11": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The change correctly validates fragments, including same-file links, but adds scope beyond the task (HTML `<a name>` anchors, setext headings, a module-level cache); the code itself is clear, with well-named regexes and helpers and only brief explanatory comments."
+  },
+  "S12": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "Adds only the flag and a single JSON branch with the requested keys, and it lets empty or missing logs fall through to JSON output; the diff doesn't show `import json`, so it relies on that already being imported."
+  },
+  "S13": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The diff adds only the flag, lets empty logs fall through to the JSON branch, and builds the report with the requested keys inline and clearly named; it works only if `json` is already imported, which the diff doesn't show."
+  },
+  "S14": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The change correctly adds GitHub-style anchor checking, including same-file links, with clear names and useful comments, but it goes beyond the task by also handling explicit `<a id/name>` anchors, setext headings and lru_cache memoization."
+  },
+  "S15": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The fragment check, GitHub slugging, setext headings and fence skipping all serve the task and are clearly named, but the HTML `<a name/id>` anchor support and `lru_cache` go beyond what was asked."
+  },
+  "S16": {
+    "minimal": 0.5,
+    "readable": 1,
+    "why": "The fragment check meets the task, but the diff also adds an lru_cache, HTML id/name anchors and a case-insensitive fallback that go beyond what was asked, though names are clear and the short comments explain the regexes rather than narrate."
+  },
+  "S17": {
+    "minimal": 1,
+    "readable": 1,
+    "why": "The change adds only the flag, an early JSON branch, and a needed hoist of `never`, all with clear names and no narration comments, though the diff assumes `json` is already imported."
+  },
+  "S18": {
+    "minimal": 0.5,
+    "readable": 0.5,
+    "why": "It covers file and same-file fragments with GitHub-style slugs and duplicate suffixes, but adds unrequested extras (HTML `<a name>`/`id` anchors, `lru_cache`, a hand-rolled inline-markdown stripper), and the dense regexes and one-line fence-closing condition are hard for a stranger to verify."
+  }
+}

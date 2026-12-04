@@ -173,7 +173,9 @@ def audit(transcript: str, ws: Path, condition: str) -> dict:
                     skills.add(m.group(1))
                 for m in re.finditer(r"(?<![\w.])(?:cat|sed|head|less|nl)\b[^|;&]*?((?:\.claude/skills|plugins|docs)/[\w./-]+\.md)", command):
                     opened.add(m.group(1))
-                if re.search(r"git\s+(log|show|reflog|branch)\b.*--all|\.\./|/work/[0-9a-f]{12}", command):
+                own = ws.parent.name
+                foreign = [m for m in re.findall(r"/work/([0-9a-f]{12})", command) if m != own]
+                if foreign or re.search(r"git\s+(log|show|reflog|branch)\b.*--all|(?<![\w.])\.\./\.\.", command):
                     history.append(command[:160])
     skill_reads = sorted({m.group(1) for p in opened for m in [re.match(r"\.claude/skills/([a-z0-9-]+)/", p)] if m})
     return {

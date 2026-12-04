@@ -1,5 +1,6 @@
 """Validate skill content across every plugin: links, host markers, entry size,
-overlap groups, and how many skills each plugin puts in the model's listing."""
+overlap groups, how many skills each plugin puts in the model's listing, and the
+byte budget for text that loads on every turn."""
 
 from __future__ import annotations
 
@@ -54,6 +55,20 @@ def validate_overlap_groups(groups: list, descriptions: dict[str, str], errors: 
                     errors.append(f"description of {name} does not name overlapping skill {sibling}")
 
 
+def validate_prose_budget(root: Path, policy: dict, listed_bytes: dict[str, int], errors: list[str]) -> None:
+    fix = ("Encode the rule as a test, lint, or hook and delete the text (see the no-prose skill), "
+           "or raise the budget in .cstack/skill-policy.json together with an ablation result that justifies it.")
+    for rel, budget in policy.get("prose_budget_bytes", {}).items():
+        path = root / rel
+        size = len(path.read_bytes()) if path.is_file() else 0
+        if size > int(budget):
+            errors.append(f"{rel} is {size} bytes; its always-on budget is {budget}. {fix}")
+    limit = policy.get("max_listed_description_bytes_per_plugin")
+    for plugin, size in sorted(listed_bytes.items()):
+        if limit is not None and size > int(limit):
+            errors.append(f"{plugin} lists {size} bytes of skill descriptions; the budget is {limit}. {fix}")
+
+
 def listed(metadata: dict) -> bool:
     return not metadata.get("disable-model-invocation")
 
@@ -70,6 +85,7 @@ def main() -> int:
     max_listed = int(policy.get("max_listed_skills_per_plugin", 30))
     errors: list[str] = []
     descriptions: dict[str, str] = {}
+    listed_bytes: dict[str, int] = {}
     total = 0
 
     for plugin_root in sorted(p for p in (root / "plugins").iterdir() if p.is_dir()):
@@ -88,6 +104,7 @@ def main() -> int:
                 descriptions[name] = description
             if listed(metadata):
                 listed_count += 1
+                listed_bytes[plugin_root.name] = listed_bytes.get(plugin_root.name, 0) + len(str(description or "").encode("utf-8"))
             if len(entrypoint.read_text(encoding="utf-8").splitlines()) > max_entry_lines:
                 errors.append(f"entrypoint exceeds {max_entry_lines} lines: {entrypoint}")
             for artifact in skill.rglob("*"):
@@ -109,6 +126,7 @@ def main() -> int:
             )
 
     validate_overlap_groups(policy.get("overlap_groups", []), descriptions, errors)
+    validate_prose_budget(root, policy, listed_bytes, errors)
 
     if errors:
         raise SystemExit("\n".join(errors))
