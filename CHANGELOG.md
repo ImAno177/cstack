@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove the stale, unlicensed vendored `android-testing-setup`; install `android/skills` instead. Sync `frontend-design` to anthropics/skills, add a host-neutral harness audit to `agent-harness`, fail validation when a skill's `license` names a missing file, and record the audit in `docs/skills-audit-2026-12-11.md`.
+
 ## 0.10.0
 
 Applies pstack 0.15.51's `/no-prose` to cstack itself and makes comment-free code the default. Evidence and decisions: `docs/prose-audit-2026-12-04.md`.

@@ -17,6 +17,7 @@ from build_manifests import CATALOG, frontmatter, outputs  # noqa: E402
 NAME_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$")
 MAX_DESCRIPTION = 1024
+LICENSE_FILE = re.compile(r"\bLICENSE(?:\.txt|\.md)?\b")
 HOOK_SCRIPT = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\"\\\s]+)")
 
 
@@ -36,6 +37,11 @@ def validate_skill(entry: Path, errors: list[str]) -> str | None:
         errors.append(f"missing skill description: {entry}")
     elif len(description) > MAX_DESCRIPTION:
         errors.append(f"description over {MAX_DESCRIPTION} characters: {entry}")
+    license_text = meta.get("license")
+    if isinstance(license_text, str):
+        for file in LICENSE_FILE.findall(license_text):
+            if not (entry.parent / file).is_file():
+                errors.append(f"license names {file}, which the skill folder lacks: {entry}")
     return name
 
 

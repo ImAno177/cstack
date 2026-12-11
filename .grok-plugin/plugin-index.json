@@ -6,10 +6,6 @@
       "components": {
         "skills": [
           {
-            "name": "android-testing-setup",
-            "description": "Analyze and create a testing strategy for native Android apps - install testing libraries, set up test infrastructure, create harnesses for unit tests, UI tests, screenshot tests, and end-to-end tests."
-          },
-          {
             "name": "architect",
             "description": "Sketch types, signatures, and module structure before code, design it at least twice, then stay in the loop while implementation fills in the sketch. Use for \"architect this\", \"design this\", a change that crosses a module or service boundary, or non-trivial work where jumping to code would lock in the wrong shape."
           },

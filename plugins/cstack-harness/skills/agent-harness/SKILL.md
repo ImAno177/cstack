@@ -5,7 +5,7 @@ description: "Design, debug, or evaluate the runtime around a model-driven agent
 
 # Agent harness
 
-Turn a model into a bounded, inspectable agent. Read [the harness matrix](references/harness-matrix.md) before choosing an architecture, [the LFM3/Pi notes](references/lfm3-pi.md) for that integration, and [the incident guards](references/incident-guards.md) before proposing a new hook, evaluator, batch path, or delegation policy.
+Turn a model into a bounded, inspectable agent. Read [the harness matrix](references/harness-matrix.md) before choosing an architecture, [the LFM3/Pi notes](references/lfm3-pi.md) for that integration, and [the incident guards](references/incident-guards.md) before proposing a new hook, evaluator, batch path, or delegation policy. To audit an existing harness for code written for an older model, follow [the harness audit](references/harness-audit.md).
 
 ## Not for
 

@@ -30,6 +30,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Anthropic skills
+
+`plugins/cstack/skills/frontend-design` is copied from [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) at commit 41bbe19 with its license in the skill folder. `plugins/cstack-harness/skills/prompt-audit` and `plugins/cstack-harness/skills/agent-harness/references/harness-audit.md` are adapted from the `prompt-audit` and `harness-audit` guides in the same repository's `claude-api` skill (commit c82f95b), released under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); cstack rewrites them in host-neutral terms and drops the Claude API specifics.
+
+## K-Dense scientific skills
+
+`plugins/cstack-research/skills/scientific-slides` and `plugins/cstack-research/skills/scientific-visualization` are adapted from [K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) under the MIT License; `scientific-slides/LICENSE` carries the notice.
+
 ## md-docs
 
 `plugins/cstack/skills/md-docs` is adapted from [iliaal/ai-skills](https://github.com/iliaal/ai-skills/tree/main/skills/md-docs) under the MIT License. cstack drops its `SPEC.md`, replaces host tool names with host-neutral wording, removes the `paths` activation filter, and requires confirmation and a backup before removing or regenerating existing content.
