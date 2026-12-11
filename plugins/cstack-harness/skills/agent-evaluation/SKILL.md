@@ -14,7 +14,6 @@ Evaluate the whole agent and harness, not only its final message.
 - Repeat each task at least three times; use five or more when comparing a small difference.
 - Define the evaluator and stopping rule before the agent runs. Keep the candidate from changing the task set, evaluator, or evidence threshold.
 - Compare a baseline against one changed variable at a time for causal questions. Use `arena` only when independent alternatives are the object of the experiment.
-- For tool orchestration, compare sequential direct calls with the candidate mode on the same task stream. Freeze concurrency, rate limits, retry policy, and output reduction so the mode is the measured variable.
 
 ## Measure
 

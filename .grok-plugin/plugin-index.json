@@ -94,10 +94,6 @@
             "description": "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /ketchup."
           },
           {
-            "name": "ketchup-video",
-            "description": "Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Use for /ketchup-video."
-          },
-          {
             "name": "maintain-formal-verification-skill",
             "description": "Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code. Use for /maintain-formal-verification-skill, \"is the model still true to the code\", or after merges and refactors that touched verified code without rechecking it."
           },
@@ -146,20 +142,12 @@
             "description": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones."
           },
           {
-            "name": "principle-explain-the-number",
-            "description": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think."
-          },
-          {
             "name": "principle-fix-root-causes",
             "description": "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate."
           },
           {
             "name": "principle-foundational-thinking",
             "description": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
-          },
-          {
-            "name": "principle-guard-the-context-window",
-            "description": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads."
           },
           {
             "name": "principle-laziness-protocol",
@@ -361,10 +349,6 @@
           {
             "name": "prompt-audit",
             "description": "Audit skills, rules, AGENTS files, hooks, tool descriptions, and agent configuration for stale model-specific cruft, conflicts, broken paths, and over-steering. Use before editing or after a model or host release. Not for code review (use `change-review` (cstack plugin)) or for writing a new skill from scratch (use `default-mode` (cstack plugin) and its authoring-a-skill playbook)."
-          },
-          {
-            "name": "tool-orchestration",
-            "description": "Choose direct, parallel, programmatic, async, or offline batch tool execution from dependencies, side effects, and latency. Use when optimizing tool calls or designing an agent workflow; not for fanning out whole agents (`multi-agent-workflow`)."
           }
         ]
       }

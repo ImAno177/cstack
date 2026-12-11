@@ -43,14 +43,13 @@ The 24 principle skills are the reasons behind cstack's playbooks. Each is a sho
 | --- | --- |
 | `principle-fix-root-causes` | Debugging any symptom |
 | [`principle-attack-the-premise`](../../principle-attack-the-premise/SKILL.md) | Two or more fixes that share one premise have failed the same gate |
-| [`principle-explain-the-number`](../../principle-explain-the-number/SKILL.md) | Before measuring, and before trusting or reporting a measured number |
+| `benchmark-checklist` | Before measuring, and before trusting or reporting a measured number |
 | [`principle-test-behavior-not-implementation`](../../principle-test-behavior-not-implementation/SKILL.md) | Writing, changing, or keeping a test |
 
 ## Delegation and long runs
 
 | Principle | Apply when |
 | --- | --- |
-| [`principle-guard-the-context-window`](../../principle-guard-the-context-window/SKILL.md) | Large outputs, long files, repeated reads, or fan-out planning |
 | [`principle-never-block-on-human`](../../principle-never-block-on-human/SKILL.md) | Tempted to ask before a reversible action the task already authorizes |
 | [`principle-encode-lessons-in-structure`](../../principle-encode-lessons-in-structure/SKILL.md) | Writing the same instruction a second time, or a recurring correction |
 
