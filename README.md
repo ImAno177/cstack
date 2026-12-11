@@ -8,7 +8,7 @@ A skill marketplace for coding agents. One repository holds three plugins; insta
 | `cstack-harness` | `cstack-harness@cstack` | Building and running agents: long-run context, completion checks, multi-agent work, evaluation, prompt and skill audits. | 7 / 7 |
 | `cstack-research` | `cstack-research@cstack` | Research and ML: literature reviews with verified citations, scientific figures and slides, Kaggle benchmarks, LoRA fine-tuning, quantization. | 6 / 6 |
 
-"Listed" skills have their description in the model's context on every turn, and the model picks them on its own. The other skills run only when you type them (`/cstack:<name>`) or when a listed skill, usually `default-mode`, links to them. Five of the six `if-u-are-<model>` skills are not listed: the `model-skill` hook injects the one for the model the host reports. `if-u-are-haiku-5-5` stays listed because the Haiku subagents preload it, and Claude Code does not preload an unlisted skill.
+"Listed" skills have their description in the model's context on every turn, and the model picks them on its own. The other skills run only when you type them (`/cstack:<name>`) or when a listed skill, usually `default-mode`, links to them. Seven of the eight `if-u-are-<model>` skills are not listed: the `model-skill` hook injects the one for the model the host reports. `if-u-are-haiku-5-5` stays listed because the Haiku subagents preload it, and Claude Code does not preload an unlisted skill.
 
 ## Layout
 

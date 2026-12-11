@@ -160,12 +160,16 @@ class HookTests(unittest.TestCase):
             ("gpt-6.2-sol", "if-u-are-gpt-6-2-sol"),
             ("gpt-6.2-astra", "if-u-are-gpt-6-2-astra"),
             ("gpt-5.6-luna", "if-u-are-gpt-5-6-luna"),
+            ("gemini-4-neon", "if-u-are-gemini-4-neon"),
+            ("gemini-4-neon-xhigh", "if-u-are-gemini-4-neon"),
+            ("gemini-4-hydrogen", "if-u-are-gemini-4-hydrogen"),
         ]:
             text = self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "session_id": "s", "model": model}))
             self.assertIn(skill, text)
             self.assertNotIn("\n---\n", text[:400])
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-x"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-6.1-sol"})), "")
+        self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gemini-3.8-flash"})), "")
 
     def test_model_skill_for_subagents(self):
         forced = self.run_hook(

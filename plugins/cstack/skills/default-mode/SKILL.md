@@ -49,6 +49,7 @@ The principle skills behind these playbooks are indexed, with when to apply each
 - Make one smallest change that can move the done predicate, then verify it before the next unit.
 - Prefer deletion and existing interfaces over wrappers, speculative guards, compatibility layers, or one-off helpers.
 - For delegation, give each worker an isolated scope, a standalone brief, an evidence requirement, and a bounded budget. Start one unit first when the fan-out shape is unproven.
+- Cap large output before reading it (`| head -n 80`, `wc -l` first). Keep summaries and `file:line` pointers in the main thread, not raw payloads.
 - Read the resulting diff or artifact yourself. A worker summary, clean exit, green check, or hook exit code is evidence of execution, not proof of completion.
 
 ## Not for
