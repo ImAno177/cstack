@@ -106,11 +106,11 @@ python scripts/build_manifests.py      # regenerate every host manifest from .cs
 python scripts/validate_plugin.py      # catalog, manifests, skill and agent frontmatter, hook paths
 python scripts/validate_skill_stack.py # links, entry size, overlap groups, listing budget per plugin
 python -m unittest discover -s tests -p 'test_*.py'
-python scripts/check_change_rules.py    # CHANGELOG line, a test for code, no new comments
+python scripts/check_change_rules.py    # a test for code, no new comments
 ```
 
 CI runs the same commands. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for adding a skill or a plugin.
 
 ## License
 
-[MIT](LICENSE). Adapted skills keep their upstream notices; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+[MIT](LICENSE). Adapted skills keep their upstream notices; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
