@@ -18,15 +18,15 @@ Take the simple path when unsure.
 
 ## 2. Explore (complex only)
 
-Split the question into 2-4 angles, each a distinct slice of the subsystem. Start one read-only explorer per angle together, each with [references/explorer-prompt.md](references/explorer-prompt.md) and its angle filled in. Use a fast model for explorers and the strongest model for the explainer, per [subagents](../default-mode/references/subagents.md).
+Split the question into 2-4 angles, each a distinct slice of the subsystem, and trace each with [references/explorer-prompt.md](references/explorer-prompt.md). When the host and user allow delegation, start one read-only explorer per angle together on a fast model, per [subagents](../default-mode/references/subagents.md); otherwise trace the angles yourself, one after another.
 
 ## 3. Synthesize (complex only)
 
-Start one explainer once every explorer returns, with [references/explainer-prompt.md](references/explainer-prompt.md) and all explorer findings filled in.
+Once every angle is traced, write the explanation yourself with [references/explainer-prompt.md](references/explainer-prompt.md) and all findings filled in.
 
 ## 4. Present
 
-Spot-check one or two claims against the code (open the cited file and line), then present the explainer's output. Light edits for clarity or conversation context are fine; do not substantially rewrite it. Replace any claim the code contradicts.
+Spot-check one or two claims against the code (open the cited file and line), replace any claim the code contradicts, then present the explanation.
 
 ## Output format
 
