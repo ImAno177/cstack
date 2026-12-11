@@ -385,10 +385,10 @@ model = AutoModelForCausalLM.from_pretrained(
   - 4-bit Llama 2 7B: 4GB
   - 4-bit Llama 2 13B: 8GB
   - 4-bit Llama 2 70B: 24GB
-- **CUDA**: 11.1+ (12.0+ recommended)
-- **PyTorch**: 2.0+
+- **PyTorch**: 2.4+ (bitsandbytes 0.50)
+- **Python**: 3.10+
 
-**Supported platforms**: NVIDIA GPUs (primary), AMD ROCm, Intel GPUs (experimental)
+**Supported platforms**: NVIDIA CUDA, AMD ROCm (stable since 0.50), Intel XPU and Gaudi, CPU, Apple MPS (4-bit and LLM.int8() since 0.50, torch 2.9+; no 8-bit optimizers yet)
 
 ## Resources
 

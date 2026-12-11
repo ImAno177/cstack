@@ -13,6 +13,16 @@ Read [the full guide](references/full-guide.md) before writing any PEFT code. It
 - Read [advanced-usage](references/advanced-usage.md) before using DoRA or another non-default variant, or multi-adapter serving.
 - Read [troubleshooting](references/troubleshooting.md) as soon as an install, CUDA, out-of-memory, or adapter-loading error appears.
 
+## Current versions
+
+PEFT 0.22 needs Python 3.11 and Transformers 5.17 or newer; Transformers 5.24+ requires PEFT 0.22. Check both before debugging. In PEFT 0.22:
+
+- `modules_to_save` matches the whole submodule name, so `"classifier"` no longer matches `other_classifier`. Write full names.
+- `prepare_model_for_kbit_training` uses non-reentrant activation checkpointing by default.
+- Loading an adapter warns on missing or unexpected keys; treat that warning as a failed load, or pass `strict_adapter_check="error"`.
+- For a quantized base, initialize with `replace_lora_weights_loftq` or `replace_lora_weights_pissa` (bitsandbytes 4-bit and safetensors only); `init_lora_weights="pissa"` does not work on quantized weights.
+- Merging into a 4-bit base does not restore the original quantized weights; merge into the full-precision base for release.
+
 ## Not for
 
 - Full fine-tuning of small models (<1B parameters) or work that needs maximum quality at any compute cost.

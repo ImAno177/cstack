@@ -7,8 +7,8 @@ const table = [
   [/opus-5-5/, 'if-u-are-opus-5-5'],
   [/sonnet-5-5/, 'if-u-are-sonnet-5-5'],
   [/haiku-5-5/, 'if-u-are-haiku-5-5'],
-  [/gpt-6-astra/, 'if-u-are-gpt-6-astra'],
-  [/gpt-6\.1-sol/, 'if-u-are-gpt-6-1-sol'],
+  [/gpt-6\.2-astra/, 'if-u-are-gpt-6-2-astra'],
+  [/gpt-6\.2-sol/, 'if-u-are-gpt-6-2-sol'],
   [/gpt-5\.6-luna/, 'if-u-are-gpt-5-6-luna']
 ];
 

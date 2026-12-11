@@ -22,10 +22,10 @@ plugins/<plugin>/           one installable plugin
 .claude-plugin/ .agents/plugins/ .grok-plugin/ .cursor-plugin/   generated marketplaces
 skills.sh.json              generated skill paths for `npx skills`
 AGENTS.md                   cross-project instructions you can import (not loaded by any plugin)
-scripts/ tests/ benchmarks/ docs/   repository tooling, not installed
+scripts/ tests/              repository tooling, not installed
 ```
 
-Everything an installed plugin needs lives inside its `plugins/<name>/` folder, because hosts copy only that folder. [docs/architecture.md](docs/architecture.md) explains the split and the research behind it.
+Everything an installed plugin needs lives inside its `plugins/<name>/` folder, because hosts copy only that folder.
 
 ## Install
 
@@ -80,7 +80,7 @@ npx skills add android/skills
 npx skills add anthropics/skills
 ```
 
-Cloudflare and Hugging Face also publish Claude Code, Codex, and Cursor marketplaces in those repositories, and Android (`android-skills@android-skills`) and Anthropic (`/plugin marketplace add anthropics/skills`) publish Claude Code marketplaces. Android's `testing-setup` replaces cstack's former `android-testing-setup`; Anthropic's `frontend-design` replaces cstack's former copy, and its `mcp-builder` and `skill-creator` cover MCP servers and skill evals, which cstack does not. [docs/skills-audit-2026-12-11.md](docs/skills-audit-2026-12-11.md) lists what cstack holds, lacks, and dropped.
+Cloudflare and Hugging Face also publish Claude Code, Codex, and Cursor marketplaces in those repositories, and Android (`android-skills@android-skills`) and Anthropic (`/plugin marketplace add anthropics/skills`) publish Claude Code marketplaces. Android's `testing-setup` replaces cstack's former `android-testing-setup`; Anthropic's `frontend-design` replaces cstack's former copy, and its `mcp-builder` and `skill-creator` cover MCP servers and skill evals, which cstack does not.
 
 ## Hooks
 
@@ -109,7 +109,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 python scripts/check_change_rules.py    # CHANGELOG line, a test for code, no new comments
 ```
 
-CI runs the same commands. [docs/prose-audit-2026-12-04.md](docs/prose-audit-2026-12-04.md) records the blinded ablation that cut `AGENTS.md` to its guardrails; `benchmarks/ablation/run_ablation.py` repeats it. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for adding a skill or a plugin, [docs/releasing.md](docs/releasing.md) the release steps, and [docs/routing-benchmark.md](docs/routing-benchmark.md) and [docs/skill-effect-benchmark.md](docs/skill-effect-benchmark.md) how to measure a change.
+CI runs the same commands. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for adding a skill or a plugin.
 
 ## License
 

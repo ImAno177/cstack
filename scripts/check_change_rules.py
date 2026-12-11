@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-USER_VISIBLE = ("plugins/", "scripts/", ".github/", ".cstack/", "benchmarks/")
+USER_VISIBLE = ("plugins/", "scripts/", ".github/", ".cstack/")
 CODE = (".py", ".js")
-CODE_DIRS = ("scripts/", "plugins/cstack/hooks/", "benchmarks/")
+CODE_DIRS = ("scripts/", "plugins/cstack/hooks/")
 
 
 def git(*args: str) -> str:
@@ -26,7 +26,7 @@ def changed_files(base: str) -> list[str]:
 def violations(files: list[str]) -> list[str]:
     errors = []
     if any(f.startswith(USER_VISIBLE) for f in files) and "CHANGELOG.md" not in files:
-        errors.append("this change touches plugins, scripts, CI, policy, or benchmarks but not CHANGELOG.md: "
+        errors.append("this change touches plugins, scripts, CI, or policy but not CHANGELOG.md: "
                       "add one line under '## Unreleased' that says what changed for a user.")
     code = [f for f in files if f.endswith(CODE) and f.startswith(CODE_DIRS) and "/skills/" not in f]
     if code and not any(f.startswith("tests/") for f in files):
