@@ -25,7 +25,6 @@ Use for multi-step engineering that needs a workflow when no narrower installed 
 - New behavior or structural change -> `architect` when a boundary changes, then the implementation skill.
 - Novel design fork -> [`principle-exhaust-design-space`](../principle-exhaust-design-space/SKILL.md), then prototype behavior through the available tools.
 - Several independent workers, only on large or hard work where they pay for 1.5 to 4 times the tokens -> `multi-agent-workflow` (cstack-harness); same-task alternatives -> [`arena`](../arena/SKILL.md); coverage slices -> [`swarm`](../swarm/SKILL.md).
-- Parallel, async, programmatic, or offline batch tool calls -> `tool-orchestration` (cstack-harness).
 - Adversarial review -> [`interrogate`](../interrogate/SKILL.md); one change -> `change-review`; whole repository -> `repo-audit`; threat model or secrets -> `security-audit`; what a small change breaks elsewhere -> `blast-radius`.
 - Proving UI, CLI, or service behavior the way a user would -> `webapp-testing` for a web app now, [`create-verification-skill`](../create-verification-skill/SKILL.md) for a repeatable project harness.
 - Research question answered from papers -> `literature-review` (cstack-research).
