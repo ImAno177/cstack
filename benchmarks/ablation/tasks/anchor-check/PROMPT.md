@@ -1,1 +1,0 @@
-`scripts/validate_skill_stack.py` ignores the `#fragment` part of internal links, so a link to a heading that was later renamed still passes. Make it fail on a link whose heading anchor does not exist in the target file, including same-file links like `(#shape)`. Use GitHub's rules for turning a heading into an anchor.

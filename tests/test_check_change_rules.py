@@ -22,7 +22,8 @@ class ChangeRuleTests(unittest.TestCase):
 
     def test_skill_scripts_and_docs_only_changes(self):
         self.assertEqual(violations(["plugins/cstack/skills/x/scripts/run.py", "CHANGELOG.md"]), [])
-        self.assertEqual(violations(["README.md", "docs/architecture.md"]), [])
+        self.assertEqual(violations(["README.md", "CONTRIBUTING.md"]), [])
+        self.assertEqual(violations(["notes/run.py"]), [])
         self.assertEqual(violations([]), [])
 
 

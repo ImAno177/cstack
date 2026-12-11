@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace `if-u-are-gpt-6-astra` and `if-u-are-gpt-6-1-sol` with `if-u-are-gpt-6-2-astra` and `if-u-are-gpt-6-2-sol`, written from OpenAI's GPT-6.2 guide and system card and from user reports on Hacker News and the Codex issue tracker; keep `if-u-are-gpt-5-6-luna`. The `model-skill` hook maps the new ids.
+- Remove `docs/`, `benchmarks/`, `scripts/evaluate_skill_routing.py`, and the benchmark CI steps: the repository holds skills and the tooling that ships them.
 - Remove the stale, unlicensed vendored `android-testing-setup`; install `android/skills` instead. Sync `frontend-design` to anthropics/skills, add a host-neutral harness audit to `agent-harness`, fail validation when a skill's `license` names a missing file, and record the audit in `docs/skills-audit-2026-12-11.md`.
 - Make skills host- and product-neutral: drop the LFM3/Pi reference and product names from `agent-harness`, host lists from `default-mode`, `prompt-audit`, and `continual-learning`; rewrite vague or promotional descriptions of `conventional-commit`, `create-pr`, `typescript-best-practices`, `peft-lora-qlora`, and `bitsandbytes-quantization`; `create-pr` names new branches `<type>/<topic>`.
 - Breaking: rename `create-pr` to `pull-request`, and remove the vendored `frontend-design`; install it from anthropics/skills.

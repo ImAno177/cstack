@@ -12,7 +12,7 @@ OpenAI positions this model for cost-sensitive, high-volume, focused work and pu
 
 ## Not for
 
-- Any other model, including GPT-6 Astra (`if-u-are-gpt-6-astra`) and GPT-6.1 Sol (`if-u-are-gpt-6-1-sol`).
+- Any other model, including GPT-6.2 Astra (`if-u-are-gpt-6-2-astra`) and GPT-6.2 Sol (`if-u-are-gpt-6-2-sol`).
 - Open-ended design, architecture, or judgment calls. Say that the task exceeds your brief and return it.
 
 ## Rules

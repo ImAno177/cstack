@@ -27,9 +27,6 @@ jobs:
       - run: python scripts/validate_plugin.py
       - run: python scripts/validate_skill_stack.py
       - run: python -m unittest discover -s tests -p 'test_*.py'
-      - run: python -m py_compile benchmarks/reproduction/run_codex_ab.py benchmarks/reproduction/micrograd/grade.py
-      - run: python benchmarks/reproduction/run_codex_ab.py --help
-      - run: python -m py_compile benchmarks/ablation/run_ablation.py benchmarks/ablation/grade.py
       - if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}

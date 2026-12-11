@@ -4,7 +4,7 @@ This file is for people changing this repository. Users install the plugins unde
 
 ## Before you change anything
 
-- Read [README.md](README.md) for the layout and [docs/architecture.md](docs/architecture.md) for why it is shaped this way.
+- Read [README.md](README.md) for the layout.
 - Check `git status` and keep unrelated changes out of your commits. Stage paths explicitly.
 
 ## Add or change a skill
@@ -15,7 +15,7 @@ This file is for people changing this repository. Users install the plugins unde
 4. Keep the entrypoint under `max_entry_lines` lines. Move detail to `references/` one level deep and deterministic steps to `scripts/`.
 5. Link only to files inside the same plugin. Name a skill from another plugin in text, with its plugin, instead of linking to it.
 6. Run `python scripts/build_manifests.py`, because the Grok index lists every skill description.
-7. Before you claim the skill helps, run it: see [docs/skill-effect-benchmark.md](docs/skill-effect-benchmark.md).
+7. Before you claim the skill helps, run a real task with and without it.
 
 Do not copy another project's published skills into this repository. Link to them from the README instead. A skill adapted from another project keeps its license notice in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) or in the skill folder.
 
@@ -32,10 +32,9 @@ python scripts/build_manifests.py --check
 python scripts/validate_plugin.py
 python scripts/validate_skill_stack.py
 python -m unittest discover -s tests -p 'test_*.py'
-python -m py_compile benchmarks/reproduction/run_codex_ab.py benchmarks/reproduction/micrograd/grade.py
 python scripts/check_change_rules.py --base origin/main
 ```
 
-`check_change_rules.py` fails a change that touches plugins, scripts, CI, policy, or benchmarks without a `CHANGELOG.md` line, changes code without a test, or adds code comments. The validators' messages name the fix for every other rule.
+`check_change_rules.py` fails a change that touches plugins, scripts, CI, or policy without a `CHANGELOG.md` line, changes code without a test, or adds code comments. The validators' messages name the fix for every other rule.
 
 The Python dependency is `pyyaml`; the hook tests need Node.js. Run `claude plugin validate plugins/<plugin>` when Claude Code is installed.

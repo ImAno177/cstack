@@ -157,13 +157,15 @@ class HookTests(unittest.TestCase):
             ("claude-sonnet-5-5", "if-u-are-sonnet-5-5"),
             ("sonnet", "if-u-are-sonnet-5-5"),
             ("claude-fable-5-2[1m]", "if-u-are-fable-5-2"),
-            ("gpt-6.1-sol", "if-u-are-gpt-6-1-sol"),
+            ("gpt-6.2-sol", "if-u-are-gpt-6-2-sol"),
+            ("gpt-6.2-astra", "if-u-are-gpt-6-2-astra"),
             ("gpt-5.6-luna", "if-u-are-gpt-5-6-luna"),
         ]:
             text = self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "session_id": "s", "model": model}))
             self.assertIn(skill, text)
             self.assertNotIn("\n---\n", text[:400])
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-x"})), "")
+        self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-6.1-sol"})), "")
 
     def test_model_skill_for_subagents(self):
         forced = self.run_hook(

@@ -62,12 +62,12 @@
             "description": "Load once at the start of a task when your harness names you as GPT-5.6 Luna (gpt-5.6-luna), including as a subagent. Applies OpenAI's GPT-5.6 guidance to the small tier. Not for any other model."
           },
           {
-            "name": "if-u-are-gpt-6-1-sol",
-            "description": "Load once at the start of non-trivial work when your harness names you as GPT-6.1 Sol (gpt-6.1-sol). Applies OpenAI's GPT-6 family guidance to this model. Not for any other model."
+            "name": "if-u-are-gpt-6-2-astra",
+            "description": "Load once at the start of non-trivial work when your harness names you as GPT-6.2 Astra (gpt-6.2-astra). Corrects this model's documented and user-reported habits. Not for any other model."
           },
           {
-            "name": "if-u-are-gpt-6-astra",
-            "description": "Load once at the start of non-trivial work when your harness names you as GPT-6 Astra (gpt-6-astra). Corrects this model's documented habits. Not for any other model."
+            "name": "if-u-are-gpt-6-2-sol",
+            "description": "Load once at the start of non-trivial work when your harness names you as GPT-6.2 Sol (gpt-6.2-sol), including as a subagent. Corrects this model's documented and user-reported habits. Not for any other model."
           },
           {
             "name": "if-u-are-haiku-5-5",
