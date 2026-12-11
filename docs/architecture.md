@@ -71,7 +71,7 @@ Static checks catch authoring mistakes but do not predict whether a skill helps.
 
 ## Harness rule
 
-For local model and Pi work, keep model adaptation, tool registry, loop control, state, and evaluation separate. Use `plugins/cstack-harness/skills/agent-harness/references/lfm3-pi.md` for the LFM3-specific constraints. A final model sentence is not proof that a harness worked.
+For local-model work, keep model adaptation, tool registry, loop control, state, and evaluation separate, and read the model card for the roles it is not suited to. A final model sentence is not proof that a harness worked.
 
 ## Other design sources
 

@@ -67,3 +67,17 @@ Claude Code also ships built-in `/code-review`, `/security-review`, `/simplify`,
 - `pin-rule` is listed but linked from no skill; only the README names it, and its description carries the routing.
 - The listed `typescript-best-practices`, `md-docs`, and the three research ML skills have no route from `default-mode`; they rely on their descriptions. The 2026-12-04 ablation saw no listed skill opened on out-of-scope tasks, so pruning them needs an in-scope ablation first.
 - Routing has not been re-measured for this change; it removes one listed skill and changes no description.
+
+## 6. Second pass: generality
+
+A scan of all 86 skills for product names, host lists, model ids, and vague or promotional descriptions.
+
+| Change | Reason |
+| --- | --- |
+| `agent-harness` description names the work instead of five products (Codex, Claude Code, DSH, Pi, Prime Agent); `references/lfm3-pi.md` and the Node/Pi coding line removed | One model's integration notes and one runtime's file conventions are not general harness guidance. `harness-matrix.md` keeps the product comparison as reference. |
+| `default-mode`, `prompt-audit`, `continual-learning` say "the current host" instead of listing four hosts; the Git Bash and `adb` line leaves `default-mode` | A host list goes stale when a host is added; a single-tool Windows tip does not belong in the always-relevant router. |
+| Descriptions of `conventional-commit`, `create-pr`, `typescript-best-practices` say what the skill produces, not "best conventions" or "best practices" | The model routes on the description; a vague one cannot be told apart from a neighbor. |
+| `peft-lora-qlora` and `bitsandbytes-quantization` descriptions lose upstream marketing figures ("25+ methods", "50-75%") and point at each other | Unverified numbers in a routing text; the two skills overlap on QLoRA. |
+| `create-pr` names new branches `<type>/<topic>` unless the host or user assigns one | Branch names were left to chance. |
+
+Kept on purpose: `if-u-are-<model>` skills (model-specific by design), "on Claude Code, …" hints that sit beside a host-neutral instruction, the `frontend-design` text (verbatim upstream), and `write-kaggle-benchmarks` (a tool-specific skill in the research plugin). Listed descriptions in `cstack` stay under the 6,600-byte budget.

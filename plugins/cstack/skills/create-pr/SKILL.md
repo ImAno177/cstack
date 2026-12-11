@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Create Pull Requests following best conventions. Use when opening PRs, writing or editing PR descriptions, or preparing changes for review. Not for committing (use `conventional-commit`), reviewing a diff (use `change-review`), or merging (use `default-mode` and its shipping playbook).
+description: "Open a pull request a reviewer can judge in a minute: a `type/topic` branch, a Conventional Commits title, and a body with scope, blast radius, and verification. Use when opening a PR or editing its description. Not for committing (`conventional-commit`), reviewing a diff (`change-review`), or merging (`default-mode`'s shipping playbook)."
 license: MIT
 compatibility: Requires GitHub CLI (gh) authenticated and available
 metadata:

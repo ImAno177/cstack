@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Remove the stale, unlicensed vendored `android-testing-setup`; install `android/skills` instead. Sync `frontend-design` to anthropics/skills, add a host-neutral harness audit to `agent-harness`, fail validation when a skill's `license` names a missing file, and record the audit in `docs/skills-audit-2026-12-11.md`.
+- Make skills host- and product-neutral: drop the LFM3/Pi reference and product names from `agent-harness`, host lists from `default-mode`, `prompt-audit`, and `continual-learning`; rewrite vague or promotional descriptions of `conventional-commit`, `create-pr`, `typescript-best-practices`, `peft-lora-qlora`, and `bitsandbytes-quantization`; `create-pr` names new branches `<type>/<topic>`.
 
 ## 0.10.0
 

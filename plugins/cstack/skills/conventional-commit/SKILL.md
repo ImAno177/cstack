@@ -1,7 +1,6 @@
 ---
 name: conventional-commit
-description: Create conventional commit messages following best conventions. Use when committing code changes, writing commit
-  messages, or formatting git history. Follows conventional commits specification. Not for branch, push, or PR policy; follow the repository's AGENTS.md for those.
+description: "Write Conventional Commits messages (`type(scope): subject`, body, breaking-change footer) and stage only the task's paths. Use when committing changes or rewording a commit message. Not for branch, push, or PR policy; follow the repository's AGENTS.md for those."
 license: MIT
 metadata:
   version: 1.0.1

@@ -27,7 +27,7 @@
           },
           {
             "name": "conventional-commit",
-            "description": "Create conventional commit messages following best conventions. Use when committing code changes, writing commit messages, or formatting git history. Follows conventional commits specification. Not for branch, push, or PR policy; follow the repository's AGENTS.md for those."
+            "description": "Write Conventional Commits messages (`type(scope): subject`, body, breaking-change footer) and stage only the task's paths. Use when committing changes or rewording a commit message. Not for branch, push, or PR policy; follow the repository's AGENTS.md for those."
           },
           {
             "name": "correct",
@@ -39,7 +39,7 @@
           },
           {
             "name": "create-pr",
-            "description": "Create Pull Requests following best conventions. Use when opening PRs, writing or editing PR descriptions, or preparing changes for review. Not for committing (use `conventional-commit`), reviewing a diff (use `change-review`), or merging (use `default-mode` and its shipping playbook)."
+            "description": "Open a pull request a reviewer can judge in a minute: a `type/topic` branch, a Conventional Commits title, and a body with scope, blast radius, and verification. Use when opening a PR or editing its description. Not for committing (`conventional-commit`), reviewing a diff (`change-review`), or merging (`default-mode`'s shipping playbook)."
           },
           {
             "name": "create-verification-skill",
@@ -275,7 +275,7 @@
           },
           {
             "name": "typescript-best-practices",
-            "description": "TypeScript best practices. Use when reading or editing any .ts or .tsx file."
+            "description": "Type-safe TypeScript rules (discriminated unions, branded types, no `as` casts, boundary validation, exhaustiveness) with worked patterns. Use when writing or editing .ts or .tsx files. Not for JavaScript-only projects or build configuration."
           },
           {
             "name": "unslop",
@@ -348,7 +348,7 @@
           },
           {
             "name": "agent-harness",
-            "description": "Design, debug, or evaluate the runtime around a model-driven agent: loop, model adapter, tools, context, permissions, orchestration, extensibility, and verification. Use for Codex, Claude Code, DSH, Pi, Prime Agent, local-model integrations, or coding-agent harnesses; not for ordinary application code."
+            "description": "Design, debug, or evaluate the runtime around a model-driven agent: loop, model adapter, tools, context, permissions, orchestration, extensibility, and verification. Use when building or changing an agent loop, tool layer, or coding-agent harness, or auditing one after a model release; not for ordinary application code."
           },
           {
             "name": "continual-learning",
@@ -379,7 +379,7 @@
         "skills": [
           {
             "name": "bitsandbytes-quantization",
-            "description": "Quantizes LLMs to 8-bit or 4-bit for 50-75% memory reduction with minimal accuracy loss. Use when GPU memory is limited, need to fit larger models, or want faster inference. Supports INT8, NF4, FP4 formats, QLoRA training, and 8-bit optimizers. Works with HuggingFace Transformers. Not for CPU-only inference (GGUF) or production serving throughput (GPTQ/AWQ)."
+            "description": "Load LLMs in 8-bit or 4-bit (INT8, NF4, FP4) with bitsandbytes and Hugging Face Transformers, and use 8-bit optimizers, to fit a model in limited GPU memory. Measure the accuracy cost on your task. Use when a model does not fit the GPU or for QLoRA's quantized base. Not for CPU-only inference (GGUF) or production serving throughput (GPTQ/AWQ)."
           },
           {
             "name": "literature-review",
@@ -387,7 +387,7 @@
           },
           {
             "name": "peft-lora-qlora",
-            "description": "Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA, and 25+ methods. Use when fine-tuning large models (7B-70B) with limited GPU memory, when you need to train <1% of parameters with minimal accuracy loss, or for multi-adapter serving. HuggingFace's official library integrated with transformers ecosystem."
+            "description": "Fine-tune LLMs with parameter-efficient methods (LoRA, QLoRA, and others) through Hugging Face PEFT, then load, merge, or serve the adapters. Use when full fine-tuning does not fit the GPU memory or only a small adapter should be trained. Not for quantizing a model for inference alone; use `bitsandbytes-quantization`."
           },
           {
             "name": "scientific-slides",

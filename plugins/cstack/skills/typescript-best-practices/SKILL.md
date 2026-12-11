@@ -1,6 +1,6 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: Type-safe TypeScript rules (discriminated unions, branded types, no `as` casts, boundary validation, exhaustiveness) with worked patterns. Use when writing or editing .ts or .tsx files. Not for JavaScript-only projects or build configuration.
 paths:
   - "**/*.ts"
   - "**/*.tsx"
