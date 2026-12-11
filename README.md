@@ -4,7 +4,7 @@ A skill marketplace for coding agents. One repository holds three plugins; insta
 
 | Plugin | Install id | What it holds | Skills (listed / total) |
 | --- | --- | --- | --- |
-| `cstack` | `cstack@cstack` | Engineering workflow: `default-mode` and its task playbooks, test-first fixes, change review and audits, commit and PR conventions, user-started workflows (`/cstack:arena`, `/cstack:swarm`, `/cstack:interrogate`, …), the principles, the verifier, researcher, and implementer subagents, and the enforcement hooks. | 20 / 68 |
+| `cstack` | `cstack@cstack` | Engineering workflow: `default-mode` and its task playbooks, test-first fixes, change review and audits, commit and PR conventions, user-started workflows (`/cstack:arena`, `/cstack:swarm`, `/cstack:interrogate`, …), the principles, the verifier, researcher, and implementer subagents, and the enforcement hooks. | 20 / 70 |
 | `cstack-harness` | `cstack-harness@cstack` | Building and running agents: long-run context, completion checks, multi-agent work, evaluation, prompt and skill audits. | 7 / 7 |
 | `cstack-research` | `cstack-research@cstack` | Research and ML: literature reviews with verified citations, scientific figures and slides, Kaggle benchmarks, LoRA fine-tuning, quantization. | 6 / 6 |
 
