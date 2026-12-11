@@ -6,10 +6,6 @@
       "components": {
         "skills": [
           {
-            "name": "android-testing-setup",
-            "description": "Analyze and create a testing strategy for native Android apps - install testing libraries, set up test infrastructure, create harnesses for unit tests, UI tests, screenshot tests, and end-to-end tests."
-          },
-          {
             "name": "architect",
             "description": "Sketch types, signatures, and module structure before code, design it at least twice, then stay in the loop while implementation fills in the sketch. Use for \"architect this\", \"design this\", a change that crosses a module or service boundary, or non-trivial work where jumping to code would lock in the wrong shape."
           },
@@ -31,7 +27,7 @@
           },
           {
             "name": "conventional-commit",
-            "description": "Create conventional commit messages following best conventions. Use when committing code changes, writing commit messages, or formatting git history. Follows conventional commits specification. Not for branch, push, or PR policy; follow the repository's AGENTS.md for those."
+            "description": "Write Conventional Commits messages (`type(scope): subject`, body, breaking-change footer) and stage only the task's paths. Use when committing changes or rewording a commit message. Not for branch, push, or PR policy; follow the repository's AGENTS.md for those."
           },
           {
             "name": "correct",
@@ -40,10 +36,6 @@
           {
             "name": "create-formal-verification-skill",
             "description": "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \"model-check this race\", \"prove this invariant\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests."
-          },
-          {
-            "name": "create-pr",
-            "description": "Create Pull Requests following best conventions. Use when opening PRs, writing or editing PR descriptions, or preparing changes for review. Not for committing (use `conventional-commit`), reviewing a diff (use `change-review`), or merging (use `default-mode` and its shipping playbook)."
           },
           {
             "name": "create-verification-skill",
@@ -56,10 +48,6 @@
           {
             "name": "figure-it-out",
             "description": "Design an auditable playbook when no narrower one fits - a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for \"figure it out\" or work too large for a single default-mode playbook. Not for work one existing playbook covers; use `default-mode`."
-          },
-          {
-            "name": "frontend-design",
-            "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults."
           },
           {
             "name": "how",
@@ -88,6 +76,10 @@
           {
             "name": "if-u-are-opus-5-5",
             "description": "Load once at the start of non-trivial work when your harness names you as Claude Opus 5.5 (claude-opus-5-5). Corrects this model's documented habits. Not for any other model."
+          },
+          {
+            "name": "if-u-are-sonnet-5-5",
+            "description": "Load once at the start of non-trivial work when your harness names you as Claude Sonnet 5.5 (claude-sonnet-5-5). Corrects this model's documented habits. Not for any other model."
           },
           {
             "name": "in-your-own-words",
@@ -226,6 +218,10 @@
             "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
           },
           {
+            "name": "pull-request",
+            "description": "Open a pull request a reviewer can judge in a minute: a `type/topic` branch, a Conventional Commits title, and a body with scope, blast radius, and verification. Use when opening a PR or editing its description. Not for committing (`conventional-commit`), reviewing a diff (`change-review`), or merging (`default-mode`'s shipping playbook)."
+          },
+          {
             "name": "recall",
             "description": "Reconstruct recent work on a named project or topic from earlier agent sessions and shared repository records, including prior decisions, PRs, reversions, and next steps. Use for \"catch me up on X\", \"what have I been working on\", or \"where did I leave off\" across sessions. For only the current chat use ketchup; for resuming one exact branch or session use the session-pickup playbook."
           },
@@ -279,7 +275,7 @@
           },
           {
             "name": "typescript-best-practices",
-            "description": "TypeScript best practices. Use when reading or editing any .ts or .tsx file."
+            "description": "Type-safe TypeScript rules (discriminated unions, branded types, no `as` casts, boundary validation, exhaustiveness) with worked patterns. Use when writing or editing .ts or .tsx files. Not for JavaScript-only projects or build configuration."
           },
           {
             "name": "unslop",
@@ -352,7 +348,7 @@
           },
           {
             "name": "agent-harness",
-            "description": "Design, debug, or evaluate the runtime around a model-driven agent: loop, model adapter, tools, context, permissions, orchestration, extensibility, and verification. Use for Codex, Claude Code, DSH, Pi, Prime Agent, local-model integrations, or coding-agent harnesses; not for ordinary application code."
+            "description": "Design, debug, or evaluate the runtime around a model-driven agent: loop, model adapter, tools, context, permissions, orchestration, extensibility, and verification. Use when building or changing an agent loop, tool layer, or coding-agent harness, or auditing one after a model release; not for ordinary application code."
           },
           {
             "name": "continual-learning",
@@ -383,7 +379,7 @@
         "skills": [
           {
             "name": "bitsandbytes-quantization",
-            "description": "Quantizes LLMs to 8-bit or 4-bit for 50-75% memory reduction with minimal accuracy loss. Use when GPU memory is limited, need to fit larger models, or want faster inference. Supports INT8, NF4, FP4 formats, QLoRA training, and 8-bit optimizers. Works with HuggingFace Transformers. Not for CPU-only inference (GGUF) or production serving throughput (GPTQ/AWQ)."
+            "description": "Load LLMs in 8-bit or 4-bit (INT8, NF4, FP4) with bitsandbytes and Hugging Face Transformers, and use 8-bit optimizers, to fit a model in limited GPU memory. Measure the accuracy cost on your task. Use when a model does not fit the GPU or for QLoRA's quantized base. Not for CPU-only inference (GGUF) or production serving throughput (GPTQ/AWQ)."
           },
           {
             "name": "literature-review",
@@ -391,7 +387,7 @@
           },
           {
             "name": "peft-lora-qlora",
-            "description": "Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA, and 25+ methods. Use when fine-tuning large models (7B-70B) with limited GPU memory, when you need to train <1% of parameters with minimal accuracy loss, or for multi-adapter serving. HuggingFace's official library integrated with transformers ecosystem."
+            "description": "Fine-tune LLMs with parameter-efficient methods (LoRA, QLoRA, and others) through Hugging Face PEFT, then load, merge, or serve the adapters. Use when full fine-tuning does not fit the GPU memory or only a small adapter should be trained. Not for quantizing a model for inference alone; use `bitsandbytes-quantization`."
           },
           {
             "name": "scientific-slides",

@@ -31,7 +31,7 @@ A frontend change is not verified until a browser has run the flow and you have 
 ## Not for
 
 - Unit or API-only tests with no browser: use the project's test runner or `tdd`.
-- Load performance (the `web-perf` skill in cloudflare/skills) or visual design quality (`frontend-design`).
+- Load performance (the `web-perf` skill in cloudflare/skills) or visual design quality (`frontend-design` in anthropics/skills).
 
 ## Hand back
 

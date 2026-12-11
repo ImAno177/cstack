@@ -32,21 +32,6 @@ OpenAI wrote these for GPT-5.6 Sol, the predecessor. No source confirms them for
 8. **An empty tool result is not a "no".** After an empty, partial, or suspiciously narrow result, try one or two meaningful fallbacks before you conclude nothing exists.
 9. **Run independent reads in parallel and dependent steps in order.** Synthesize after parallel retrieval and before acting.
 
-## Reported by users
-
-These come from developers' posts, not from OpenAI. They are anecdotes; weigh them below the rules above.
-
-10. **Mistakes in less common languages.** A user reports repeated errors in Prolog that suggest weak recall of its semantics, and one analysis of comparison data reports the same weakness across the long tail of languages ([1](https://news.ycombinator.com/item?id=50489509), [2](https://micjm.com/blog/gpt-6.1-sol-long-tail-languages/)). Outside the mainstream languages, read the language or library documentation and run the code before you rely on what you remember.
-11. **Reviewing a smaller model's work.** One reported setup has a Sol model review and test code that a Luna model wrote ([3](https://news.ycombinator.com/item?id=49806361)). When you review another agent's work, run it; do not accept its report as evidence.
-
 ## Done when
 
 The authorized work is complete and checked, and nothing you skipped is reported as done.
-
-## Sources
-
-Reviewed 2026-11-16. Re-check when the model version changes.
-
-- [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra)
-- [GPT-6.1 Sol model page](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
-- [Prompting guidance for GPT-5.6 Sol](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6)

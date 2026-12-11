@@ -1,11 +1,11 @@
 ---
 name: agent-harness
-description: "Design, debug, or evaluate the runtime around a model-driven agent: loop, model adapter, tools, context, permissions, orchestration, extensibility, and verification. Use for Codex, Claude Code, DSH, Pi, Prime Agent, local-model integrations, or coding-agent harnesses; not for ordinary application code."
+description: "Design, debug, or evaluate the runtime around a model-driven agent: loop, model adapter, tools, context, permissions, orchestration, extensibility, and verification. Use when building or changing an agent loop, tool layer, or coding-agent harness, or auditing one after a model release; not for ordinary application code."
 ---
 
 # Agent harness
 
-Turn a model into a bounded, inspectable agent. Read [the harness matrix](references/harness-matrix.md) before choosing an architecture, [the LFM3/Pi notes](references/lfm3-pi.md) for that integration, and [the incident guards](references/incident-guards.md) before proposing a new hook, evaluator, batch path, or delegation policy.
+Turn a model into a bounded, inspectable agent. Read [the harness matrix](references/harness-matrix.md) before choosing an architecture and [the incident guards](references/incident-guards.md) before proposing a new hook, evaluator, batch path, or delegation policy. To audit an existing harness for code written for an older model, follow [the harness audit](references/harness-audit.md).
 
 ## Not for
 
@@ -51,7 +51,7 @@ Treat durable memory as a reviewed artifact. Let a refinement process propose a 
 - Keep tool schemas small, typed, discoverable, and honest about side effects. Use exact unique matching for edits; never make line numbers the write contract.
 - Use a skill for procedures, a hook for deterministic lifecycle behavior, an extension for runtime events/tools/UI, a plugin for a replaceable service, and MCP or another adapter for an external process.
 - Hooks must declare whether they observe, warn, block, or inject a continuation. Keep stdout/protocol output machine-readable and diagnostics separate. Fail open only where host policy explicitly allows it.
-- In a Node/Pi project, use ESM `.mjs` or TypeScript with package scripts; add a `.ps1` helper only where the repository owns a Windows-only boundary. Keep comments to non-obvious contracts, generated sections, license facts, public APIs, or tool requirements.
+- Follow the project's language and packaging conventions for harness code; add a platform-specific helper only where the repository owns that platform boundary.
 
 ## Multi-agent and long-running work
 

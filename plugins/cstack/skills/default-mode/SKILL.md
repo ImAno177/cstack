@@ -38,7 +38,7 @@ Use for multi-step engineering that needs a workflow when no narrower installed 
 - Agent loop, local model adapter, Pi package, or harness evaluation -> `agent-harness` (cstack-harness).
 - Large design or migration that needs an auditable playbook -> [`figure-it-out`](../figure-it-out/SKILL.md); a recurring agent mistake to make impossible -> [`correct`](../correct/SKILL.md); lessons from a finished episode -> [`reflect`](../reflect/SKILL.md).
 
-Route to review or audit skills only when the request or the work's risk requires them, and to `tdd` only when the user asks or a cheap local test path exists. Use only features the current host provides (Codex, Claude Code, Grok Build, Grok Bot); do not assume another host's tools, model names, or paths.
+Route to review or audit skills only when the request or the work's risk requires them, and to `tdd` only when the user asks or a cheap local test path exists. Use only features the current host provides; do not assume another host's tools, model names, or paths.
 
 ## Principles
 
@@ -63,7 +63,6 @@ The principle skills behind these playbooks are indexed, with when to apply each
 - Cleanup: list what exists, verify merges on the remote, then delete. Never remove a worktree or branch you did not create in this session without listing it first.
 - In a repository with submodules, never `git commit -a`; stage paths explicitly.
 - Ask before installing tools outside the project's own dependency manager.
-- In Git Bash on Windows, set `MSYS_NO_PATHCONV=1` before passing device or Unix-style paths to `adb`.
 - Write generated files with the repository's line endings.
 
 ## Finish

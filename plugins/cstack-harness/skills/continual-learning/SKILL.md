@@ -6,7 +6,7 @@ license: MIT
 
 # Continual learning
 
-Use this skill to have Codex, Claude Code, Grok Build, or Grok Bot look back at prior work, extract a reusable improvement, and verify it helps later tasks without damaging earlier ones.
+Use this skill to have a coding agent look back at prior work, extract a reusable improvement, and verify it helps later tasks without damaging earlier ones.
 
 Boundary with `reflect`: `reflect` runs once per episode, produces candidate edits from three reviewers, and ends at user approval. This skill takes candidates (from `reflect` or elsewhere), replays them over an ordered task stream, measures retention, and decides promotion or retirement. Hand a one-episode request to `reflect`; hand its Accepted edits here only when they must persist and be measured.
 

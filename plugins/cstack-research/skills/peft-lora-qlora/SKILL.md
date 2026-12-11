@@ -1,8 +1,8 @@
 ---
 name: peft-lora-qlora
-description: Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA, and 25+ methods. Use when fine-tuning large models
-  (7B-70B) with limited GPU memory, when you need to train <1% of parameters with minimal accuracy loss, or for multi-adapter
-  serving. HuggingFace's official library integrated with transformers ecosystem.
+description: Fine-tune LLMs with parameter-efficient methods (LoRA, QLoRA, and others) through Hugging Face PEFT, then load,
+  merge, or serve the adapters. Use when full fine-tuning does not fit the GPU memory or only a small adapter should be trained.
+  Not for quantizing a model for inference alone; use `bitsandbytes-quantization`.
 license: MIT
 ---
 

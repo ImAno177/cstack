@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Remove the stale, unlicensed vendored `android-testing-setup`; install `android/skills` instead. Sync `frontend-design` to anthropics/skills, add a host-neutral harness audit to `agent-harness`, fail validation when a skill's `license` names a missing file, and record the audit in `docs/skills-audit-2026-12-11.md`.
+- Make skills host- and product-neutral: drop the LFM3/Pi reference and product names from `agent-harness`, host lists from `default-mode`, `prompt-audit`, and `continual-learning`; rewrite vague or promotional descriptions of `conventional-commit`, `create-pr`, `typescript-best-practices`, `peft-lora-qlora`, and `bitsandbytes-quantization`; `create-pr` names new branches `<type>/<topic>`.
+- Breaking: rename `create-pr` to `pull-request`, and remove the vendored `frontend-design`; install it from anthropics/skills.
+- Add `if-u-are-sonnet-5-5` from Anthropic's Sonnet 5.5 migration guide; the `model-skill` hook injects it for `claude-sonnet-5-5` and `sonnet`.
+- Drop source links from skills: the `Sources` and `Reported by users` sections of the `if-u-are-<model>` skills and the citation lines in `prompt-audit` and `conventional-commit`. Attribution stays in `THIRD_PARTY_NOTICES.md`.
+- Shorten `conventional-commit` (90 to 37 lines), `change-review` (122 to 47), and `repo-audit` (126 to 32, reusing `change-review`'s checklist and format).
+
 ## 0.10.0
 
 Applies pstack 0.15.51's `/no-prose` to cstack itself and makes comment-free code the default. Evidence and decisions: `docs/prose-audit-2026-12-04.md`.

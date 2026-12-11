@@ -81,6 +81,18 @@ class MarketplaceTests(unittest.TestCase):
         self.assertIn("description over 1024", errors)
         self.assertIn("skills/<name>/SKILL.md", errors)
 
+    def test_license_file_named_in_frontmatter_must_ship(self):
+        skill(self.root, self.names[0], "vendored", extra="license: Complete terms in LICENSE.txt\n")
+        shipped = skill(self.root, self.names[0], "shipped", extra="license: Complete terms in LICENSE.txt\n")
+        (shipped / "LICENSE.txt").write_text("terms\n", encoding="utf-8")
+        skill(self.root, self.names[0], "plain", extra="license: MIT\n")
+        self.build()
+        errors = run("validate_plugin.py", self.root).stderr
+        self.assertIn("license names LICENSE.txt, which the skill folder lacks", errors)
+        self.assertIn("vendored", errors)
+        self.assertNotIn("shipped/SKILL.md", errors)
+        self.assertNotIn("plain/SKILL.md", errors)
+
     def test_agent_cannot_preload_an_unlisted_skill(self):
         skill(self.root, self.names[0], "hidden", extra="disable-model-invocation: true\n")
         agents = self.root / "plugins" / self.names[0] / "agents"

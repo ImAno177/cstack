@@ -18,7 +18,7 @@ git status
 git log $BASE..HEAD --oneline
 ```
 
-The result must show a task branch (not `$BASE`) with only this task's commits. When the branch is behind `$BASE`, merge `$BASE` into it; never force-push.
+The result must show a task branch (not `$BASE`) with only this task's commits. Name a new branch `<type>/<topic>`: the commit type and two to four lowercase words joined by hyphens, such as `feat/skills-audit` or `fix/merge-gate-sha`. When the host or user assigns a branch name, use it. When the branch is behind `$BASE`, merge `$BASE` into it; never force-push.
 
 ### Step 2: Read what the PR contains
 

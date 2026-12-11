@@ -154,6 +154,8 @@ class HookTests(unittest.TestCase):
     def test_model_skill_injects_the_matching_skill(self):
         for model, skill in [
             ("claude-opus-5-5", "if-u-are-opus-5-5"),
+            ("claude-sonnet-5-5", "if-u-are-sonnet-5-5"),
+            ("sonnet", "if-u-are-sonnet-5-5"),
             ("claude-fable-5-2[1m]", "if-u-are-fable-5-2"),
             ("gpt-6.1-sol", "if-u-are-gpt-6-1-sol"),
             ("gpt-5.6-luna", "if-u-are-gpt-5-6-luna"),
@@ -388,8 +390,8 @@ class HookTests(unittest.TestCase):
     def test_model_skill_injects_only_the_rules(self):
         text = self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "claude-opus-5-5"}))
         self.assertIn("## Your habits and the correction", text)
-        self.assertIn("## Reported by users", text)
-        for section in ("## Not for", "## Done when", "## Sources"):
+        self.assertIn("Your frontend defaults look alike", text)
+        for section in ("## Not for", "## Done when"):
             self.assertNotIn(section, text)
 
     def test_usage_report_lists_never_opened_skills(self):

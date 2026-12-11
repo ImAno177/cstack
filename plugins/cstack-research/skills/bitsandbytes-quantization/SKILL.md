@@ -1,8 +1,8 @@
 ---
 name: bitsandbytes-quantization
-description: Quantizes LLMs to 8-bit or 4-bit for 50-75% memory reduction with minimal accuracy loss. Use when GPU memory
-  is limited, need to fit larger models, or want faster inference. Supports INT8, NF4, FP4 formats, QLoRA training, and 8-bit
-  optimizers. Works with HuggingFace Transformers. Not for CPU-only inference (GGUF) or production serving throughput (GPTQ/AWQ).
+description: Load LLMs in 8-bit or 4-bit (INT8, NF4, FP4) with bitsandbytes and Hugging Face Transformers, and use 8-bit
+  optimizers, to fit a model in limited GPU memory. Measure the accuracy cost on your task. Use when a model does not fit the
+  GPU or for QLoRA's quantized base. Not for CPU-only inference (GGUF) or production serving throughput (GPTQ/AWQ).
 license: MIT
 ---
 
