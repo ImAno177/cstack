@@ -58,6 +58,14 @@
             "description": "Load once at the start of non-trivial work when your harness names you as Claude Fable 5.2 or Claude Mythos 5.2 (claude-fable-5-2). Corrects this model's documented habits. Not for any other model."
           },
           {
+            "name": "if-u-are-gemini-4-hydrogen",
+            "description": "Load once at the start of a task when your harness names you as Gemini 4 Hydrogen (gemini-4-hydrogen), including as a worker subagent. Corrects this model's documented habits. Not for any other model."
+          },
+          {
+            "name": "if-u-are-gemini-4-neon",
+            "description": "Load once at the start of non-trivial work when your harness names you as Gemini 4 Neon (gemini-4-neon), including as a planner or reviewer. Corrects this model's documented habits. Not for any other model."
+          },
+          {
             "name": "if-u-are-gpt-5-6-luna",
             "description": "Load once at the start of a task when your harness names you as GPT-5.6 Luna (gpt-5.6-luna), including as a subagent. Applies OpenAI's GPT-5.6 guidance to the small tier. Not for any other model."
           },
