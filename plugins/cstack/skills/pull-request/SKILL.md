@@ -1,5 +1,5 @@
 ---
-name: create-pr
+name: pull-request
 description: "Open a pull request a reviewer can judge in a minute: a `type/topic` branch, a Conventional Commits title, and a body with scope, blast radius, and verification. Use when opening a PR or editing its description. Not for committing (`conventional-commit`), reviewing a diff (`change-review`), or merging (`default-mode`'s shipping playbook)."
 license: MIT
 compatibility: Requires GitHub CLI (gh) authenticated and available
@@ -7,7 +7,7 @@ metadata:
   version: 1.2.0
 ---
 
-# create-pr
+# Pull request
 
 Read [the full guide](references/full-guide.md) before running `gh pr create` or `gh pr edit`. Check readiness with `gh auth status`.
 

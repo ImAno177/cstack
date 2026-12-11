@@ -1,6 +1,6 @@
 # Third-party skill sources
 
-The root `LICENSE` describes code maintained by cstack. Adapted third-party content keeps its upstream license notice below or in the skill folder (for example `plugins/cstack/skills/frontend-design/LICENSE.txt`).
+The root `LICENSE` describes code maintained by cstack. Adapted third-party content keeps its upstream license notice below or in the skill folder (for example `plugins/cstack-research/skills/scientific-slides/LICENSE`).
 
 ## pstack
 
@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## Anthropic skills
 
-`plugins/cstack/skills/frontend-design` is copied from [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) at commit 41bbe19 with its license in the skill folder. `plugins/cstack-harness/skills/prompt-audit` and `plugins/cstack-harness/skills/agent-harness/references/harness-audit.md` are adapted from the `prompt-audit` and `harness-audit` guides in the same repository's `claude-api` skill (commit c82f95b), released under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); cstack rewrites them in host-neutral terms and drops the Claude API specifics.
+`plugins/cstack-harness/skills/prompt-audit` and `plugins/cstack-harness/skills/agent-harness/references/harness-audit.md` are adapted from the `prompt-audit` and `harness-audit` guides in the same repository's `claude-api` skill (commit c82f95b), released under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); cstack rewrites them in host-neutral terms and drops the Claude API specifics.
 
 ## K-Dense scientific skills
 

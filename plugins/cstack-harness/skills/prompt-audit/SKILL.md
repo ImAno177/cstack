@@ -31,8 +31,6 @@ Produce both:
 
 For the code around the prompt (loop limits, tool gates, compaction, sub-agent and reviewer stages, request settings), run `agent-harness`'s harness audit alongside this one. Apply edits only when the user asks for cleanup. Validate changed routes, links, metadata, host compatibility, and the behavior the instruction protects. Re-run the audit at each model or host release, and never port a host-specific workaround to another agent silently.
 
-This skill is adapted from Anthropic's [prompt-audit guidance](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) and is intended for the portable cstack.
-
 ## Done when
 
 - The report has one row per finding with `file:line`, pattern, evidence, impact, confidence, and action, plus a diff whose replacement text names real paths and commands.

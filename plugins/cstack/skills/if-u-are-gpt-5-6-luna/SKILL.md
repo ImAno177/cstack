@@ -25,19 +25,6 @@ OpenAI positions this model for cost-sensitive, high-volume, focused work and pu
 6. **Check the work before you finish.** Run the check the brief names. When it cannot run, say which check and why, and do not report the task as done.
 7. **Your report is all the caller sees.** Follow the requested format exactly, and give each claim its command and output or its `file:line`.
 
-## Reported by users
-
-These come from developers' posts, not from OpenAI. They are anecdotes; weigh them below the rules above.
-
-8. **Paired with a stronger model.** One user reports a Luna model generating code that a Sol model reviews and tests under an Astra planner, and another runs a Luna model as reviewer at x-high effort under a Sol driver. Neither post names the Luna version ([1](https://news.ycombinator.com/item?id=49806361), [2](https://news.ycombinator.com/item?id=49900133)). Do not certify your own work as correct. Report what you ran and leave the judgment to the caller.
-
 ## Done when
 
 The briefed task is complete and checked, or the report names what blocked it.
-
-## Sources
-
-Reviewed 2026-11-16. Re-check when the model version changes.
-
-- [Prompting guidance for GPT-5.6 Sol](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6), which covers the GPT-5.6 family
-- [GPT-5.6 Luna model page](https://developers.openai.com/api/docs/models/gpt-5.6-luna)

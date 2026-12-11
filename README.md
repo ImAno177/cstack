@@ -4,7 +4,7 @@ A skill marketplace for coding agents. One repository holds three plugins; insta
 
 | Plugin | Install id | What it holds | Skills (listed / total) |
 | --- | --- | --- | --- |
-| `cstack` | `cstack@cstack` | Engineering workflow: `default-mode` and its task playbooks, test-first fixes, change review and audits, commit and PR conventions, user-started workflows (`/cstack:arena`, `/cstack:swarm`, `/cstack:interrogate`, …), the principles, the verifier, researcher, and implementer subagents, and the enforcement hooks. | 21 / 71 |
+| `cstack` | `cstack@cstack` | Engineering workflow: `default-mode` and its task playbooks, test-first fixes, change review and audits, commit and PR conventions, user-started workflows (`/cstack:arena`, `/cstack:swarm`, `/cstack:interrogate`, …), the principles, the verifier, researcher, and implementer subagents, and the enforcement hooks. | 20 / 71 |
 | `cstack-harness` | `cstack-harness@cstack` | Building and running agents: harness design, long-run context, completion checks, multi-agent work, tool orchestration, evaluation, prompt and skill audits. | 9 / 9 |
 | `cstack-research` | `cstack-research@cstack` | Research and ML: literature reviews with verified citations, scientific figures and slides, Kaggle benchmarks, LoRA fine-tuning, quantization. | 6 / 6 |
 
@@ -80,7 +80,7 @@ npx skills add android/skills
 npx skills add anthropics/skills
 ```
 
-Cloudflare and Hugging Face also publish Claude Code, Codex, and Cursor marketplaces in those repositories, and Android (`android-skills@android-skills`) and Anthropic (`/plugin marketplace add anthropics/skills`) publish Claude Code marketplaces. Android's `testing-setup` replaces cstack's former `android-testing-setup`; Anthropic's `mcp-builder` and `skill-creator` cover MCP servers and skill evals, which cstack does not. [docs/skills-audit-2026-12-11.md](docs/skills-audit-2026-12-11.md) lists what cstack holds, lacks, and dropped.
+Cloudflare and Hugging Face also publish Claude Code, Codex, and Cursor marketplaces in those repositories, and Android (`android-skills@android-skills`) and Anthropic (`/plugin marketplace add anthropics/skills`) publish Claude Code marketplaces. Android's `testing-setup` replaces cstack's former `android-testing-setup`; Anthropic's `frontend-design` replaces cstack's former copy, and its `mcp-builder` and `skill-creator` cover MCP servers and skill evals, which cstack does not. [docs/skills-audit-2026-12-11.md](docs/skills-audit-2026-12-11.md) lists what cstack holds, lacks, and dropped.
 
 ## Hooks
 

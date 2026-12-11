@@ -76,8 +76,21 @@ A scan of all 86 skills for product names, host lists, model ids, and vague or p
 | --- | --- |
 | `agent-harness` description names the work instead of five products (Codex, Claude Code, DSH, Pi, Prime Agent); `references/lfm3-pi.md` and the Node/Pi coding line removed | One model's integration notes and one runtime's file conventions are not general harness guidance. `harness-matrix.md` keeps the product comparison as reference. |
 | `default-mode`, `prompt-audit`, `continual-learning` say "the current host" instead of listing four hosts; the Git Bash and `adb` line leaves `default-mode` | A host list goes stale when a host is added; a single-tool Windows tip does not belong in the always-relevant router. |
-| Descriptions of `conventional-commit`, `create-pr`, `typescript-best-practices` say what the skill produces, not "best conventions" or "best practices" | The model routes on the description; a vague one cannot be told apart from a neighbor. |
+| Descriptions of `conventional-commit`, `create-pr` (now `pull-request`), `typescript-best-practices` say what the skill produces, not "best conventions" or "best practices" | The model routes on the description; a vague one cannot be told apart from a neighbor. |
 | `peft-lora-qlora` and `bitsandbytes-quantization` descriptions lose upstream marketing figures ("25+ methods", "50-75%") and point at each other | Unverified numbers in a routing text; the two skills overlap on QLoRA. |
-| `create-pr` names new branches `<type>/<topic>` unless the host or user assigns one | Branch names were left to chance. |
+| `create-pr` (now `pull-request`) names new branches `<type>/<topic>` unless the host or user assigns one | Branch names were left to chance. |
 
 Kept on purpose: `if-u-are-<model>` skills (model-specific by design), "on Claude Code, …" hints that sit beside a host-neutral instruction, the `frontend-design` text (verbatim upstream), and `write-kaggle-benchmarks` (a tool-specific skill in the research plugin). Listed descriptions in `cstack` stay under the 6,600-byte budget.
+
+## 7. Third pass: outdated content and length
+
+| Change | Reason |
+| --- | --- |
+| Remove the vendored `frontend-design` | `CONTRIBUTING.md` forbids copying a skill another project publishes, and Anthropic publishes it in `example-skills@anthropic-agent-skills`. The first pass synced it; this pass applies the repository's own rule. |
+| Rename `create-pr` to `pull-request` | The name describes the artifact, not one command, and the skill also edits descriptions. |
+| Add `if-u-are-sonnet-5-5` | Sonnet 5.5 is a current model, and the 2026-12-04 ablation saw agents look for this skill. Its rules come from Anthropic's Sonnet 5.5 migration guide. `if-u-are-fable-5-2` was checked against the 2026-12-01 Fable 5.2 guide and still matches. |
+| Remove `Sources` and `Reported by users` sections and citation lines from skills | At the user's request: skills carry instructions, not citations. Attribution stays in `THIRD_PARTY_NOTICES.md`. |
+| Shorten `conventional-commit`, `change-review`, `repo-audit` | The same rules in fewer lines; `repo-audit` now reuses `change-review`'s checklist and format instead of restating it. |
+| `docs/architecture.md`: current listed count; `no-comments` no longer listed as not ported | Stale since 0.10. |
+
+`references/` folders stay. Other long entrypoints (`technical-writing`, `statechart`, `md-docs`, `show-me-your-work`, `reflect`) are candidates for the same treatment.

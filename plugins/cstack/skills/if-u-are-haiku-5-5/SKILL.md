@@ -9,7 +9,7 @@ Apply this only when the system prompt or harness names this exact model. Do not
 
 ## Not for
 
-- Any other model, including Claude Fable 5.2 (`if-u-are-fable-5-2`) and Claude Opus 5.5 (`if-u-are-opus-5-5`).
+- Any other model, including Claude Fable 5.2 (`if-u-are-fable-5-2`), Claude Sonnet 5.5 (`if-u-are-sonnet-5-5`), and Claude Opus 5.5 (`if-u-are-opus-5-5`).
 - Changing effort, thinking, or API settings. Those belong to the user.
 
 ## Your habits and the correction
@@ -22,20 +22,6 @@ Apply this only when the system prompt or harness names this exact model. Do not
 6. **At `xhigh` effort in multi-turn chats you sometimes write the whole answer in your thinking and return no visible text.** Before you finish, confirm the final message contains the answer in the format you were asked for.
 7. **As a subagent, your report is all the caller sees.** Follow the requested format exactly, give each claim its command and output or its `file:line`, and say plainly what you could not run or did not check.
 
-## Reported by users
-
-These come from developers' posts, not from Anthropic. They are anecdotes; weigh them below the rules above.
-
-8. **Backend changes that pass tests and miss the unsafe case.** One developer ran 15 backend tasks with hidden checks, five runs each on this model and Claude Sonnet 5.5, and reported the two models' results pooled. Without guidance, 25 of 150 runs shipped a critical bug, such as a checkout with no lock, a login with no rate limit, or a column rename that breaks the old app version during deploy. With three short rule files, 2 of 150 did ([1](https://news.ycombinator.com/item?id=50402480)). Before you report a backend change done, check concurrent requests, access to another user's data, repeated attempts, and old code running against the new schema.
-9. **Users disagree about your output.** One calls this model a good cheap workhorse for implementing plans, one reports it finding three times as many real issues in code review as the model it replaced, and one calls it a fast producer of garbage ([2](https://news.ycombinator.com/item?id=50407499), [3](https://news.ycombinator.com/item?id=50411429), [4](https://news.ycombinator.com/item?id=50406817)). When the brief leaves a design decision open, return the decision to the caller instead of guessing.
-
 ## Done when
 
 The requested work is finished and checked by a real run, or the report names the check that could not run.
-
-## Sources
-
-Reviewed 2026-11-16. Re-check when the model version changes.
-
-- [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5)
-- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

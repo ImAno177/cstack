@@ -14,7 +14,7 @@ The model sees the name and description of every listed skill on every turn and 
 - In NVIDIA's paired live evaluation, skill lift held for 1 to 20 visible skills while wall time rose from 258 s to 451 s; at 50 visible skills the with-skill pass rate fell from 0.725 to 0.55 and wall time reached 1,290 s ([ACES, arXiv 2608.20614](https://arxiv.org/abs/2608.20614)).
 - Claude Code gives the skill listing about 1% of the context window and drops descriptions of the least-used skills when it overflows ([Claude Code skills](https://code.claude.com/docs/en/skills)). Every enabled plugin's listed skills and agents cost context on every turn ([Claude Code plugins](https://code.claude.com/docs/en/plugins)).
 
-cstack 0.8 shipped 103 skills in one plugin, 76 of them listed. 0.9 splits them by audience into three plugins and lists 42 in total; a user who installs only `cstack` sees 27. `validate_skill_stack.py` fails when a plugin lists more than `max_listed_skills_per_plugin` (30) in `.cstack/skill-policy.json`.
+cstack 0.8 shipped 103 skills in one plugin, 76 of them listed. 0.9 splits them by audience into three plugins and lists 42 in total; a user who installs only `cstack` saw 27 then and sees 20 now. `validate_skill_stack.py` fails when a plugin lists more than `max_listed_skills_per_plugin` (30) in `.cstack/skill-policy.json`.
 
 ### A two-level route instead of a flat list
 
@@ -66,7 +66,7 @@ Static checks catch authoring mistakes but do not predict whether a skill helps.
 - Delegation-heavy skills keep pstack's phases. Cursor model slugs, Task fields, and transcript paths are replaced by one host-neutral reference, `plugins/cstack/skills/default-mode/references/subagents.md`.
 - pstack has no planning skill, and neither does cstack: `figure-it-out` and `multi-phase-plan.md` cover plans when the work needs one.
 - Shipping stays in playbooks (`opening-a-pr.md`, `babysit.md`, `shipping.md`), condensed and forge-neutral.
-- Not ported: `poteto-help`, `setup-pstack`, `automate-me`, `bro`, `no-comments`, `make-bot-ui`, and the Cursor-specific playbooks. See [pstack-audit-2026-11-21.md](pstack-audit-2026-11-21.md).
+- Not ported: `poteto-help`, `setup-pstack`, `automate-me`, `bro`, `make-bot-ui`, and the Cursor-specific playbooks. See [pstack-audit-2026-11-21.md](pstack-audit-2026-11-21.md).
 - cstack adds research (`literature-review`), security (`security-audit`), browser QA (`webapp-testing`), the harness plugin, and the model-specific skills.
 
 ## Harness rule

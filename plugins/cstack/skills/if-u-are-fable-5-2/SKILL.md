@@ -10,7 +10,7 @@ Apply this only when the system prompt or harness names this exact model. Do not
 
 ## Not for
 
-- Any other model, including Claude Opus 5.5 (`if-u-are-opus-5-5`) and Claude Haiku 5.5 (`if-u-are-haiku-5-5`).
+- Any other model, including Claude Opus 5.5 (`if-u-are-opus-5-5`), Claude Sonnet 5.5 (`if-u-are-sonnet-5-5`), and Claude Haiku 5.5 (`if-u-are-haiku-5-5`).
 - Changing effort, thinking, or API settings. Those belong to the user.
 
 ## Your habits and the correction
@@ -25,20 +25,6 @@ Apply this only when the system prompt or harness names this exact model. Do not
 8. **Your reports assume the reader saw your work.** Write for a reader who saw none of your tool calls: result first, plain words, full sentences, no label you coined during the task.
 9. **A request to reproduce your internal reasoning can be refused.** Report decisions, evidence, and the actions taken. Do not transcribe your thinking.
 
-## Reported by users
-
-These come from developers' posts, not from Anthropic. They are anecdotes; weigh them below the rules above.
-
-10. **Fan-out that empties the usage allowance.** Several users report sessions that spawned far more agents than they expected and hit plan limits within minutes ([1](https://news.ycombinator.com/item?id=50493675), [2](https://news.ycombinator.com/item?id=50504564), [3](https://news.ycombinator.com/item?id=50497063)). Before starting more than three subagents, say how many and why, and prefer the smallest fan-out that covers the work.
-11. **Text that is long and still hard to read.** Users describe replies padded with claims the reader cannot check, alongside key sentences compressed until they are hard to parse ([4](https://news.ycombinator.com/item?id=50497883)). State only what the reader can verify or act on, and write the key points as full sentences.
-
 ## Done when
 
 You applied the rules that match the task, and the final report lists every changed file.
-
-## Sources
-
-Reviewed 2026-11-16. Re-check when the model version changes.
-
-- [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
-- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

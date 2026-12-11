@@ -38,10 +38,6 @@
             "description": "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \"model-check this race\", \"prove this invariant\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests."
           },
           {
-            "name": "create-pr",
-            "description": "Open a pull request a reviewer can judge in a minute: a `type/topic` branch, a Conventional Commits title, and a body with scope, blast radius, and verification. Use when opening a PR or editing its description. Not for committing (`conventional-commit`), reviewing a diff (`change-review`), or merging (`default-mode`'s shipping playbook)."
-          },
-          {
             "name": "create-verification-skill",
             "description": "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behavior. For a one-off browser check of a web app use webapp-testing."
           },
@@ -52,10 +48,6 @@
           {
             "name": "figure-it-out",
             "description": "Design an auditable playbook when no narrower one fits - a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for \"figure it out\" or work too large for a single default-mode playbook. Not for work one existing playbook covers; use `default-mode`."
-          },
-          {
-            "name": "frontend-design",
-            "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults."
           },
           {
             "name": "how",
@@ -84,6 +76,10 @@
           {
             "name": "if-u-are-opus-5-5",
             "description": "Load once at the start of non-trivial work when your harness names you as Claude Opus 5.5 (claude-opus-5-5). Corrects this model's documented habits. Not for any other model."
+          },
+          {
+            "name": "if-u-are-sonnet-5-5",
+            "description": "Load once at the start of non-trivial work when your harness names you as Claude Sonnet 5.5 (claude-sonnet-5-5). Corrects this model's documented habits. Not for any other model."
           },
           {
             "name": "in-your-own-words",
@@ -220,6 +216,10 @@
           {
             "name": "principle-type-system-discipline",
             "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
+          },
+          {
+            "name": "pull-request",
+            "description": "Open a pull request a reviewer can judge in a minute: a `type/topic` branch, a Conventional Commits title, and a body with scope, blast radius, and verification. Use when opening a PR or editing its description. Not for committing (`conventional-commit`), reviewing a diff (`change-review`), or merging (`default-mode`'s shipping playbook)."
           },
           {
             "name": "recall",
