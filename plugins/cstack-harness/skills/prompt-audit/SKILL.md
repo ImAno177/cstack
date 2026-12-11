@@ -29,7 +29,7 @@ Produce both:
 1. an audit report with `file:line`, matched pattern, repository or host evidence, impact, confidence, and action;
 2. a proposed diff with concrete replacement text.
 
-For the code around the prompt (loop limits, tool gates, compaction, sub-agent and reviewer stages, request settings), run `agent-harness`'s harness audit alongside this one. Apply edits only when the user asks for cleanup. Validate changed routes, links, metadata, host compatibility, and the behavior the instruction protects. Re-run the audit at each model or host release, and never port a host-specific workaround to another agent silently.
+For the code around the prompt (loop limits, tool gates, compaction, sub-agent and reviewer stages, request settings), follow [the harness audit](references/harness-audit.md) alongside this one. Apply edits only when the user asks for cleanup. Validate changed routes, links, metadata, host compatibility, and the behavior the instruction protects. Re-run the audit at each model or host release, and never port a host-specific workaround to another agent silently.
 
 ## Done when
 

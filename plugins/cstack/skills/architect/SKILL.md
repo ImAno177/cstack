@@ -21,13 +21,13 @@ Run Phase A for every task except greenfield work with no surrounding system to 
 
 ## Phase B: Sketch
 
-Run `arena` with the design-sketch task and the Phase A grounding. Pass [references/runner-prompt.md](references/runner-prompt.md) as each runner's prompt. Pick runners per [subagents](../default-mode/references/subagents.md#models-and-diversity), preferring model diversity for design work.
+For a one-way door or a wide blast radius, or when the user asks, run `arena` with the design-sketch task and the Phase A grounding. Pass [references/runner-prompt.md](references/runner-prompt.md) as each runner's prompt, and pick runners per [subagents](../default-mode/references/subagents.md#models-and-diversity), preferring model diversity. Otherwise sketch the candidates yourself, one after another, following the same runner prompt; an arena costs several times the tokens and pays off only when a wrong shape is expensive to undo.
 
 Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient: whole-shape alternatives, not point fixes inside one shape ([`principle-exhaust-design-space`](../principle-exhaust-design-space/SKILL.md)).
 
 Screen every candidate against [references/design-red-flags.md](references/design-red-flags.md). Assume the next contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Prefer the design where a change that looks right from one file is right for the whole repository.
 
-Compare viable candidates on interface depth: prefer the design that hides more complexity behind a smaller public surface. Arena returns one synthesized design; its synthesis decision fills the rationale's "Synthesis decision" section.
+Compare viable candidates on interface depth: prefer the design that hides more complexity behind a smaller public surface. Arena, or your own comparison, returns one synthesized design; its synthesis decision fills the rationale's "Synthesis decision" section.
 
 ## Phase C: Agree (opt-in)
 

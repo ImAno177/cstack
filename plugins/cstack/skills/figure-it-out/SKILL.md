@@ -27,7 +27,7 @@ Present the framing and tradeoffs before a long run. Proceed on reversible work 
 Split the work into atomic, independently landable units, riskiest unknown first. Scaffold and verification come before features ([`principle-foundational-thinking`](../principle-foundational-thinking/SKILL.md)).
 
 - Build the verification harness before the work, with the baseline captured from the pre-change state, so each check reads "old value vs new value".
-- Run `architect` (which runs `arena`) for one-way-door design decisions. Skip it for mechanical work whose shape is already settled ([`principle-laziness-protocol`](../principle-laziness-protocol/SKILL.md)).
+- Run `architect` for one-way-door design decisions; it runs `arena` for them. Skip it for mechanical work whose shape is already settled ([`principle-laziness-protocol`](../principle-laziness-protocol/SKILL.md)).
 - Decide what fans out. Parallelize only across seams and give each worker its own worktree or branch ([`principle-separate-before-serializing-shared-state`](../principle-separate-before-serializing-shared-state/SKILL.md), [subagents](../default-mode/references/subagents.md)). Do not over-fan.
 - Write the phase list down. That list is what the human reviews.
 

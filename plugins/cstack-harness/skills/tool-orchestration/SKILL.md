@@ -1,6 +1,6 @@
 ---
 name: tool-orchestration
-description: Choose direct, parallel, programmatic, async, or offline batch tool execution from dependencies, side effects, and latency. Use when optimizing tool calls or designing an agent workflow; not for building the runtime loop (`agent-harness`) or for fanning out whole agents (`multi-agent-workflow`).
+description: Choose direct, parallel, programmatic, async, or offline batch tool execution from dependencies, side effects, and latency. Use when optimizing tool calls or designing an agent workflow; not for fanning out whole agents (`multi-agent-workflow`).
 ---
 
 # Tool orchestration

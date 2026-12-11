@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Breaking: remove `agent-harness`; its harness audit moves to `prompt-audit/references/harness-audit.md`.
+- Rewrite the multi-agent skills from 2026 studies of parallel subagents: `swarm`, `multi-agent-workflow`, and `default-mode` check that a fan-out pays before starting one, give the main agent the shared interface, read results as they arrive, weigh evidence over agreement, and recheck the merged result; `arena` decides on evidence, not votes; `architect` runs `arena` only for one-way doors, and `how` and `why` investigate inline unless delegation pays; `subagents.md` adds fork workers and deadlines.
+- `find-skills` checks a candidate for overlap with installed skills and for prompt-injection or exfiltration before recommending it. Drop product-specific leftovers from `blast-radius`, `md-docs`, `technical-writing`, and `scientific-slides`.
 - Replace `if-u-are-gpt-6-astra` and `if-u-are-gpt-6-1-sol` with `if-u-are-gpt-6-2-astra` and `if-u-are-gpt-6-2-sol`, written from OpenAI's GPT-6.2 guide and system card and from user reports on Hacker News and the Codex issue tracker; keep `if-u-are-gpt-5-6-luna`. The `model-skill` hook maps the new ids.
 - Apply findings from 2026 skill-effectiveness studies to the skill-authoring playbook (procedure first, runnable checks only, cut examples first); update `peft-lora-qlora` and `bitsandbytes-quantization` for PEFT 0.22, Transformers 5.27, and bitsandbytes 0.50; add user-reported habits to `if-u-are-gpt-5-6-luna` and `if-u-are-fable-5-2`.
 - Remove `docs/`, `benchmarks/`, `scripts/evaluate_skill_routing.py`, and the benchmark CI steps: the repository holds skills and the tooling that ships them.

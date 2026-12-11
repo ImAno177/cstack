@@ -27,7 +27,7 @@ After every candidate finishes, start one read-only judge that produced none of 
 
 ## Phase D: Pick a base
 
-Read every candidate end to end. Score each against the rubric criterion by criterion, not on overall feel, and compare with the judge. Agreement confirms the pick. On disagreement, read both rationales before deciding: one of you is biased or the rubric was ambiguous.
+Read every candidate end to end. Score each against the rubric criterion by criterion, not on overall feel, and compare with the judge. Agreement confirms the pick. On disagreement, read both rationales before deciding: one of you is biased or the rubric was ambiguous. Decide on the evidence for each criterion, never on a count of who agrees.
 
 Pick the base a future maintainer can extend most easily without breaking invariants. When two feel tied, prefer the cleaner boundary or smaller API ([`principle-laziness-protocol`](../principle-laziness-protocol/SKILL.md)). Do not select by prose quality, worker confidence, or a clean process exit.
 

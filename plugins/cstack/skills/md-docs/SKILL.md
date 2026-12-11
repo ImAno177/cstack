@@ -26,7 +26,7 @@ Manage project documentation by verifying against actual codebase state: analyze
 
 ## Portability
 
-AGENTS.md is the universal context file (works with Claude Code, Codex, Kilocode). Run `mv CLAUDE.md AGENTS.md` only inside the Initialize Context or Update Context Files workflows, only when CLAUDE.md exists without AGENTS.md, and only after the user confirms (use the host's question tool if it has one; otherwise numbered options in chat). Never migrate as a side effect of another task.
+AGENTS.md is the cross-host context file that most coding agents read. Run `mv CLAUDE.md AGENTS.md` only inside the Initialize Context or Update Context Files workflows, only when CLAUDE.md exists without AGENTS.md, and only after the user confirms (use the host's question tool if it has one; otherwise numbered options in chat). Never migrate as a side effect of another task.
 
 The CLAUDE.md symlink is optional compatibility, not a required step. Claude Code v2.1.277 and later reads AGENTS.md natively when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it; any of those three found there silently stops that loading, so flag it. For harnesses or sessions that read only CLAUDE.md, offer a CLAUDE.md containing `@AGENTS.md`; offer `ln -s AGENTS.md CLAUDE.md` only when no contributor uses Windows (a clone without `core.symlinks` gets a one-line text file); Edit/Write refuse to write through the link. Keep an existing symlink unless the user asks to remove it. Details and fixes: [init-agents.md](./references/init-agents.md), section "Claude Code compatibility".
 

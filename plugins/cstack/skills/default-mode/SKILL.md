@@ -24,7 +24,7 @@ Use for multi-step engineering that needs a workflow when no narrower installed 
 - Defect with a reproducible symptom -> [`principle-fix-root-causes`](../principle-fix-root-causes/SKILL.md), then the narrow implementation skill; add `tdd` when a cheap local test path exists.
 - New behavior or structural change -> `architect` when a boundary changes, then the implementation skill.
 - Novel design fork -> [`principle-exhaust-design-space`](../principle-exhaust-design-space/SKILL.md), then prototype behavior through the available tools.
-- Several independent workers -> `multi-agent-workflow` (cstack-harness); same-task alternatives -> [`arena`](../arena/SKILL.md); coverage slices -> [`swarm`](../swarm/SKILL.md).
+- Several independent workers, only on large or hard work where they pay for 1.5 to 4 times the tokens -> `multi-agent-workflow` (cstack-harness); same-task alternatives -> [`arena`](../arena/SKILL.md); coverage slices -> [`swarm`](../swarm/SKILL.md).
 - Parallel, async, programmatic, or offline batch tool calls -> `tool-orchestration` (cstack-harness).
 - Adversarial review -> [`interrogate`](../interrogate/SKILL.md); one change -> `change-review`; whole repository -> `repo-audit`; threat model or secrets -> `security-audit`; what a small change breaks elsewhere -> `blast-radius`.
 - Proving UI, CLI, or service behavior the way a user would -> `webapp-testing` for a web app now, [`create-verification-skill`](../create-verification-skill/SKILL.md) for a repeatable project harness.
@@ -35,7 +35,7 @@ Use for multi-step engineering that needs a workflow when no narrower installed 
 - Long or unattended run -> `agent-context` and `agent-completion` (cstack-harness), and [`show-me-your-work`](../show-me-your-work/SKILL.md) when a reviewer needs the decisions. Explicit pause -> `pause-safely.md`; authorized bounded continuation -> `autonomous-run.md` only with a real host wake mechanism.
 - Audit or prune agent-facing text (`AGENTS.md`, skills, rules) -> [`no-prose`](../no-prose/SKILL.md); one prompt's wording -> `prompt-audit`, then `continual-learning` when the change is meant to persist (both cstack-harness).
 - Clear comments from a branch or files -> [`no-comments`](../no-comments/SKILL.md).
-- Agent loop, local model adapter, Pi package, or harness evaluation -> `agent-harness` (cstack-harness).
+- Harness evaluation -> `eval.md`; code around a prompt written for an older model -> `prompt-audit` (cstack-harness).
 - Large design or migration that needs an auditable playbook -> [`figure-it-out`](../figure-it-out/SKILL.md); a recurring agent mistake to make impossible -> [`correct`](../correct/SKILL.md); lessons from a finished episode -> [`reflect`](../reflect/SKILL.md).
 
 Route to review or audit skills only when the request or the work's risk requires them, and to `tdd` only when the user asks or a cheap local test path exists. Use only features the current host provides; do not assume another host's tools, model names, or paths.
@@ -71,4 +71,4 @@ Done when the real artifact (diff, file, command output, or PR URL) satisfies th
 
 ## If it fails
 
-Diagnose with the smallest probe (`git diff`, the failing command's output) and change the cause before each retry. After two attempts that change nothing, stop or switch method (another playbook or a narrower skill) and report the blocker with the predicate unchanged.
+Diagnose with the smallest probe (`git diff`, the failing command's output) and change the cause before each retry. When a long session keeps reworking the same code with little gain, write a checkpoint and continue in a fresh context. After two attempts that change nothing, stop or switch method (another playbook or a narrower skill) and report the blocker with the predicate unchanged.

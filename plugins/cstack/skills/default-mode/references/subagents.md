@@ -19,6 +19,7 @@ How cstack skills delegate. A skill that says "spawn", "fan out", a "worker", "r
 | Parallel workers | Several `Agent` calls in one message; they run in the background and notify you when done | Start them together if the host allows it; otherwise run them one after another and say so |
 | A worker that writes files | `subagent_type: "general-purpose"` with `isolation: "worktree"` and the branch or commit to check out | A separate git worktree or branch per worker |
 | A worker that needs MCP tools | `general-purpose`; it keeps the session's MCP servers | Confirm the worker type keeps MCP access before relying on it |
+| A worker that needs this conversation | `subagent_type: "fork"`; it inherits the context and runs on the session model | Paste the context it needs into the brief |
 | Resume a finished worker | `SendMessage` to the agent's id or name; it keeps its context. Start a new one only when the old one is gone, and paste the earlier result into its brief | Start a new one and paste the earlier result into its brief |
 
 Never ask one worker to own two MCP servers, two slices, or two candidates. Use bounded retries and no nested fan-out unless the skill asks for it.
@@ -35,13 +36,13 @@ Some skills ask for different models, such as runners from more than one model f
 
 ## Read-only and isolated workers
 
-- A read-only worker gets a brief that says "do not edit files". On Claude Code use `subagent_type: "Explore"` when it needs no MCP tools, and check `git status` after it returns either way.
+- A read-only worker gets a brief that says "do not edit files". On Claude Code use `subagent_type: "Explore"` to locate code when it needs no MCP tools; it reads excerpts, so do not give it a review or audit. Check `git status` after any read-only worker returns.
 - A worker that writes gets its own worktree, branch, or scratch directory, per [`principle-separate-before-serializing-shared-state`](../../principle-separate-before-serializing-shared-state/SKILL.md). Name the exact SHA it starts from.
 - Copy uncommitted changes the worker must see into its worktree; a fresh worktree does not contain them.
 
 ## Briefs and results
 
-Every brief stands alone, because the worker sees none of this conversation: the goal, the scope, the exact inputs (paths, SHAs, the user's question), how to verify, the result format, and what not to do. Verify every returned artifact yourself. A worker's summary, a clean exit, or a green check is evidence of execution, not proof of completion.
+Every brief stands alone, because the worker sees none of this conversation: the goal, the scope, the exact inputs (paths, SHAs, the user's question), how to verify, the result format, and what not to do. Give it a deadline inside your own budget. Verify every returned artifact yourself. A worker's summary, a clean exit, or a green check is evidence of execution, not proof of completion.
 
 ## Transcripts
 

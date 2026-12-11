@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## Anthropic skills
 
-`plugins/cstack-harness/skills/prompt-audit` and `plugins/cstack-harness/skills/agent-harness/references/harness-audit.md` are adapted from the `prompt-audit` and `harness-audit` guides in the same repository's `claude-api` skill (commit c82f95b), released under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); cstack rewrites them in host-neutral terms and drops the Claude API specifics.
+`plugins/cstack-harness/skills/prompt-audit` and `plugins/cstack-harness/skills/prompt-audit/references/harness-audit.md` are adapted from the `prompt-audit` and `harness-audit` guides in the same repository's `claude-api` skill (commit c82f95b), released under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); cstack rewrites them in host-neutral terms and drops the Claude API specifics.
 
 ## K-Dense scientific skills
 

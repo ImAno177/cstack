@@ -19,9 +19,9 @@ The target is usually code, a pattern, a feature, or a named decision. The quest
 
 Before spawning anything, build the seed context: file paths and line ranges, key symbols, recent commits touching the target, PR numbers from merge subjects (`(#1234)`), and linked ticket IDs. Use `git blame -L <start>,<end> <file>`, `git log --follow -p -- <file>`, `git log --oneline -20 -- <file>`, and `git log -1 --format=%B <commit>`. Pull PR bodies and discussion for substantive commits: `gh pr view <number> --json title,body,author,createdAt,mergedAt,labels,closingIssuesReferences,comments,reviews`. The anchor goes to every investigator and to the synthesizer.
 
-## Step 3. Spawn parallel investigators
+## Step 3. Investigate each source
 
-Default to the full parallel investigation. The goal is a complete coverage map; document a null result rather than skipping the search.
+The goal is a complete coverage map; document a null result rather than skipping the search. When only source control is available, or the host or user does not allow delegation, investigate each category yourself, one after another, with the same investigator prompt. Fan out only when two or more non-git sources exist.
 
 **Discovery.** List the MCP tools available in this session and map each server to one evidence category:
 
@@ -43,11 +43,11 @@ What each category is best at surfacing: source control, implementation-time rat
 
 ## Step 4. Synthesize
 
-Start one synthesizer on the strongest available model with the investigator findings (including nulls and justified skips), the code anchor, the user's question, [references/epistemics.md](references/epistemics.md), and [references/synthesizer-prompt.md](references/synthesizer-prompt.md).
+Synthesize yourself, or, after a fan-out, start one synthesizer on the strongest available model, with the investigator findings (including nulls and justified skips), the code anchor, the user's question, [references/epistemics.md](references/epistemics.md), and [references/synthesizer-prompt.md](references/synthesizer-prompt.md).
 
 ## Step 5. Present
 
-Present the synthesizer's output. Light edits for clarity are fine; do not rewrite the confidence language.
+Present the synthesis. Light edits for clarity are fine; do not rewrite the confidence language.
 
 ## Output format
 
