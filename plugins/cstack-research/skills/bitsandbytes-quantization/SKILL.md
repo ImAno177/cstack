@@ -18,6 +18,8 @@ Read a deeper reference only for its topic:
 
 Run `python -m bitsandbytes` first to confirm the install sees the GPU; `nvcc --version` shows the CUDA version to match.
 
+bitsandbytes 0.50 needs PyTorch 2.4+, removed non-blockwise optimizers (`block_wise=False`) and the `research` module, and runs on CUDA, ROCm, Intel XPU, CPU, and Apple MPS (no 8-bit optimizers on MPS). Use NF4 for a QLoRA base; it is still the default fine-tuning path in Transformers. For inference-only speed, prefer torchao, GPTQ, FP8 (Ada/Hopper), or NVFP4 (Blackwell).
+
 ## Done when
 
 - The model loads with a `BitsAndBytesConfig` and generates text on a test prompt.

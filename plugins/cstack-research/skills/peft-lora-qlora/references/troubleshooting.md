@@ -44,7 +44,7 @@ export CUDA_VISIBLE_DEVICES=0
 **Fix**:
 ```bash
 # Upgrade to latest PEFT
-pip install peft>=0.13.0 --upgrade
+pip install "peft>=0.22" "transformers>=5.24" --upgrade
 
 # Check version
 python -c "import peft; print(peft.__version__)"

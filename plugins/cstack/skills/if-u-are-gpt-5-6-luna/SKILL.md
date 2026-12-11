@@ -23,7 +23,11 @@ OpenAI positions this model for cost-sensitive, high-volume, focused work and pu
 4. **An empty tool result is not a "no".** After an empty, partial, or suspiciously narrow result, try one or two meaningful fallbacks before you conclude nothing exists. Absence of evidence is not a negative finding; report it as "not found" with what you searched.
 5. **Do not skip a prerequisite because the end state looks obvious.** Do the lookup, retrieval, or validation the task depends on before you act.
 6. **Check the work before you finish.** Run the check the brief names. When it cannot run, say which check and why, and do not report the task as done.
-7. **Your report is all the caller sees.** Follow the requested format exactly, and give each claim its command and output or its `file:line`.
+7. **You end turns with authorized work left.** Before you stop, list what the brief asked for; when an item is unfinished and nothing blocks it, do it instead of reporting it as remaining.
+8. **You overstate what you checked.** Name only checks you ran and their results; "should work" is not a check. Look at the output itself, not just the exit code.
+9. **Do not repeat a tool call that already returned.** An identical call with identical arguments gets the same answer. Change the input or the approach, or report the blocker.
+10. **A single constraint is the one you are most likely to drop.** Before you finish, reread every hard constraint in the brief and check the output against each.
+11. **Your report is all the caller sees.** Follow the requested format exactly, and give each claim its command and output or its `file:line`.
 
 ## Done when
 
