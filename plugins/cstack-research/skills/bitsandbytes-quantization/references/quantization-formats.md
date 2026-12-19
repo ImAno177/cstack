@@ -346,7 +346,7 @@ BitsAndBytesConfig(
 )
 ```
 
-**Use case**: Fine-tune 70B on RTX 3090
+**Use case**: Fine-tune 13B on an RTX 3090 (24 GB), or 70B on one A100 80GB
 
 ### FSDP + QLoRA (Multi-GPU)
 

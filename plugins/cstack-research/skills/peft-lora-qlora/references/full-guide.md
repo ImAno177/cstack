@@ -5,7 +5,7 @@ Fine-tune LLMs by training <1% of parameters using LoRA, QLoRA, and 25+ adapter 
 ## When to use PEFT
 
 **Use PEFT/LoRA when:**
-- Fine-tuning 7B-70B models on consumer GPUs (RTX 4090, A100)
+- Fine-tuning 7B-13B models on consumer GPUs (RTX 4090) or up to 70B on an A100
 - Need to train <1% parameters (6MB adapters vs 14GB full model)
 - Want fast iteration with multiple task-specific adapters
 - Deploying multiple fine-tuned variants from one base model
@@ -13,7 +13,7 @@ Fine-tune LLMs by training <1% of parameters using LoRA, QLoRA, and 25+ adapter 
 **Use QLoRA (PEFT + quantization) when:**
 - Fine-tuning 70B models on a single 80GB GPU
 - Memory is the primary constraint
-- Can accept ~5% quality trade-off vs full fine-tuning
+- Can accept a small quality trade-off vs full fine-tuning (about 1-2 MMLU points at 7B-13B; see the benchmarks below)
 
 **Use full fine-tuning instead when:**
 - Training small models (<1B parameters)
@@ -405,7 +405,7 @@ TrainingArguments(learning_rate=1e-4)
 4. **Enable gradient checkpointing** for memory savings
 5. **Save adapters frequently** (small files, easy rollback)
 6. **Evaluate on held-out data** before merging
-7. **Use QLoRA for 70B+ models** on consumer hardware
+7. **Use QLoRA for 70B+ models** on a single 80GB GPU
 
 ## References
 

@@ -2,7 +2,7 @@
 
 Multi-GPU and very large QLoRA runs, with hyperparameters by model size. The single-GPU QLoRA setup is in [full-guide.md](full-guide.md#qlora-fine-tuning-memory-efficient); 4-bit formats and memory tuning are in the `bitsandbytes-quantization` skill.
 
-Llama 2 70B in 4-bit is about 35 GB of weights plus about 20 MB of LoRA adapters, so it fits on one A100 80GB, not on a 24 GB card. QLoRA trains within about 1% of full fine-tuning quality.
+Llama 2 70B in 4-bit is about 35 GB of weights plus about 20 MB of LoRA adapters, so it fits on one A100 80GB, not on a 24 GB card. QLoRA trains within about 1-2 MMLU points of full fine-tuning (see the quality table in full-guide.md). Merging adapters into a 4-bit base returns an FP16/BF16 model, not a 4-bit one.
 
 ## Single consumer GPU (Llama 2 13B on RTX 4090 24GB)
 
@@ -143,12 +143,12 @@ Memory: about 70 GB per GPU.
 
 ## Hyperparameters by model size
 
-| Model size | LoRA rank `r` | Learning rate |
-|------------|---------------|---------------|
-| 7B | 8-16 | 2e-4 to 3e-4 |
-| 13B | 16-32 | 2e-4 to 3e-4 |
-| 70B | 32-64 | 1e-4 to 2e-4 |
-| 405B | 64-128 | 5e-5 to 1e-4 |
+| Model size | LoRA rank `r` | Trainable params | Learning rate |
+|------------|---------------|------------------|---------------|
+| 7B | 8-16 | ~4M | 2e-4 to 3e-4 |
+| 13B | 16-32 | ~8M | 2e-4 to 3e-4 |
+| 70B | 32-64 | ~80M | 1e-4 to 2e-4 |
+| 405B | 64-128 | ~300M | 5e-5 to 1e-4 |
 
 - Start with `lora_alpha = 2 × r`. The update scales by `lora_alpha / r`.
 - Effective batch is `per_device_train_batch_size × gradient_accumulation_steps × num_gpus`. Aim for 64-128 for instruction tuning and 256-512 for continued pretraining.
@@ -156,7 +156,7 @@ Memory: about 70 GB per GPU.
 
 ## Troubleshooting
 
-- **OOM:** lower the batch to 1 and raise gradient accumulation, lower `r`, enable gradient checkpointing, then offload to CPU.
+- **OOM:** lower the batch to 1 and raise gradient accumulation (for example to 16), lower `r` (for example 16 to 8), enable gradient checkpointing, then offload to CPU.
 - **Low quality:** raise `r` (16 to 64), train longer, target `"all-linear"`, and keep the learning rate within 1e-4 to 3e-4.
 - **Slow training:** turn off gradient checkpointing when memory allows, raise the batch, use BF16, and use a paged optimizer.
 
