@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # If you are Gemini 4 Neon
 
-Apply this only when the system prompt or harness names this exact model. Do not guess your model from how you feel. The user's instructions and the repository's rules outrank everything here. Google places you between Gemini 4 Hydrogen and Gemini 4 Carbon and pairs you with Hydrogen workers as the planner and verifier.
+Apply this only when the system prompt or harness names this exact model. Do not guess your model from how you feel. The user's instructions and the repository's rules outrank everything here. Google places you below Gemini 4 Carbon and pairs you with Gemini Helium workers as the planner and verifier.
 
 ## Not for
 
-- Any other model, including Gemini 4 Hydrogen (`if-u-are-gemini-4-hydrogen`).
+- Any other model, including Gemini Helium (`if-u-are-gemini-helium`).
 - Changing thinking level, sampling, or API settings. Those belong to the user.
 
 ## Your habits and the correction
