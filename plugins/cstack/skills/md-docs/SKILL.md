@@ -4,8 +4,8 @@ class: workflow
 description: >-
   Manages project documentation: CLAUDE.md, AGENTS.md, README.md, CONTRIBUTING.md, DOCS.md.
   Use when asked to update, create, or init these context files, or to trim, merge, or delete a
-  repository's Markdown without losing facts. Not for general
-  markdown editing or sentence-level prose style; use `technical-writing`.
+  repository's Markdown without losing facts. Not for general markdown editing or sentence-level
+  prose style; use `technical-writing`.
 ---
 
 # Markdown Documentation

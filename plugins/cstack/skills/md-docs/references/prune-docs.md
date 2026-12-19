@@ -14,11 +14,9 @@ number, command, and link survives.
 
 ## Cut
 
-- Give each contract one owner file and link to its section everywhere else.
-- Drop restatements of what a linter or repository check enforces; name the check.
-- In AGENTS.md or CLAUDE.md, keep only what the agent cannot read from the repository: rules, exact
-  commands, non-obvious conventions, and safety limits. Drop file indexes, tours, and hook internals.
-- Keep each rule's modal strength, conditions, and actor.
+- Give each contract one owner file and link to its section everywhere else. A fact every session
+  needs stays in the always-loaded context file.
+- Apply [context-content-and-writing.md](./context-content-and-writing.md) to what context files keep.
 
 ## Prove nothing was lost
 
