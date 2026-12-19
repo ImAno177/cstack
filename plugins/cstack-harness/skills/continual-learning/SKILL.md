@@ -25,9 +25,7 @@ This is agent-side learning through skills, rules, memory, and evaluation. It do
 
 ## Evidence
 
-Keep a result matrix `A[i,j]`: the score for task `j` after update `i`. Report current-task success, average seen-task performance, per-task retention, forgetting or backward transfer, forward transfer on held-out tasks, context/storage/latency cost, and privacy cost. Do not hide a protected regression behind one aggregate score.
-
-Use [the paper notes](references/papers.md) for the research basis and [the agent evaluation protocol](references/agent-evaluation.md) for metrics and promotion gates. Reflection generates candidates; an independent artifact-based evaluator decides whether one is durable. A lifecycle hook may surface an episode or load already-approved context; it must not silently rewrite skills, persist secrets, upload task data, or treat a successful process exit as evidence of learning.
+Keep a result matrix `A[i,j]`: the score for task `j` after update `i`. [The evaluation protocol](references/agent-evaluation.md) owns the metrics, the promotion gate, failure analysis, and what a lifecycle hook may do; [the paper notes](references/papers.md) hold the research basis.
 
 ## Not for
 

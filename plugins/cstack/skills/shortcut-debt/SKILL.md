@@ -37,13 +37,9 @@ trigger gets a `no-trigger` tag, those are the ones that silently rot.
 
 End with `<N> markers, <M> with no trigger.` Nothing found: `No shortcut debt. Clean ledger.`
 
-## Boundaries
-
-Reads and reports only, changes nothing. Write the ledger to a file (e.g. `shortcut-DEBT.md`) only when the user asks. One-shot.
-
 ## Not for
 
-- Fixing or removing shortcuts; use the repo's normal edit flow.
+- Fixing or removing shortcuts; use the repo's normal edit flow. Write the ledger to a file (e.g. `shortcut-DEBT.md`) only when the user asks.
 - Auditing general code quality; use `repo-audit`.
 
 ## Done when

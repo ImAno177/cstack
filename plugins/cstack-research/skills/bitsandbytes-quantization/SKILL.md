@@ -8,17 +8,11 @@ license: MIT
 
 # bitsandbytes-quantization
 
-Read [the full guide](references/full-guide.md) first: quick start, the three workflows (load, QLoRA, 8-bit optimizer), alternatives, and common issues.
+Read [numbers-and-choices.md](references/numbers-and-choices.md) before choosing a format or estimating memory. It holds the memory math, the format quality numbers, the config parameters that change behavior, and the out-of-memory order. For fine-tuning with LoRA adapters, use the `peft-lora-qlora` skill.
 
-Read a deeper reference only for its topic:
+Run `python -m bitsandbytes` first to confirm the install sees the GPU; `nvcc --version` shows the CUDA version to match. On a CUDA mismatch, reinstall with `pip install bitsandbytes --no-cache-dir`.
 
-- [quantization-formats.md](references/quantization-formats.md) to choose between INT8, NF4, FP4 or set double quantization.
-- [qlora-training.md](references/qlora-training.md) before fine-tuning with LoRA adapters or multi-GPU training.
-- [memory-optimization.md](references/memory-optimization.md) after an out-of-memory error or to add offloading and gradient checkpointing.
-
-Run `python -m bitsandbytes` first to confirm the install sees the GPU; `nvcc --version` shows the CUDA version to match.
-
-bitsandbytes 0.50 needs PyTorch 2.4+, removed non-blockwise optimizers (`block_wise=False`) and the `research` module, and runs on CUDA, ROCm, Intel XPU, CPU, and Apple MPS (no 8-bit optimizers on MPS). Use NF4 for a QLoRA base; it is still the default fine-tuning path in Transformers. For inference-only speed, prefer torchao, GPTQ, FP8 (Ada/Hopper), or NVFP4 (Blackwell).
+bitsandbytes 0.50 needs PyTorch 2.4+ and Python 3.10+, removed non-blockwise optimizers (`block_wise=False`) and the `research` module, and runs on CUDA (compute capability 7.0+), ROCm, Intel XPU and Gaudi, CPU, and Apple MPS (4-bit and LLM.int8() with torch 2.9+; no 8-bit optimizers). Use NF4 for a QLoRA base; it is still the default fine-tuning path in Transformers. For inference-only speed, prefer torchao, GPTQ, FP8 (Ada/Hopper), or NVFP4 (Blackwell).
 
 ## Done when
 
@@ -28,4 +22,4 @@ bitsandbytes 0.50 needs PyTorch 2.4+, removed non-blockwise optimizers (`block_w
 ## If it fails
 
 - Fix the CUDA/bitsandbytes mismatch from the install check before retrying a load.
-- On OOM, change one thing per retry (smaller bits, offload, smaller batch) as the memory reference lists; stop and report if 4-bit with offload still does not fit.
+- On OOM, change one thing per retry (smaller bits, offload, smaller batch) in the reference's out-of-memory order; stop and report if 4-bit with offload still does not fit.
