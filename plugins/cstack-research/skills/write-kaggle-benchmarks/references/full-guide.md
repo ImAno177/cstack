@@ -7,6 +7,8 @@ Kaggle benchmarks, write a benchmark, benchmark task, kbench, push task, run tas
 - **SDK source & API** — https://github.com/Kaggle/kaggle-benchmarks
 - **SDK auto-generated docs** — https://deepwiki.com/Kaggle/kaggle-benchmarks
 - **CLI docs** — https://github.com/Kaggle/kaggle-cli/blob/main/docs/benchmarks.md
+- **Full SDK reference skill** (every class, method, and pattern beyond this guide) — https://github.com/Kaggle/kaggle-benchmarks/blob/ci/skills/kaggle-benchmarks/SKILL.md
+- **Full CLI reference** (every subcommand and flag beyond this guide) — https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/benchmarks.md
 
 ## Command Hierarchy
 ```
@@ -26,6 +28,8 @@ kaggle benchmarks (alias: kaggle b)
 ```
 
 ## Setup
+Kaggle credentials come from `kaggle auth login`, the `KAGGLE_API_TOKEN` environment variable, or `~/.kaggle/access_token`.
+
 ```bash
 # Full setup: credentials + .env + example_task.py + kaggle_benchmarks_reference.md
 kaggle b init -y

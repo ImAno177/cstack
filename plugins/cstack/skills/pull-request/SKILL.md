@@ -9,7 +9,7 @@ metadata:
 
 # Pull request
 
-Read [the full guide](references/full-guide.md) before running `gh pr create` or `gh pr edit`. Check readiness with `gh auth status`.
+Read [the full guide](references/full-guide.md) before running `gh pr create` or `gh pr edit`.
 
 ## Not for
 

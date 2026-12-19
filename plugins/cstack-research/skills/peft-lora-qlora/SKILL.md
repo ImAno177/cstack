@@ -11,6 +11,7 @@ license: MIT
 Read [the full guide](references/full-guide.md) before writing any PEFT code. It covers LoRA parameter selection, QLoRA setup, loading and merging adapters, and integration patterns.
 
 - Read [advanced-usage](references/advanced-usage.md) before using DoRA or another non-default variant, or multi-adapter serving.
+- Read [qlora-at-scale](references/qlora-at-scale.md) before multi-GPU (FSDP) or 70B+ QLoRA runs, or to pick hyperparameters by model size.
 - Read [troubleshooting](references/troubleshooting.md) as soon as an install, CUDA, out-of-memory, or adapter-loading error appears.
 
 ## Current versions

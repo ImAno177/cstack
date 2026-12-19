@@ -10,10 +10,9 @@ license: MIT
 
 Read [the full guide](references/full-guide.md) first: quick start, the three workflows (load, QLoRA, 8-bit optimizer), alternatives, and common issues.
 
-Read a deeper reference only for its topic:
+Read a deeper reference only for its topic. For fine-tuning with LoRA adapters, use the `peft-lora-qlora` skill.
 
 - [quantization-formats.md](references/quantization-formats.md) to choose between INT8, NF4, FP4 or set double quantization.
-- [qlora-training.md](references/qlora-training.md) before fine-tuning with LoRA adapters or multi-GPU training.
 - [memory-optimization.md](references/memory-optimization.md) after an out-of-memory error or to add offloading and gradient checkpointing.
 
 Run `python -m bitsandbytes` first to confirm the install sees the GPU; `nvcc --version` shows the CUDA version to match.

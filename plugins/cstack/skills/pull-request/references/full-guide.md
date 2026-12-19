@@ -54,7 +54,7 @@ git push -u origin HEAD
 gh pr create --title "<type>(<scope>): <subject>" --body-file "$BODY"
 ```
 
-Title: Conventional Commits `type(scope): subject`, imperative, lowercase first letter, no trailing period, at most 70 characters. Use the types in the `conventional-commit` skill's table.
+Title: Conventional Commits `type(scope): subject`, with the types and subject rules of the `conventional-commit` skill.
 
 Keep one concern per PR and keep it reviewable; split unrelated changes into separate PRs.
 

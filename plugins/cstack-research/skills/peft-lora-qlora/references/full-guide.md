@@ -11,7 +11,7 @@ Fine-tune LLMs by training <1% of parameters using LoRA, QLoRA, and 25+ adapter 
 - Deploying multiple fine-tuned variants from one base model
 
 **Use QLoRA (PEFT + quantization) when:**
-- Fine-tuning 70B models on single 24GB GPU
+- Fine-tuning 70B models on a single 80GB GPU
 - Memory is the primary constraint
 - Can accept ~5% quality trade-off vs full fine-tuning
 
@@ -134,7 +134,7 @@ lora_config = LoraConfig(
 )
 
 model = get_peft_model(model, lora_config)
-# 70B model now fits on single 24GB GPU!
+# 70B in 4-bit is about 35 GB: one A100 80GB
 ```
 
 ## LoRA parameter selection
@@ -411,6 +411,7 @@ TrainingArguments(learning_rate=1e-4)
 
 - **[Advanced Usage](advanced-usage.md)** - DoRA, LoftQ, rank stabilization, custom modules
 - **[Troubleshooting](troubleshooting.md)** - Common errors, debugging, optimization
+- **[QLoRA at scale](qlora-at-scale.md)** - FSDP, 405B, hyperparameters by model size
 
 ## Resources
 

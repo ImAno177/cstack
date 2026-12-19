@@ -15,7 +15,8 @@ For `n` observed tasks, report:
 - forgetting at task `j`: `max_i A[i,j] - A[n,j]`;
 - backward transfer: `1/(n-1) * sum(A[n,j] - A[j,j])` for `j < n`;
 - forward transfer: held-out task score minus the no-update baseline;
-- worst protected-task regression, not only the mean.
+- worst protected-task regression, not only the mean;
+- context, storage, latency, and privacy cost.
 
 If scores are binary, include confidence intervals or repeated runs when the task cost permits. If the evaluator, environment, task order, or prompt changes, mark the comparison inconclusive instead of claiming learning.
 

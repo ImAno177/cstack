@@ -73,8 +73,9 @@ INT4: 7B × 0.5 / 1e9 = 3.5 GB
 | 8 GB | 3B | 4-bit |
 | 12 GB | 7B | 4-bit |
 | 16 GB | 7B | 8-bit or 4-bit |
-| 24 GB | 13B | 8-bit or 70B 4-bit |
-| 40+ GB | 70B | 8-bit |
+| 24 GB | 13B | 8-bit or 4-bit |
+| 40-48 GB | 70B | 4-bit |
+| 80+ GB | 70B | 8-bit |
 
 **Step 3: Configure quantization**
 
@@ -126,96 +127,7 @@ print(f"Memory allocated: {torch.cuda.memory_allocated()/1e9:.2f}GB")
 
 ### Workflow 2: Fine-tune with QLoRA (4-bit training)
 
-QLoRA enables fine-tuning large models on consumer GPUs.
-
-Copy this checklist:
-
-```
-QLoRA Fine-tuning:
-- [ ] Step 1: Install dependencies
-- [ ] Step 2: Configure 4-bit base model
-- [ ] Step 3: Add LoRA adapters
-- [ ] Step 4: Train with standard Trainer
-```
-
-**Step 1: Install dependencies**
-
-```bash
-pip install bitsandbytes transformers peft accelerate datasets
-```
-
-**Step 2: Configure 4-bit base model**
-
-```python
-from transformers import AutoModelForCausalLM, BitsAndBytesConfig
-import torch
-
-bnb_config = BitsAndBytesConfig(
-    load_in_4bit=True,
-    bnb_4bit_compute_dtype=torch.float16,
-    bnb_4bit_quant_type="nf4",
-    bnb_4bit_use_double_quant=True
-)
-
-model = AutoModelForCausalLM.from_pretrained(
-    "meta-llama/Llama-2-7b-hf",
-    quantization_config=bnb_config,
-    device_map="auto"
-)
-```
-
-**Step 3: Add LoRA adapters**
-
-```python
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-
-# Prepare model for training
-model = prepare_model_for_kbit_training(model)
-
-# Configure LoRA
-lora_config = LoraConfig(
-    r=16,  # LoRA rank
-    lora_alpha=32,  # LoRA alpha
-    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
-    lora_dropout=0.05,
-    bias="none",
-    task_type="CAUSAL_LM"
-)
-
-# Add LoRA adapters
-model = get_peft_model(model, lora_config)
-model.print_trainable_parameters()
-# Output: trainable params: 4.2M || all params: 6.7B || trainable%: 0.06%
-```
-
-**Step 4: Train with standard Trainer**
-
-```python
-from transformers import Trainer, TrainingArguments
-
-training_args = TrainingArguments(
-    output_dir="./qlora-output",
-    per_device_train_batch_size=4,
-    gradient_accumulation_steps=4,
-    num_train_epochs=3,
-    learning_rate=2e-4,
-    fp16=True,
-    logging_steps=10,
-    save_strategy="epoch"
-)
-
-trainer = Trainer(
-    model=model,
-    args=training_args,
-    train_dataset=train_dataset,
-    tokenizer=tokenizer
-)
-
-trainer.train()
-
-# Save LoRA adapters (only ~20MB)
-model.save_pretrained("./qlora-adapters")
-```
+Use NF4 with double quantization for the base, then follow the `peft-lora-qlora` skill for adapters, training, and saving.
 
 ### Workflow 3: 8-bit optimizer for memory-efficient training
 
@@ -372,7 +284,7 @@ model = AutoModelForCausalLM.from_pretrained(
 
 ## Advanced topics
 
-**QLoRA training guide**: See [references/qlora-training.md](qlora-training.md) for complete fine-tuning workflows, hyperparameter tuning, and multi-GPU training.
+**QLoRA training**: the `peft-lora-qlora` skill owns fine-tuning workflows, hyperparameters, and multi-GPU training.
 
 **Quantization formats**: See [references/quantization-formats.md](quantization-formats.md) for INT8, NF4, FP4 comparison, double quantization, and custom quantization configs.
 
@@ -384,7 +296,7 @@ model = AutoModelForCausalLM.from_pretrained(
 - **VRAM**: Depends on model and quantization
   - 4-bit Llama 2 7B: 4GB
   - 4-bit Llama 2 13B: 8GB
-  - 4-bit Llama 2 70B: 24GB
+  - 4-bit Llama 2 70B: 35GB
 - **PyTorch**: 2.4+ (bitsandbytes 0.50)
 - **Python**: 3.10+
 
