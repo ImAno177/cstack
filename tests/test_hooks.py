@@ -157,9 +157,7 @@ class HookTests(unittest.TestCase):
             ("claude-sonnet-5-5", "if-u-are-sonnet-5-5"),
             ("sonnet", "if-u-are-sonnet-5-5"),
             ("claude-fable-5-2[1m]", "if-u-are-fable-5-2"),
-            ("gpt-6.2-sol", "if-u-are-gpt-6-2-sol"),
-            ("gpt-6.2-astra", "if-u-are-gpt-6-2-astra"),
-            ("gpt-5.6-luna", "if-u-are-gpt-5-6-luna"),
+            ("gpt-6.3-astra", "if-u-are-gpt-6-3-astra"),
             ("gemini-4-neon", "if-u-are-gemini-4-neon"),
             ("gemini-4-neon-xhigh", "if-u-are-gemini-4-neon"),
             ("gemini-helium", "if-u-are-gemini-helium"),
@@ -169,6 +167,9 @@ class HookTests(unittest.TestCase):
             self.assertNotIn("\n---\n", text[:400])
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-x"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-6.1-sol"})), "")
+        self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-6.2-astra"})), "")
+        self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-6.2-sol"})), "")
+        self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-5.6-luna"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gemini-3.8-flash"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gemini-4-hydrogen"})), "")
 
