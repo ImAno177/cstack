@@ -3,7 +3,8 @@ name: md-docs
 class: workflow
 description: >-
   Manages project documentation: CLAUDE.md, AGENTS.md, README.md, CONTRIBUTING.md, DOCS.md.
-  Use when asked to update, create, or init these context files. Not for general
+  Use when asked to update, create, or init these context files, or to trim, merge, or delete a
+  repository's Markdown without losing facts. Not for general
   markdown editing or sentence-level prose style; use `technical-writing`.
 ---
 
@@ -68,6 +69,7 @@ Fix the doc, not the check. Stop and report when a command or path cannot be ver
 Read the relevant reference before implementing or reviewing the matching behavior:
 
 - For updating or initializing a context file, README, CONTRIBUTING, or API documentation: [documentation-workflows.md](./references/documentation-workflows.md).
+- For trimming, merging, or deleting a repository's Markdown files: [prune-docs.md](./references/prune-docs.md).
 - For selecting durable context, organizing documentation, or editing context-file prose: [context-content-and-writing.md](./references/context-content-and-writing.md). Sentence-level style beyond that belongs to `technical-writing`.
 
 Existing specialized references, when the corresponding topic applies:
