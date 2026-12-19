@@ -30,14 +30,20 @@ Measure, do not estimate, before reporting: `torch.cuda.reset_peak_memory_stats(
 
 ## Choosing a format
 
-| Format | Memory | Quality (Llama 2 7B MMLU, FP16 45.9%) | Use |
-|--------|--------|------------------------------------------|-----|
-| INT8 (LLM.int8()) | -50% | 45.7% | best accuracy that still halves memory |
-| NF4 | -75% | 45.2% | default 4-bit and the QLoRA base |
-| FP4 | -75% | 43.8% | only when NF4 fails |
-| NF4 + double quant | about 2-3% less than NF4 | under 0.1% further loss | always on for 4-bit |
+| Format | Memory | Use |
+|--------|--------|-----|
+| INT8 (LLM.int8()) | -50% | best accuracy that still halves memory |
+| NF4 | -75% | default 4-bit and the QLoRA base |
+| FP4 | -75% | only when NF4 fails |
+| NF4 + double quant | about 2-3% less than NF4 (70B: 36 to 35 GB) | always on for 4-bit; under 0.1% further loss |
 
-Llama 2 perplexity moves under 1% for INT8, NF4, and NF4 + double quant (7B: 5.12 FP16, 5.14 INT8, 5.18 NF4, 5.19 NF4+DQ). At 70B, MMLU is 68.9% FP16, 68.7% INT8, 68.4% NF4, 67.2% FP4.
+Llama 2 perplexity moves under 1% for INT8, NF4, and NF4 + double quant, and NF4 beats FP4 at every size:
+
+| Llama 2 | Perplexity FP16 / INT8 / NF4 / NF4+DQ | MMLU FP16 / INT8 / NF4 / FP4 |
+|---------|----------------------------------------|------------------------------|
+| 7B | 5.12 / 5.14 / 5.18 / 5.19 | 45.9 / 45.7 / 45.2 / 43.8 |
+| 13B | 4.88 / 4.90 / 4.93 / 4.94 | 54.8 / 54.6 / 54.1 / 52.9 |
+| 70B | 3.32 / 3.33 / 3.35 / 3.36 | 68.9 / 68.7 / 68.4 / 67.2 |
 
 ## Config parameters that matter
 
@@ -50,11 +56,11 @@ Llama 2 perplexity moves under 1% for INT8, NF4, and NF4 + double quant (7B: 5.1
 
 ## Training memory
 
-- AdamW states: params × 8 bytes; 8-bit AdamW: params × 2 bytes (7B: 56 GB vs 14 GB). `paged_adamw_8bit` is the recommended `optim`; paging trades about 5-10% speed for no hard OOM on optimizer spikes. `paged_adamw_32bit` keeps full-precision states. bitsandbytes 0.50 has no 8-bit optimizers on Apple MPS.
-- Gradient checkpointing saves about 30-50% of activation memory for about 20% slower training (13B: activations 12 GB to 3 GB). Call `model.gradient_checkpointing_enable()` before `prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)`.
+- AdamW states: params × 8 bytes; 8-bit AdamW: params × 2 bytes (7B: 56 GB vs 14 GB). `adamw_8bit` is the plain variant and `paged_adamw_8bit` the recommended `optim`; paging trades about 5-10% speed for no hard OOM on optimizer spikes. `paged_adamw_32bit` keeps full-precision states. bitsandbytes 0.50 has no 8-bit optimizers on Apple MPS.
+- Gradient checkpointing saves about 30-50% of activation memory, up to 75% in some cases (13B: activations 12 GB to 3 GB), for about 20% slower training. Pass `gradient_checkpointing_kwargs={"use_reentrant": False}`. Call `model.gradient_checkpointing_enable()` before `prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)`.
 - BF16 mixed precision halves activation memory and needs Ampere or newer; FP16 is for Volta-era cards.
 - CPU offload with `device_map="auto"` and `max_memory` is about 5-10× slower; disk offload (`offload_folder`) about 100× slower.
-- QLoRA on Llama 2 70B with all of the above fits one A100 80GB at about 75 GB: 35 GB weights, 8 GB activations, 10 GB batch buffer, 5 GB CUDA overhead, and about 2 GB of adapters, gradients, and optimizer.
+- QLoRA on Llama 2 70B with all of the above fits one A100 80GB: 35 GB weights, 8 GB activations, 10 GB batch buffer, 5 GB CUDA overhead, and about 2 GB of adapters, gradients, and optimizer, about 60 GB in all. Budget up to 75 GB for longer sequences.
 
 ## Out-of-memory order
 
