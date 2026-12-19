@@ -78,10 +78,6 @@
             "description": "Load once at the start of non-trivial work when your harness names you as Claude Opus 5.5 (claude-opus-5-5). Corrects this model's documented habits. Not for any other model."
           },
           {
-            "name": "if-u-are-sonnet-5-5",
-            "description": "Load once at the start of non-trivial work when your harness names you as Claude Sonnet 5.5 (claude-sonnet-5-5). Corrects this model's documented habits. Not for any other model."
-          },
-          {
             "name": "in-your-own-words",
             "description": "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words."
           },

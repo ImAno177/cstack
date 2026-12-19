@@ -154,8 +154,6 @@ class HookTests(unittest.TestCase):
     def test_model_skill_injects_the_matching_skill(self):
         for model, skill in [
             ("claude-opus-5-5", "if-u-are-opus-5-5"),
-            ("claude-sonnet-5-5", "if-u-are-sonnet-5-5"),
-            ("sonnet", "if-u-are-sonnet-5-5"),
             ("claude-fable-5-2[1m]", "if-u-are-fable-5-2"),
             ("gpt-6.3-astra", "if-u-are-gpt-6-3-astra"),
             ("gemini-4-neon", "if-u-are-gemini-4-neon"),
@@ -170,6 +168,8 @@ class HookTests(unittest.TestCase):
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-6.2-astra"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-6.2-sol"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gpt-5.6-luna"})), "")
+        self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "claude-sonnet-5-5"})), "")
+        self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "sonnet"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gemini-3.8-flash"})), "")
         self.assertEqual(self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "gemini-4-hydrogen"})), "")
 

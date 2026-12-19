@@ -5,14 +5,13 @@ const { pluginRoot, run, appendLog } = require('./lib');
 const table = [
   [/fable-5-2|mythos-5-2/, 'if-u-are-fable-5-2'],
   [/opus-5-5/, 'if-u-are-opus-5-5'],
-  [/sonnet-5-5/, 'if-u-are-sonnet-5-5'],
   [/haiku-5-5/, 'if-u-are-haiku-5-5'],
   [/gpt-6\.3-astra/, 'if-u-are-gpt-6-3-astra'],
   [/gemini-4-neon/, 'if-u-are-gemini-4-neon'],
   [/gemini-helium/, 'if-u-are-gemini-helium']
 ];
 
-const aliases = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5', opus: 'claude-opus-5-5', fable: 'claude-fable-5-2' };
+const aliases = { haiku: 'claude-haiku-5-5', opus: 'claude-opus-5-5', fable: 'claude-fable-5-2' };
 const preloaded = /^cstack:(verifier|researcher|implementer)$/;
 
 function skillFor(model) {
