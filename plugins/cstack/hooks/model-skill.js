@@ -11,7 +11,7 @@ const table = [
   [/gpt-6\.2-sol/, 'if-u-are-gpt-6-2-sol'],
   [/gpt-5\.6-luna/, 'if-u-are-gpt-5-6-luna'],
   [/gemini-4-neon/, 'if-u-are-gemini-4-neon'],
-  [/gemini-4-hydrogen/, 'if-u-are-gemini-4-hydrogen']
+  [/gemini-helium/, 'if-u-are-gemini-helium']
 ];
 
 const aliases = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5', opus: 'claude-opus-5-5', fable: 'claude-fable-5-2' };
