@@ -1,8 +1,5 @@
 # Write Kaggle Benchmarks
 
-## Keywords
-Kaggle benchmarks, write a benchmark, benchmark task, kbench, push task, run task.
-
 ## Official Resources
 - **SDK source & API** — https://github.com/Kaggle/kaggle-benchmarks
 - **SDK auto-generated docs** — https://deepwiki.com/Kaggle/kaggle-benchmarks

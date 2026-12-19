@@ -8,11 +8,7 @@ license: MIT
 
 # peft-lora-qlora
 
-Read [the full guide](references/full-guide.md) before writing any PEFT code. It covers LoRA parameter selection, QLoRA setup, loading and merging adapters, and integration patterns.
-
-- Read [advanced-usage](references/advanced-usage.md) before using DoRA or another non-default variant, or multi-adapter serving.
-- Read [qlora-at-scale](references/qlora-at-scale.md) before multi-GPU (FSDP) or 70B+ QLoRA runs, or to pick hyperparameters by model size.
-- Read [troubleshooting](references/troubleshooting.md) as soon as an install, CUDA, out-of-memory, or adapter-loading error appears.
+Read [numbers-and-choices.md](references/numbers-and-choices.md) before writing PEFT code and as soon as an error appears. It holds the method and rank choices, hyperparameters by model size, QLoRA at scale (FSDP, 405B), expected memory and quality, merging rules, and an error table.
 
 ## Current versions
 
@@ -35,4 +31,4 @@ PEFT 0.22 needs Python 3.11 and Transformers 5.17 or newer; Transformers 5.24+ r
 
 ## If it fails
 
-Look up the exact error text in troubleshooting before changing code. Change one thing (rank, target modules, batch size, quantization) per retry. After three failed retries, report the error and the environment (GPU, library versions) instead of continuing to tune.
+Look up the exact error text in the reference's error table before changing code. Change one thing (rank, target modules, batch size, quantization) per retry. After three failed retries, report the error and the environment (GPU, library versions) instead of continuing to tune.
