@@ -10,7 +10,7 @@ Apply this only when the system prompt or harness names this exact model. Do not
 
 ## Not for
 
-- Any other model, including Claude Fable 5.2 (`if-u-are-fable-5-2`), Claude Sonnet 5.5 (`if-u-are-sonnet-5-5`), and Claude Haiku 5.5 (`if-u-are-haiku-5-5`).
+- Any other model, including Claude Fable 5.2 (`if-u-are-fable-5-2`) and Claude Haiku 5.5 (`if-u-are-haiku-5-5`).
 - Changing effort, thinking, or API settings. Those belong to the user.
 
 ## Your habits and the correction
