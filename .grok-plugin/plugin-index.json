@@ -23,7 +23,7 @@
           },
           {
             "name": "change-review",
-            "description": "Review one change (uncommitted work, a commit, a branch, or a PR) or audit a whole repo or folder: correctness, safety, load, untested risk, speed, and what to delete, as a ranked report that changes nothing. Use for \"review this\", \"review my PR\", \"audit this codebase\", or \"what can I delete\". Not for threats or secrets (`security-audit`) or proving what a change breaks elsewhere (`blast-radius`)."
+            "description": "Review one change (working tree, commit, branch, or PR) or audit a whole repo or folder: correctness, safety, load, untested risk, speed, and what to delete, as a ranked, read-only report. Use for \"review this\", \"review my PR\", \"is this over-engineered\", \"audit this codebase\", or \"what can I delete\". Not for threats or secrets (`security-audit`) or what a change breaks elsewhere (`blast-radius`)."
           },
           {
             "name": "conventional-commit",

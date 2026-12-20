@@ -12,7 +12,7 @@ Name an observable done condition and its authoritative state source before acti
 - Track each important action as requested, attempted, executed, and verified. Keep the four states separate.
 - Inspect the real artifact or external state after each side effect (`git status`, `ls`, a re-read of the file, an API GET). A clean exit, tool acknowledgement, or generated message proves execution only.
 - Run the smallest check that can disprove completion, then read the resulting paths, values, records, or user-visible effect.
-- When the change adds or alters a surface that accepts outside input, drive its real entry point with the hostile-input probes in `principle-prove-it-works` (cstack plugin) before calling it verified.
+- When the change adds or alters a surface that accepts outside input, drive its real entry point with the hostile-input probes in `principle-prove-it-works` (cstack plugin, `skills/principle-prove-it-works/SKILL.md`; it is not model-invoked, so read the file) before calling it verified.
 - Treat timeout, interruption, partial output, missing artifact, and contradictory evidence as incomplete until resolved.
 
 ## Report

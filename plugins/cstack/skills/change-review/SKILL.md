@@ -1,6 +1,6 @@
 ---
 name: change-review
-description: "Review one change (uncommitted work, a commit, a branch, or a PR) or audit a whole repo or folder: correctness, safety, load, untested risk, speed, and what to delete, as a ranked report that changes nothing. Use for \"review this\", \"review my PR\", \"audit this codebase\", or \"what can I delete\". Not for threats or secrets (`security-audit`) or proving what a change breaks elsewhere (`blast-radius`)."
+description: "Review one change (working tree, commit, branch, or PR) or audit a whole repo or folder: correctness, safety, load, untested risk, speed, and what to delete, as a ranked, read-only report. Use for \"review this\", \"review my PR\", \"is this over-engineered\", \"audit this codebase\", or \"what can I delete\". Not for threats or secrets (`security-audit`) or what a change breaks elsewhere (`blast-radius`)."
 ---
 
 Review a change like the developer who will be paged when it breaks. Priority: correct, safe, holds under load, tested, fast, lean.
@@ -36,7 +36,7 @@ Each finding: bold title with `path:Lstart-end`, then **What this is**, **Proble
 
 ## Whole repository or folder
 
-When the user asks for an audit instead of one change, keep sections 2 to 4 with these differences:
+When the user asks for an audit instead of one change, keep sections 2 to 4 with these differences (section 1's load rule still applies):
 
 - Audit what the user names; by default the whole repository. Read the README, build and deploy config, dependency list, entry points (main, routes, handlers, jobs, CLI), and tests, then trace the main flows end to end. Read fully the paths where a mistake costs most: user input, money, auth, data writes, background jobs, shared state. Go deep there, not file by file.
 - Also look for the same rule applied differently in two places, callers that disagree with what a function returns, and two helpers doing one job.

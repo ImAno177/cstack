@@ -41,7 +41,7 @@ The principle skills are the reasons behind cstack's playbooks. Each is a short 
 
 | Principle | Apply when |
 | --- | --- |
-| `principle-fix-root-causes` | Debugging any symptom |
+| [`principle-fix-root-causes`](../../principle-fix-root-causes/SKILL.md) | Debugging any symptom |
 | [`principle-attack-the-premise`](../../principle-attack-the-premise/SKILL.md) | Two or more fixes that share one premise have failed the same gate |
 | `benchmark-checklist` | Before measuring, and before trusting or reporting a measured number |
 | [`principle-test-behavior-not-implementation`](../../principle-test-behavior-not-implementation/SKILL.md) | Writing, changing, or keeping a test |
@@ -57,7 +57,7 @@ The principle skills are the reasons behind cstack's playbooks. Each is a short 
 
 | Principle | Apply when |
 | --- | --- |
-| `principle-prove-it-works` | Before declaring any task done |
+| [`principle-prove-it-works`](../../principle-prove-it-works/SKILL.md) | Before declaring any task done |
 
 ## When principles pull against each other
 
