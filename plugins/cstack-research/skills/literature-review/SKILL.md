@@ -11,7 +11,7 @@ Answer a research question from primary sources the reader can check.
 ## Not for
 
 - Facts answerable from official documentation or the repository itself: read those directly.
-- Auditing the repo's own claims or code: use `repo-audit` (cstack plugin).
+- Auditing the repo's own claims or code: use `change-review` (cstack plugin).
 
 ## Scope the question
 

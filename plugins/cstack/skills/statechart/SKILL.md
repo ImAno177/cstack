@@ -12,7 +12,7 @@ The chart shows how a system moves between states, in the words of the person wh
 
 ## Not for
 
-- Reviewing code with no state model: use `change-review` or `repo-audit`.
+- Reviewing code with no state model: use `change-review`.
 - Proving a property of code with a prover: use `maintain-formal-verification-skill` for that upkeep.
 
 ## Run

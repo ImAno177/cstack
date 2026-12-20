@@ -40,7 +40,7 @@ End with `<N> markers, <M> with no trigger.` Nothing found: `No shortcut debt. C
 ## Not for
 
 - Fixing or removing shortcuts; use the repo's normal edit flow. Write the ledger to a file (e.g. `shortcut-DEBT.md`) only when the user asks.
-- Auditing general code quality; use `repo-audit`.
+- Auditing general code quality; use `change-review`.
 
 ## Done when
 
