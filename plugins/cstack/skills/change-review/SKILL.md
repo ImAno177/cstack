@@ -1,6 +1,6 @@
 ---
 name: change-review
-description: "Review one change (uncommitted work, a commit, a branch, or a PR) before merge: correctness, safety, load, untested risk, speed, and lines that are not needed, reading the connected code. Use for \"review this\", \"review my PR\", or \"is this over-engineered\". Not for a whole repo (`repo-audit`), threats or secrets (`security-audit`), or proving what it breaks elsewhere (`blast-radius`)."
+description: "Review one change (uncommitted work, a commit, a branch, or a PR) or audit a whole repo or folder: correctness, safety, load, untested risk, speed, and what to delete, as a ranked report that changes nothing. Use for \"review this\", \"review my PR\", \"audit this codebase\", or \"what can I delete\". Not for threats or secrets (`security-audit`) or proving what a change breaks elsewhere (`blast-radius`)."
 ---
 
 Review a change like the developer who will be paged when it breaks. Priority: correct, safe, holds under load, tested, fast, lean.
@@ -34,9 +34,20 @@ Plain, short sentences for a reader who has never seen the code. First line: `Wh
 
 Each finding: bold title with `path:Lstart-end`, then **What this is**, **Problem** (the case), **Fix** (smallest change), **If we skip it**, one or two sentences each. End with `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`, `Lean: -<N> lines possible.` when a lean finding exists, and `Not checked:` for anything that mattered but could not be checked. With no findings: `What this change does:`, then `Looks good. Ship.` and what you checked.
 
+## Whole repository or folder
+
+When the user asks for an audit instead of one change, keep sections 2 to 4 with these differences:
+
+- Audit what the user names; by default the whole repository. Read the README, build and deploy config, dependency list, entry points (main, routes, handlers, jobs, CLI), and tests, then trace the main flows end to end. Read fully the paths where a mistake costs most: user input, money, auth, data writes, background jobs, shared state. Go deep there, not file by file.
+- Also look for the same rule applied differently in two places, callers that disagree with what a function returns, and two helpers doing one job.
+- Grep the whole tree (tests, fixtures, config, string and dynamic references) before calling code unused.
+- First line: `What this repo does:` in two or three sentences, with the assumed load.
+- At most 20 findings, most important first; say how many smaller ones you left out.
+- End with `Verdict:` (healthy, or what to fix first), `Lean: -<N> lines, -<M> dependencies possible.` when a lean finding exists, and `Not checked:` naming the parts you did not read or run. With no findings: `Healthy. Nothing to fix.` and what you checked.
+
 ## Not for
 
-Whole repos, threat models, or run-proven breakage (see description), and fixing the code.
+Threat models or run-proven breakage (see description), and fixing the code.
 
 ## Done when
 
@@ -44,4 +55,4 @@ The report follows section 4, every finding has a real `path:Lstart-end` and a c
 
 ## If it fails
 
-Move a finding with no concrete case, or a file you could not read, to `Not checked:` or drop it.
+Move a finding with no concrete case, or a file you could not read, to `Not checked:` or drop it. Never pad the list.

@@ -10,7 +10,6 @@
   "overlap_groups": [
     [
       "change-review",
-      "repo-audit",
       "security-audit",
       "blast-radius"
     ],
