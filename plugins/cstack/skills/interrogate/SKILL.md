@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: Adversarial review where independent adversaries try to break a change or design, and only findings proven by a run survive. Use for "interrogate", "adversarial review", "multi-model review", "challenge this", "stress test this", "find blind spots", or "tear this apart". Not for routine diff review (use `change-review`) or security-focused audits (use `security-audit`).
+description: Adversarial review where independent adversaries try to break a change or design, and only findings proven by a run survive. Use for "interrogate", "adversarial review", "multi-model review", "challenge this", "stress test this", "find blind spots", or "tear this apart". Not for routine diff review (use `change-review`).
 disable-model-invocation: true
 ---
 

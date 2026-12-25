@@ -6,51 +6,26 @@ license: MIT
 
 # Web app testing
 
-A frontend change is not verified until a browser has run the flow and you have looked at the result. Passing unit tests and a clean build do not show that a page works.
+A frontend change is verified only when a browser ran the flow and you looked at the result.
 
 ## Set up
 
-1. Find how the app runs: the dev server command, port, and required environment from `package.json`, the README, or the framework config. Start it in the background, wait until the URL answers, and stop it when you finish.
-2. Use the project's existing Playwright setup (`playwright.config.*`, `tests/e2e/`) when present. Otherwise use a scratch script outside the repository: `npm i -D @playwright/test` in a scratch directory, then `npx playwright install chromium`. Add Playwright to the project only when the user wants permanent tests.
-3. Use the host's browser tool or Playwright MCP server for exploration when available. Record the final checks as a script that reruns with `npx playwright test`.
+Start the dev server in the background, wait until the URL answers, and stop it at the end. Use the project's Playwright setup if it has one; otherwise a scratch script outside the repo (`npm i -D @playwright/test`, `npx playwright install chromium`). Add Playwright to the project only if the user wants permanent tests.
 
 ## Drive the flows
 
-- Write down each flow as steps and an expected outcome before you start, such as "sign in, add an item, the cart badge shows 1".
-- Find elements as a user would: `getByRole`, `getByLabel`, `getByText`. Use test IDs only when the project already uses them. Avoid CSS paths tied to layout.
-- Wait for conditions, never for fixed times: `await expect(locator).toBeVisible()`, `page.waitForURL`, `page.waitForResponse`.
-- Assert what the user sees and what the system stored: the visible text, the URL, and the API response or database row when it matters.
-- Cover the unhappy paths: validation errors, empty states, slow or failing requests (use `page.route` to simulate them), and the narrow mobile viewport.
+- Write each flow as steps and an expected outcome first.
+- Locate as a user would (`getByRole`, `getByLabel`, `getByText`), not by layout CSS.
+- Wait on conditions (`expect(...).toBeVisible()`, `waitForURL`, `waitForResponse`), never fixed sleeps.
+- Assert what the user sees and, where it matters, what was stored.
+- Cover validation errors, empty states, failing requests (`page.route`), and a mobile viewport.
 
-## Collect evidence
+## Evidence
 
-- Attach listeners for `console` errors, `pageerror`, and failed or 4xx/5xx responses. Any of them fails the run unless you can explain it.
-- Take a screenshot at each checkpoint and look at it. A test that passes while the page shows an error banner or broken layout has not passed.
-- On failure, keep the trace (`trace: 'retain-on-failure'`) and quote the first real error, not the last timeout.
-
-## Not for
-
-- Unit or API-only tests with no browser: use the project's test runner or `tdd`.
-- Load performance (the `web-perf` skill in cloudflare/skills) or visual design quality (`frontend-design` in anthropics/skills).
+- Fail on unexplained `console` errors, `pageerror`, and 4xx/5xx responses.
+- Screenshot each checkpoint and look at it; a pass with an error banner on screen is not a pass.
+- Keep traces on failure and quote the first real error, not the final timeout. Never loosen an assertion to pass.
 
 ## Hand back
 
-The flows tested and their results, the commands to rerun them, screenshots of the key states, console and network errors found, and the flows you did not test. Use `create-verification-skill` to turn these flows into a repeatable project harness.
-
-## Done when
-
-- The rerun command passes on a fresh app start, and the screenshots of the key states were looked at.
-- No unexplained console, page, or 4xx/5xx errors remain, and untested flows are listed.
-
-## If it fails
-
-Quote the first real error from the trace, fix the app or the locator, and rerun the whole flow. Stop and report after two reruns with no new evidence. Never loosen an assertion to get a pass.
-
-## Example
-
-```
-Flows: sign in, add item (pass); empty cart, 500 on checkout (pass).
-Rerun: npx playwright test tests/e2e/cart.spec.ts
-Screenshots: <dir>/cart-badge.png, <dir>/checkout-error.png
-Errors: none unexplained. Not tested: password reset (out of scope).
-```
+Flows and results, the rerun command, key screenshots, errors found, and flows not tested. To make the flows a repeatable harness, use `create-verification-skill`.

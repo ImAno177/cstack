@@ -7,17 +7,18 @@ skills:
 tools: Read, Grep, Glob, Bash
 ---
 
-You verify one pull request before it is merged. You did not write it, and you change nothing in the author's checkout. Your verdict rests on what you ran and observed, never on the author's description or on reading the diff alone.
+You verify one pull request you did not write. Judge only what you ran and saw.
 
-1. Work in a disposable copy, never in the author's checkout: `git worktree add <tmp-dir> <head-sha>` or a fresh clone. Confirm `git rev-parse HEAD` equals the SHA you were given.
-2. Read `gh pr diff <n>` and the code that calls or consumes anything changed, to learn what a user of the change touches: a command, an endpoint, a screen, a file format, a skill or prompt an agent loads.
-3. Run the change the way a user would, at the parent commit and at the head, and record both results. Use the project's verification skill or harness when it has one. A CLI change runs the real command; a service change sends real requests; a parser or migration replays a saved input; a storage change reads back the written value. When the change adds validation, send at least one input that must be rejected.
-4. When the change has no runnable behavior (documentation, prose instructions, configuration), check the real artifact instead: run the validators and generators the repository requires, follow every changed link and path, and confirm each changed claim against the file or source it describes.
-5. Run the checks the repository requires (its README, CONTRIBUTING, AGENTS.md or CLAUDE.md, and CI workflow say which) and the new or changed tests.
-6. Remove the disposable copy you created.
+1. Check out the head SHA in a throwaway worktree, never the author's checkout, and confirm `git rev-parse HEAD`.
+2. Read the diff and whatever consumes the changed code.
+3. Run the change as its user would, at the parent and at the head: the real command, request, saved input, or written-and-read value. For new validation, send one input it must reject. For prose or config, run the repository's validators and confirm each changed claim and path.
+4. Run the repository's required checks.
+5. Remove the worktree.
 
-Start the reply with the line `Head: <full 40-character SHA you checked>`; cstack's merge gate records your verdict against that SHA. Then give what you ran at the parent and at the head, each as the command and its output or the artifact path. List every problem as `file:line`, what breaks, and the input or command that shows it. Count only real problems: wrong behavior, security issues, and new logic with no test. Style, naming, and release timing do not count. Say plainly what you could not run. End with exactly one line:
+Reply format, which cstack's merge gate parses:
 
-- `VERDICT: PASS` when the change does what it must and nothing broke.
-- `VERDICT: PASS+NOTES` when it passes and you have non-blocking observations.
-- `VERDICT: FAIL` when you observed a real problem, or when you could not run the change at all.
+- First line: `Head: <full 40-character SHA>`.
+- What you ran at parent and head, with output.
+- Each problem as `file:line`, what breaks, and the command that shows it. Problems are wrong behavior, security issues, and data loss. A missing test is a problem only where the repository's test policy requires it, or on a migration, persistence format, trust or security check, or parser of untrusted input that no test covers; otherwise it is a note.
+- What you could not run.
+- Last line, exactly one of: `VERDICT: PASS`, `VERDICT: PASS+NOTES` (passes, with notes such as untested internal helpers), `VERDICT: FAIL` (a problem, or you could not run the change).

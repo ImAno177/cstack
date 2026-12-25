@@ -8,89 +8,29 @@ description: >-
   prose style; use `technical-writing`.
 ---
 
-# Markdown Documentation
+# Markdown documentation
 
-Manage project documentation by verifying against actual codebase state: analyze structure, files, and patterns before writing; never generate blind.
+Decide which file holds each fact and check every claim against the repo before writing. Sentence style belongs to `technical-writing`.
 
-## Not for
+## Rules
 
-- Writing or reviewing prose style, Diátaxis mode, or sentence rules; use `technical-writing`. This skill decides which file holds a fact and verifies it against the repo. Load both for a documentation task.
-- Changelogs, release notes, and generic markdown editing.
+- Verify each command, path, and claim against the current code; mark what you could not run as unverified.
+- When condensing, keep rules on who may act, external-action limits, and proof standards.
+- Create CONTRIBUTING.md or DOCS.md only when asked.
+- Before overwriting, copy the file to a fresh `mktemp FILE.backup.XXXXXX` path and report it; stop if the copy fails.
+- In a monorepo, read [monorepo.md](./references/monorepo.md) first, and list the targets for confirmation before writing more than 3 files.
+- Flags: `--dry-run` (diff only), `--preserve` (fix inaccuracies only), `--minimal`, `--thorough`.
 
-## Working rules
+## AGENTS.md and CLAUDE.md
 
-- Read existing documentation and verify its claims against actual code and commands before editing.
-- Preserve request authority, external-action boundaries, proof standards, and failure-attribution rules when condensing context.
-- Do not create CONTRIBUTING.md or DOCS.md as a side effect; apply the specific workflow's creation limits.
-- Keep cross-cutting conventions discoverable in the main context file and avoid duplicated volatile facts.
-- Report actual edits and checks; do not claim snippets or external identifiers verified without checking them.
+AGENTS.md is the cross-host file. Claude Code 2.1.277+ reads it natively only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in or above the working directory, so flag any of those. For hosts that read only CLAUDE.md, offer a CLAUDE.md holding `@AGENTS.md`; offer a symlink only when no contributor uses Windows. Run `mv CLAUDE.md AGENTS.md` only in an init or update workflow, when AGENTS.md is absent, and after the user confirms. Details: [init-agents.md](./references/init-agents.md).
 
-## Portability
+## References
 
-AGENTS.md is the cross-host context file that most coding agents read. Run `mv CLAUDE.md AGENTS.md` only inside the Initialize Context or Update Context Files workflows, only when CLAUDE.md exists without AGENTS.md, and only after the user confirms (use the host's question tool if it has one; otherwise numbered options in chat). Never migrate as a side effect of another task.
+- Update or create a context file, README, CONTRIBUTING, or API docs: [documentation-workflows.md](./references/documentation-workflows.md), plus [update-agents.md](./references/update-agents.md), [update-readme.md](./references/update-readme.md), [update-contributing.md](./references/update-contributing.md).
+- Trim, merge, or delete Markdown: [prune-docs.md](./references/prune-docs.md).
+- What belongs in a context file: [context-content-and-writing.md](./references/context-content-and-writing.md).
 
-The CLAUDE.md symlink is optional compatibility, not a required step. Claude Code v2.1.277 and later reads AGENTS.md natively when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it; any of those three found there silently stops that loading, so flag it. For harnesses or sessions that read only CLAUDE.md, offer a CLAUDE.md containing `@AGENTS.md`; offer `ln -s AGENTS.md CLAUDE.md` only when no contributor uses Windows (a clone without `core.symlinks` gets a one-line text file); Edit/Write refuse to write through the link. Keep an existing symlink unless the user asks to remove it. Details and fixes: [init-agents.md](./references/init-agents.md), section "Claude Code compatibility".
+## Report
 
-When this skill references "context files", it means AGENTS.md (and CLAUDE.md if present, as a symlink or an `@AGENTS.md` import).
-
-
-## Monorepos
-
-Read [monorepo.md](./references/monorepo.md) before any `update-*`/`init-*` sweep of a multi-package repo (discovery commands, per-file scoping, context-loading rules). Enumerate targets. Stop and confirm before writing when the sweep would create or rewrite more than 3 files: list the planned targets first (same ask mechanism as in Portability above).
-
-
-## Arguments
-
-Treat these as user-request modifiers: apply when the request contains the flag or equivalent phrasing. All workflows support:
-
-- `--dry-run`: preview changes as a diff, write nothing
-- `--preserve`: keep existing structure, fix inaccuracies only
-- `--minimal`: quick pass, high-level structure only
-- `--thorough`: deep analysis of all files
-
-
-## Backup Handling
-
-Before overwriting, create a unique adjacent backup path with exclusive creation (for example, `mktemp FILE.backup.XXXXXX`). Copy the source bytes into that new path. Report the backup path. If creation or copying fails, stop before overwriting the source. Never replace or auto-delete an existing backup.
-
-
-## Done when
-
-- Every factual claim, command, and path in the edited docs was checked against the current repo, and the Report lists what was inspected and what stayed unexecuted.
-- No stale file path or component name remains: run `grep -n` for each path you touched.
-- The edited file renders in a markdown preview, and any overwritten file has a reported backup path.
-
-## If it fails
-
-Fix the doc, not the check. Stop and report when a command or path cannot be verified, and mark the claim unverified instead of deleting the check. Rerun every check after changing a file. Stop at a CLAUDE.md migration question without an answer; do not migrate.
-
-## Task-specific references
-
-Read the relevant reference before implementing or reviewing the matching behavior:
-
-- For updating or initializing a context file, README, CONTRIBUTING, or API documentation: [documentation-workflows.md](./references/documentation-workflows.md).
-- For trimming, merging, or deleting a repository's Markdown files: [prune-docs.md](./references/prune-docs.md).
-- For selecting durable context, organizing documentation, or editing context-file prose: [context-content-and-writing.md](./references/context-content-and-writing.md). Sentence-level style beyond that belongs to `technical-writing`.
-
-Existing specialized references, when the corresponding topic applies:
-
-- [update-agents.md](./references/update-agents.md).
-- [update-readme.md](./references/update-readme.md).
-- [update-contributing.md](./references/update-contributing.md).
-- [init-agents.md](./references/init-agents.md).
-
-## Report Format
-
-After every operation, display a summary:
-
-```
-[OK] Updated AGENTS.md
-  - Fixed build command (verified: ran `npm run build`)
-  - Added new directory to structure
-  - Backup: AGENTS.md.backup.k3Xa9Q
-
-[OK] Updated README.md
-  - Added installation section (install command inspected, not run)
-
-[--] CONTRIBUTING.md not found (skipped)
-```
+Per file: `[OK] Updated <file>` with each change and how it was verified (ran, inspected, not run) and the backup path, or `[--] <file> not found (skipped)`. Grep every path you touched for stale names before reporting.

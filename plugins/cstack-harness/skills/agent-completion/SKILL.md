@@ -5,42 +5,12 @@ description: Establish whether an agent task actually completed after tool calls
 
 # Agent completion
 
-Name an observable done condition and its authoritative state source before acting.
+Name an observable done condition and where its true state lives before acting.
 
-## Verify
+- Keep requested, attempted, executed, and verified apart. A clean exit or tool acknowledgement proves execution only.
+- After each side effect, inspect the real state (`git status`, re-read the file, an API GET) and run the smallest check that could disprove completion.
+- For a surface that takes outside input, run the hostile-input probes in the cstack plugin's `skills/principle-prove-it-works/SKILL.md` (read the file; it is not model-invoked).
+- Timeouts, partial output, missing artifacts, and contradictory evidence mean incomplete. An edit after a check voids the check.
+- Change the action or check before retrying; after two distinct attempts report blocked or failed.
 
-- Track each important action as requested, attempted, executed, and verified. Keep the four states separate.
-- Inspect the real artifact or external state after each side effect (`git status`, `ls`, a re-read of the file, an API GET). A clean exit, tool acknowledgement, or generated message proves execution only.
-- Run the smallest check that can disprove completion, then read the resulting paths, values, records, or user-visible effect.
-- When the change adds or alters a surface that accepts outside input, drive its real entry point with the hostile-input probes in `principle-prove-it-works` (cstack plugin, `skills/principle-prove-it-works/SKILL.md`; it is not model-invoked, so read the file) before calling it verified.
-- Treat timeout, interruption, partial output, missing artifact, and contradictory evidence as incomplete until resolved.
-
-## Report
-
-- Classify the outcome as verified, partial, blocked, or failed.
-- State the changed paths or resources, the commands or tools actually run, the evidence observed, skipped checks, and remaining risk.
-- Claim a test, deployment, write, merge, upload, or cleanup succeeded only after observing its result.
-
-## Not for
-
-- Explanations or answers with no side effect to check.
-
-## Done when
-
-- Every requested action has a state, and each "verified" claim cites output you observed after the last change.
-- Any edit made after a check invalidates that check; re-run it before reporting.
-
-## If it fails
-
-- Name the failing state (attempted, executed, or verified) and the evidence that contradicts completion.
-- Change the action, input, or check before retrying; do not retry unchanged. Report blocked or failed after two distinct attempts, and keep the done condition fixed.
-
-## Example report
-
-```
-Outcome: partial
-Changed: src/parse.py (verified: `git diff --stat` shows 1 file, +12 -3)
-Ran: `pytest tests/test_parse.py` -> 8 passed
-Skipped: `pytest tests/` full suite (blocked: fixture DB unreachable)
-Risk: <downstream caller> untested
-```
+Report the outcome as verified, partial, blocked, or failed, with changed paths, commands run, evidence seen, skipped checks, and remaining risk.

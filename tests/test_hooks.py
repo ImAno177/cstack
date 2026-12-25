@@ -397,7 +397,7 @@ class HookTests(unittest.TestCase):
 
     def test_model_skill_injects_only_the_rules(self):
         text = self.context(self.run_hook("model-skill.js", {"hook_event_name": "SessionStart", "model": "claude-opus-5-5"}))
-        self.assertIn("## Your habits and the correction", text)
+        self.assertIn("# If you are Claude Opus 5.5", text)
         self.assertIn("Your frontend defaults look alike", text)
         for section in ("## Not for", "## Done when"):
             self.assertNotIn(section, text)
