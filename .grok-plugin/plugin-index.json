@@ -2,7 +2,7 @@
   "version": 1,
   "plugins": {
     "cstack": {
-      "version": "0.11.1",
+      "version": "0.12.0",
       "components": {
         "skills": [
           {
@@ -19,11 +19,11 @@
           },
           {
             "name": "blast-radius",
-            "description": "Find what a change could break outside its diff before it ships, and prove the one fact that makes it safe by running real code. Use for \"what could this break\" or a small diff you do not trust. Not for a quality review of a change or repo (`change-review`) or threats and secrets (`security-audit`)."
+            "description": "Find what a change could break outside its diff before it ships, and prove the one fact that makes it safe by running real code. Use for \"what could this break\" or a small diff you do not trust. Not for a quality review of a change or repo (`change-review`)."
           },
           {
             "name": "change-review",
-            "description": "Review one change (working tree, commit, branch, or PR) or audit a whole repo or folder: correctness, safety, load, untested risk, speed, and what to delete, as a ranked, read-only report. Use for \"review this\", \"review my PR\", \"is this over-engineered\", \"audit this codebase\", or \"what can I delete\". Not for threats or secrets (`security-audit`) or what a change breaks elsewhere (`blast-radius`)."
+            "description": "Review one change (working tree, commit, branch, or PR) or audit a whole repo or folder: correctness, safety, load, untested risk, speed, and what to delete, as a ranked, read-only report. Use for \"review this\", \"review my PR\", \"is this over-engineered\", \"audit this codebase\", or \"what can I delete\". Not for what a change breaks elsewhere (`blast-radius`)."
           },
           {
             "name": "conventional-commit",
@@ -83,7 +83,7 @@
           },
           {
             "name": "interrogate",
-            "description": "Adversarial review where independent adversaries try to break a change or design, and only findings proven by a run survive. Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this\", \"find blind spots\", or \"tear this apart\". Not for routine diff review (use `change-review`) or security-focused audits (use `security-audit`)."
+            "description": "Adversarial review where independent adversaries try to break a change or design, and only findings proven by a run survive. Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this\", \"find blind spots\", or \"tear this apart\". Not for routine diff review (use `change-review`)."
           },
           {
             "name": "ketchup",
@@ -218,10 +218,6 @@
             "description": "Teach the expert words for what the user is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe, when the user cannot name what they want. Not for deepening an already clear prompt; that is sharpen."
           },
           {
-            "name": "security-audit",
-            "description": "Security review of a repository or change: threat model, secrets, dependencies, authentication and authorization, injection, and unsafe data handling, each finding with proof and a fix. Use for \"is this safe\", threat modeling, or pre-release checks. Not for a quality review of a change or repo (`change-review`) or what a change breaks elsewhere (`blast-radius`)."
-          },
-          {
             "name": "sharpen",
             "description": "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen."
           },
@@ -311,7 +307,7 @@
       }
     },
     "cstack-harness": {
-      "version": "0.11.1",
+      "version": "0.12.0",
       "components": {
         "skills": [
           {
@@ -346,7 +342,7 @@
       }
     },
     "cstack-research": {
-      "version": "0.11.1",
+      "version": "0.12.0",
       "components": {
         "skills": [
           {
