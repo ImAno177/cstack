@@ -1,8 +1,9 @@
-"""Fail a change that skips the repository's change rules: a test for code and no new code comments."""
+"""Fail a change that skips the repository's change rules: a test for code, a version bump for plugin content, and no new code comments."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -22,8 +23,21 @@ def changed_files(base: str) -> list[str]:
     return sorted(set(tracked) | set(untracked))
 
 
-def violations(files: list[str]) -> list[str]:
+def catalog_version(ref: str | None) -> str | None:
+    if ref is None:
+        return json.loads((ROOT / ".cstack" / "catalog.json").read_text(encoding="utf-8"))["version"]
+    try:
+        return json.loads(git("show", f"{ref}:.cstack/catalog.json"))["version"]
+    except subprocess.CalledProcessError:
+        return None
+
+
+def violations(files: list[str], base_version: str | None = None, head_version: str | None = None) -> list[str]:
     errors = []
+    plugin_files = [f for f in files if f.startswith("plugins/")]
+    if plugin_files and base_version is not None and base_version == head_version:
+        errors.append(f"plugin content changed ({', '.join(plugin_files[:5])}) but the version in .cstack/catalog.json is still "
+                      f"{head_version}: bump it and run python scripts/build_manifests.py, or installed plugins never update.")
     code = [f for f in files if f.endswith(CODE) and f.startswith(CODE_DIRS) and "/skills/" not in f]
     if code and not any(f.startswith("tests/") for f in files):
         errors.append(f"code changed without a test change ({', '.join(code[:5])}): add or update a test in tests/ that fails without the change.")
@@ -35,7 +49,7 @@ def main() -> int:
     parser.add_argument("--base", default="origin/main", help="git ref to compare against")
     args = parser.parse_args()
     base = git("merge-base", "HEAD", args.base).strip()
-    errors = violations(changed_files(base))
+    errors = violations(changed_files(base), catalog_version(base), catalog_version(None))
     sweep = subprocess.run(["node", str(ROOT / "plugins" / "cstack" / "hooks" / "comment-guard.js"), "--diff", base],
                            cwd=ROOT, capture_output=True, text=True)
     if sweep.returncode:
