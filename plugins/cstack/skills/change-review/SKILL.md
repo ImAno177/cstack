@@ -16,9 +16,9 @@ Review a change like the developer who will be paged when it breaks. Priority: c
 1. **Bug:** wrong result, crash, missed edge case (empty, zero, last item, rounding, time zones), a broken caller, a fix in one caller while the shared function stays broken.
 2. **Risk:** injection, weak randomness, secrets, unchecked user input, swallowed errors, writes out of order or outside a transaction.
 3. **Scale:** check-then-write races, work repeated by every process, unbounded growth, a query per item, O(n^2) on big input, per-process state that must be shared.
-4. **Missing test:** risky new logic (branch, parser, money, security, data writes, bug fix) with no test that fails when it breaks.
+4. **Missing test:** a migration, persistence format, trust or security check, or parser of untrusted input with no test that fails when it breaks, or a gap the repository's own test policy names. Other untested code, such as internal helpers, caches, and performance changes, is not a finding.
 5. **Speed:** big slowdowns are problems; small wins are suggestions.
-6. **Lean:** dead code, unused options, a reimplemented helper (name its path), a new dependency the stdlib covers, one-implementation abstractions, near-copies, a function with unrelated jobs.
+6. **Lean:** duplicate, tautological, or implementation-mirroring tests to delete, dead code, unused options, a reimplemented helper (name its path), a new dependency the stdlib covers, one-implementation abstractions, near-copies, a function with unrelated jobs.
 
 ## 3. Check before you report
 
@@ -29,7 +29,7 @@ Every finding needs a concrete case: this input leads to this wrong result. Re-r
 Plain, short sentences for a reader who has never seen the code. First line: `What this change does:` and two or three sentences. Then numbered findings across three groups, skipping empty ones:
 
 - **Must fix:** bug, security, data loss, breaks at the expected load.
-- **Should fix:** risky untested code, real slowness, duplication, mixed jobs, code that should not exist.
+- **Should fix:** a missing test from item 4, real slowness, duplication, mixed jobs, code that should not exist.
 - **Nice to have:** small speed-ups, shorter forms.
 
 Each finding: bold title with `path:Lstart-end`, then **What this is**, **Problem** (the case), **Fix** (smallest change), **If we skip it**, one or two sentences each. End with `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`, `Lean: -<N> lines possible.` when a lean finding exists, and `Not checked:` for anything that mattered but could not be checked. With no findings: `What this change does:`, then `Looks good. Ship.` and what you checked.

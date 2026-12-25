@@ -2,7 +2,7 @@
   "version": 1,
   "plugins": {
     "cstack": {
-      "version": "0.11.0",
+      "version": "0.11.1",
       "components": {
         "skills": [
           {
@@ -311,7 +311,7 @@
       }
     },
     "cstack-harness": {
-      "version": "0.11.0",
+      "version": "0.11.1",
       "components": {
         "skills": [
           {
@@ -346,7 +346,7 @@
       }
     },
     "cstack-research": {
-      "version": "0.11.0",
+      "version": "0.11.1",
       "components": {
         "skills": [
           {
