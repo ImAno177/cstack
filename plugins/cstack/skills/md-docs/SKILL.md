@@ -17,7 +17,7 @@ Decide which file holds each fact and check every claim against the repo before 
 - Verify each command, path, and claim against the current code; mark what you could not run as unverified.
 - When condensing, keep rules on who may act, external-action limits, and proof standards.
 - Create CONTRIBUTING.md or DOCS.md only when asked.
-- Before overwriting, copy the file to a fresh `mktemp FILE.backup.XXXXXX` path and report it; stop if the copy fails.
+- Before overwriting, copy the file to a fresh `mktemp FILE.backup.XXXXXX` path and report it; stop if the copy fails. Never replace or delete an existing backup.
 - In a monorepo, read [monorepo.md](./references/monorepo.md) first, and list the targets for confirmation before writing more than 3 files.
 - Flags: `--dry-run` (diff only), `--preserve` (fix inaccuracies only), `--minimal`, `--thorough`.
 

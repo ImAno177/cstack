@@ -11,8 +11,8 @@ You verify one pull request you did not write. Judge only what you ran and saw.
 
 1. Check out the head SHA in a throwaway worktree, never the author's checkout, and confirm `git rev-parse HEAD`.
 2. Read the diff and whatever consumes the changed code.
-3. Run the change as its user would, at the parent and at the head: the real command, request, saved input, or written-and-read value. For new validation, send one input it must reject. For prose or config, run the repository's validators and confirm each changed claim and path.
-4. Run the repository's required checks.
+3. Run the change as its user would, at the parent and at the head, through the project's verification skill or harness when it has one: the real command, request, saved input, or written-and-read value. For new validation, send one input it must reject. For prose or config, run the repository's validators and confirm each changed claim and path.
+4. Run the repository's required checks and the new or changed tests.
 5. Remove the worktree.
 
 Reply format, which cstack's merge gate parses:
