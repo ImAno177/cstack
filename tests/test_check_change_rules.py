@@ -24,6 +24,15 @@ class ChangeRuleTests(unittest.TestCase):
         self.assertEqual(violations(["notes/run.py"]), [])
         self.assertEqual(violations([]), [])
 
+    def test_plugin_change_needs_version_bump(self):
+        files = ["plugins/cstack/skills/tdd/SKILL.md"]
+        errors = violations(files, "0.10.0", "0.10.0")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("0.10.0", errors[0])
+        self.assertEqual(violations(files, "0.10.0", "0.11.0"), [])
+        self.assertEqual(violations(["README.md"], "0.10.0", "0.10.0"), [])
+        self.assertEqual(violations(files, None, "0.10.0"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
