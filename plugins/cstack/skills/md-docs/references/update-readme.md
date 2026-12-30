@@ -13,7 +13,7 @@ Target length: `--minimal` 100-200 lines, default 200-400, `--thorough` 400-600.
 
 ## Stack detection
 
-Read name, version, description, license, scripts, and repo URL from the config files. Take the package manager from a verified `packageManager` field, then the lock file; when they disagree, check the repository's scripts and CI before writing commands.
+Read name, version, description, license, dependencies, scripts, and repo URL from the config files. Take the package manager from a verified `packageManager` field, then the lock file; when they disagree, check the repository's scripts and CI before writing commands.
 
 ## Section Order
 
