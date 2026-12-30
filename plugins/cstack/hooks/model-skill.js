@@ -1,9 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const { pluginRoot, run, appendLog } = require('./lib');
+const { pluginRoot, run } = require('./lib');
 
 const table = [
-  [/fable-5-2|mythos-5-2/, 'if-u-are-fable-5-2'],
   [/opus-5-5/, 'if-u-are-opus-5-5'],
   [/haiku-5-5/, 'if-u-are-haiku-5-5'],
   [/gpt-6\.3-astra/, 'if-u-are-gpt-6-3-astra'],
@@ -11,7 +10,7 @@ const table = [
   [/gemini-helium/, 'if-u-are-gemini-helium']
 ];
 
-const aliases = { haiku: 'claude-haiku-5-5', opus: 'claude-opus-5-5', fable: 'claude-fable-5-2' };
+const aliases = { haiku: 'claude-haiku-5-5', opus: 'claude-opus-5-5' };
 const preloaded = /^cstack:(verifier|researcher|implementer)$/;
 
 function skillFor(model) {
@@ -46,14 +45,5 @@ run('model-skill', (input) => {
     .trim();
   const text = `The harness reports your model as ${model}. The cstack skill ${skill} follows; apply it for this session and do not open it again.\n\n${body}`;
   if (text.length > 9500) return null;
-  appendLog('skill-usage.jsonl', {
-    event: input.hook_event_name,
-    session_id: input.session_id,
-    agent_id: input.agent_id,
-    agent_type: input.agent_type,
-    via: 'hook',
-    skill,
-    model
-  });
   return { context: text };
 });

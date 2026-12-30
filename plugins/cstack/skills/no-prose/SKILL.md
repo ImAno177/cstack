@@ -1,6 +1,6 @@
 ---
 name: no-prose
-description: Audit agent-facing text (AGENTS.md, CLAUDE.md, skills, rules, prompts, architecture docs), replace every rule a machine can check with a test, lint, type, or hook, and prune the remaining text by a pre-registered blinded ablation. Use for /no-prose. cstack's prose-guard hook points here when an agent grows agent-facing text.
+description: Audit agent-facing text (AGENTS.md, CLAUDE.md, skills, rules, prompts, architecture docs), replace every rule a machine can check with a test, lint, type, or hook, and prune the remaining text by a pre-registered blinded ablation. Use for /no-prose.
 disable-model-invocation: true
 ---
 

@@ -11,23 +11,17 @@
   "plugins": [
     {
       "name": "cstack",
-      "displayName": "cstack",
-      "description": "Engineering workflow: task playbooks, test-first fixes, review and audit, PR and commit conventions, verification subagents, and enforcement hooks.",
-      "category": "Productivity",
+      "description": "Engineering workflow: task playbooks, test-first fixes, review and audit, PR and commit conventions, verification subagents, and a merge gate that needs a passing verifier.",
       "keywords": ["skills", "engineering", "workflow", "tdd", "code-review", "hooks"]
     },
     {
       "name": "cstack-harness",
-      "displayName": "cstack harness",
       "description": "Building and running agents: harness design, long-run context, completion checks, multi-agent work, tool orchestration, evaluation, and prompt and skill audits.",
-      "category": "Productivity",
       "keywords": ["skills", "agents", "harness", "evaluation", "prompts"]
     },
     {
       "name": "cstack-research",
-      "displayName": "cstack research",
       "description": "Research and ML: literature reviews with verified citations, scientific figures and slides, Kaggle benchmarks, LoRA fine-tuning, and quantization.",
-      "category": "Research",
       "keywords": ["skills", "research", "literature-review", "machine-learning", "kaggle"]
     }
   ]

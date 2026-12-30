@@ -20,24 +20,13 @@ number, command, and link survives.
 
 ## Prove nothing was lost
 
-- From the repository, run this skill's [`scripts/prune_ledger.py`](../scripts/prune_ledger.py) with `--base <ref>`, `<ref>` being the last
-  version before any prune of these files, not only the parent: losses compound across prunes. It lists
-  each removed code span, command, flag, path, number, link, and never/always/only rule that the head
-  tree no longer holds, and one line per deleted file. Restore each item, or say in the PR why it goes or
-  which line owns it now.
-- The ledger cannot see a rule worded without those words. Read every removed imperative sentence too.
+- For every removed sentence, find the fact in the head tree or list it as lost. Check numbers, code
+  spans, and commands first, and compare against the last version before any prune, not only the
+  parent: losses add up across prunes.
+- Rules with no code span go first. Count each removed "never", "only", or "do not" sentence as a fact,
+  and restore a shared rule in every file that had it.
+- Keep description trigger phrases and gotchas learned from a real failure, even ones a model should know.
 - Check every `#anchor`, not only paths: a renamed heading breaks inbound links silently.
 - A documentation-only change runs the Markdown gate, not unit tests or a build.
-- Give an independent verifier the ledger output and the base ref, and have it repeat the fact and anchor
-  checks on the head SHA. Restore what it reports and re-verify.
-
-## What past prunes lost
-
-- Rules without a code span go first: "do not guess your model", "never commit to the default branch",
-  "run the new or changed tests". Treat each removed "never", "only", and "do not" as a fact.
-- A rule shared by sibling files is restored in every sibling, or it survives in some and not others.
-- Description trigger phrases route the skill; keep each one, or move it into the description that now
-  owns the case.
-- Keep gotchas learned from a real failure (a host bug, an error and its fix, a shell quirk) even when a
-  model should know them. A pruned one comes back as an issue.
-- Prune one file group per PR, so the ledger and the verifier's notes stay short enough to read in full.
+- Have an independent verifier repeat the fact and anchor checks on the head SHA. Restore what it
+  reports and re-verify.

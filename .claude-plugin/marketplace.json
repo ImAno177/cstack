@@ -12,7 +12,7 @@
     {
       "name": "cstack",
       "source": "./plugins/cstack",
-      "description": "Engineering workflow: task playbooks, test-first fixes, review and audit, PR and commit conventions, verification subagents, and enforcement hooks.",
+      "description": "Engineering workflow: task playbooks, test-first fixes, review and audit, PR and commit conventions, verification subagents, and a merge gate that needs a passing verifier.",
       "version": "0.13.0",
       "author": {
         "name": "ImAno177",
