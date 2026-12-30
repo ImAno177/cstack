@@ -33,3 +33,4 @@ For every category: bound the search to the author and a window around the merge
 
 - Probe schemas before trusting a table name, time-bound every query to about 30 days either side of the merge, and prefer typed models over raw event tables.
 - Useful queries: daily usage of the relevant event across the merge (a step from zero suggests the feature); the p99 of a property before the PR (matching a threshold constant suggests where the number came from); flag exposure by variant; query history for migrations and backfills. Hand a model's git history back to the source-control investigator.
+- Report compact summaries (counts, percentiles, first and last seen), not raw rows. Properties drift: a column on today's model may not have existed when the target was written, and a table you never confirmed exists proves nothing.
