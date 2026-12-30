@@ -1,6 +1,6 @@
 # Third-party skill sources
 
-The root `LICENSE` describes code maintained by cstack. Adapted third-party content keeps its upstream license notice below or in the skill folder (for example `plugins/cstack-research/skills/scientific-slides/LICENSE`).
+The root `LICENSE` describes code maintained by cstack. Adapted third-party content keeps its upstream license notice below or in the skill folder.
 
 ## pstack
 
@@ -33,10 +33,6 @@ SOFTWARE.
 ## Anthropic skills
 
 `plugins/cstack-harness/skills/prompt-audit` and `plugins/cstack-harness/skills/prompt-audit/references/harness-audit.md` are adapted from the `prompt-audit` and `harness-audit` guides in the same repository's `claude-api` skill (commit c82f95b), released under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); cstack rewrites them in host-neutral terms and drops the Claude API specifics.
-
-## K-Dense scientific skills
-
-`plugins/cstack-research/skills/scientific-slides` and `plugins/cstack-research/skills/scientific-visualization` are adapted from [K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) under the MIT License; `scientific-slides/LICENSE` carries the notice.
 
 ## md-docs
 

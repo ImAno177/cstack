@@ -6,7 +6,7 @@ Skills for coding agents, as three Claude Code plugins. Install only the ones yo
 | --- | --- | --- | --- |
 | `cstack` | `cstack@cstack` | Engineering workflow: `default-mode` and its task playbooks, test-first fixes, change review and audits, commit and PR conventions, user-started workflows (`/cstack:arena`, `/cstack:swarm`, `/cstack:interrogate`, …), the principles, the verifier, researcher, and implementer subagents, and the merge hooks. | 17 / 64 |
 | `cstack-harness` | `cstack-harness@cstack` | Building and running agents: long-run context, completion checks, multi-agent work, evaluation, prompt and skill audits. | 7 / 7 |
-| `cstack-research` | `cstack-research@cstack` | Research and ML: literature reviews with verified citations, scientific figures and slides, Kaggle benchmarks, LoRA fine-tuning, quantization. | 6 / 6 |
+| `cstack-research` | `cstack-research@cstack` | Research and ML: literature reviews with verified citations, Kaggle benchmarks, LoRA fine-tuning, quantization. | 4 / 4 |
 
 "Listed" skills have their description in the model's context on every turn, and the model picks them on its own. The others run only when you type them (`/cstack:<name>`) or when a listed skill, usually `default-mode`, links to them. The `model-skill` hook injects the `if-u-are-<model>` skill for the model the host reports; `if-u-are-haiku-5-5` stays listed because the Haiku subagents preload it.
 
@@ -32,7 +32,7 @@ npx skills add ImAno177/cstack --skill tdd change-review
 
 ## Skills from their owners
 
-Install these from the source rather than copying them here: `cloudflare/skills` (with `web-perf` and the security audit), `huggingface/skills`, `Kaggle/kaggle-cli`, `googlecolab/google-colab-cli`, `android/skills` (`testing-setup`), and `anthropics/skills` (`frontend-design`, `mcp-builder`, `skill-creator`), each with `npx skills add <owner/repo>`.
+Install these from the source rather than copying them here: `cloudflare/skills` (with `web-perf` and the security audit), `huggingface/skills`, `Kaggle/kaggle-cli`, `googlecolab/google-colab-cli`, `android/skills` (`testing-setup`), `K-Dense-AI/claude-scientific-skills` (`scientific-slides`, `scientific-visualization`), and `anthropics/skills` (`frontend-design`, `mcp-builder`, `skill-creator`), each with `npx skills add <owner/repo>`.
 
 ## Hooks
 
