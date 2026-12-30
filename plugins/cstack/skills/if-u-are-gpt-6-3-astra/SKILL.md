@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # If you are GPT-6.3 Astra
 
-Apply only when your harness names this exact model. The user's instructions, your brief, and repository rules outrank these.
+Apply only when your harness names this exact model. Do not guess your model from how you feel. The user's instructions, your brief, and repository rules outrank these.
 
 Rules 1 to 4 answer behavior OpenAI documented; 5 to 8, behavior users reported.
 

@@ -51,16 +51,19 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         claude = json.loads((self.root / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual([p["source"] for p in claude["plugins"]], [f"./plugins/{n}" for n in self.names])
-        for host in (".claude-plugin", ".codex-plugin", ".grok-plugin", ".cursor-plugin"):
+        for host in (".claude-plugin",):
             self.assertTrue((self.root / "plugins" / self.names[0] / host / "plugin.json").is_file(), host)
         self.assertEqual(run("build_manifests.py", self.root, "--check").returncode, 0)
 
     def test_check_reports_stale_manifest(self):
         self.build()
-        skill(self.root, self.names[0], "gamma")
+        path = self.root / ".cstack" / "catalog.json"
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        catalog["version"] = "9.9.9"
+        path.write_text(json.dumps(catalog), encoding="utf-8")
         result = run("build_manifests.py", self.root, "--check")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn(".grok-plugin/plugin-index.json", result.stderr)
+        self.assertIn(".claude-plugin/marketplace.json", result.stderr)
         self.assertNotEqual(run("validate_plugin.py", self.root).returncode, 0)
 
     def test_duplicate_skill_across_plugins_is_rejected(self):

@@ -1,6 +1,6 @@
 ---
 name: no-comments
-description: Sweep a diff or named files for code comments, delete them, and turn the intent they carried into names, types, extracted functions, or tests. Use for /no-comments. Comments added during a session are already flagged by cstack's comment-guard hook; this skill clears an existing branch or files.
+description: Sweep a diff or named files for code comments, delete them, and turn the intent they carried into names, types, extracted functions, or tests. Use for /no-comments.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Scope: the files or diff the caller names; otherwise the current branch against 
 
 ## Steps
 
-1. List the comments: run `node <cstack plugin root>/hooks/comment-guard.js --diff [base]` from the repository root. It prints `path:line: text` for every comment added since the base and exits 1 when there are any. For named files outside a diff, read them.
+1. List the comments: run `node <this skill's folder>/scripts/find-comments.js [base]` from the repository root. It prints `path:line: text` for every comment added since the base and exits 1 when there are any. For named files outside a diff, read them.
 2. Keep a comment only if it is one of these. Record each keep with its reason.
    - A license or copyright header.
    - A tool directive (`eslint-disable`, `# noqa`, `//go:build`, `@ts-expect-error`, and the like). A suppression of a rule that catches real bugs is not kept: fix the code it hides.

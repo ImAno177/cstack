@@ -14,8 +14,7 @@ This file is for people changing this repository. Users install the plugins unde
 3. Write the description in the third person: what the skill does, when to use it, and when to use a named sibling instead. At most 1,024 characters. When it overlaps a listed skill, add both to an `overlap_groups` entry.
 4. Keep the entrypoint under `max_entry_lines` lines. Move detail to `references/` one level deep and deterministic steps to `scripts/`.
 5. Link only to files inside the same plugin. Name a skill from another plugin in text, with its plugin, instead of linking to it.
-6. Run `python scripts/build_manifests.py`, because the Grok index lists every skill description.
-7. Before you claim the skill helps, run a real task with and without it.
+6. Before you claim the skill helps, run a real task with and without it.
 
 Do not copy another project's published skills into this repository. Link to them from the README instead. A skill adapted from another project keeps its license notice in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) or in the skill folder.
 

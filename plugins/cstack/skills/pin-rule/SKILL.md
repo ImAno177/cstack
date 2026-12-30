@@ -5,10 +5,9 @@ description: Pin a rule the user states in chat so it survives context compactio
 
 # Pin a rule
 
-cstack's `standing-rules` hook re-injects pinned rules at session start, after compaction, into subagents, and every few prompts, so they survive what conversation text does not.
+The host reloads `CLAUDE.md` at session start and after compaction, so a rule written there survives what conversation text does not.
 
 1. Restate the rule as one actionable line with scope, reason, and any exception, in positive form ("ask before deleting files under `data/`").
-2. Write to `.claude/pinned-rules.md` for this project, or `~/.claude/pinned-rules.md` for all projects.
-3. Replace a rule it supersedes; add no duplicates. Append it as one `- ` line.
-4. Keep the file under 2,000 characters (the hook truncates past that); ask which rule to drop if needed.
-5. Quote the pinned line and path to the user. If you cannot write the file, give them both.
+2. Add it to the project's `CLAUDE.md` (or the file it imports, such as `AGENTS.md`), or to `~/.claude/CLAUDE.md` for all projects.
+3. Replace a rule it supersedes; add no duplicates.
+4. Quote the line and path to the user. If you cannot write the file, give them both.

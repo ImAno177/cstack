@@ -43,11 +43,6 @@ function run(name, handler) {
   });
 }
 
-function sessionKey(input) {
-  const raw = `${input.session_id || 'nosession'}-${input.agent_id || 'main'}`;
-  return raw.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 160);
-}
-
 function readJson(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -63,32 +58,9 @@ function writeJson(file, value) {
   fs.renameSync(tmp, file);
 }
 
-function sessionState(input, kind) {
-  const file = path.join(dataDir, 'sessions', `${sessionKey(input)}.${kind}.json`);
-  return { file, state: readJson(file, {}) };
-}
-
-function appendLog(name, record) {
-  const dir = path.join(dataDir, 'logs');
-  fs.mkdirSync(dir, { recursive: true });
-  fs.appendFileSync(path.join(dir, name), JSON.stringify({ ts: new Date().toISOString(), ...record }) + '\n');
-}
-
-const codeExt = /\.(c|cc|cpp|cs|cjs|cts|dart|ex|exs|go|gradle|h|hpp|java|js|jsx|kt|kts|lua|m|mjs|mts|php|ps1|py|rb|rs|scala|sh|svelte|swift|ts|tsx|vue|zig)$/i;
-
-function projectDir(input) {
-  return process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
-}
-
-function inProject(file, input) {
-  const root = path.resolve(projectDir(input));
-  const rel = path.relative(root, path.resolve(root, file));
-  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
-}
-
 function shellCommand(input) {
   const ti = input.tool_input || {};
   return String(ti.command || ti.cmd || '');
 }
 
-module.exports = { pluginRoot, dataDir, run, sessionState, writeJson, readJson, appendLog, shellCommand, codeExt, projectDir, inProject };
+module.exports = { pluginRoot, dataDir, run, writeJson, readJson, shellCommand };

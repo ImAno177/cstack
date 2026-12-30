@@ -50,7 +50,7 @@ def main() -> int:
     args = parser.parse_args()
     base = git("merge-base", "HEAD", args.base).strip()
     errors = violations(changed_files(base), catalog_version(base), catalog_version(None))
-    sweep = subprocess.run(["node", str(ROOT / "plugins" / "cstack" / "hooks" / "comment-guard.js"), "--diff", base],
+    sweep = subprocess.run(["node", str(ROOT / "plugins" / "cstack" / "skills" / "no-comments" / "scripts" / "find-comments.js"), base],
                            cwd=ROOT, capture_output=True, text=True)
     if sweep.returncode:
         errors.append("code comments added; say it with names, types, or tests, or keep only a license, tool directive, "

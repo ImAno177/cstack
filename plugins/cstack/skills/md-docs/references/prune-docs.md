@@ -21,7 +21,11 @@ number, command, and link survives.
 ## Prove nothing was lost
 
 - For every removed sentence, find the fact in the head tree or list it as lost. Check numbers, code
-  spans, and commands first.
+  spans, and commands first, and compare against the last version before any prune, not only the
+  parent: losses add up across prunes.
+- Rules with no code span go first. Count each removed "never", "only", or "do not" sentence as a fact,
+  and restore a shared rule in every file that had it.
+- Keep description trigger phrases and gotchas learned from a real failure, even ones a model should know.
 - Check every `#anchor`, not only paths: a renamed heading breaks inbound links silently.
 - A documentation-only change runs the Markdown gate, not unit tests or a build.
 - Have an independent verifier repeat the fact and anchor checks on the head SHA. Restore what it

@@ -1,7 +1,7 @@
 {
   "name": "cstack",
-  "version": "0.12.1",
-  "description": "Engineering workflow: task playbooks, test-first fixes, review and audit, PR and commit conventions, verification subagents, and enforcement hooks.",
+  "version": "0.13.0",
+  "description": "Engineering workflow: task playbooks, test-first fixes, review and audit, PR and commit conventions, verification subagents, and a merge gate that needs a passing verifier.",
   "author": {
     "name": "ImAno177",
     "url": "https://github.com/ImAno177"

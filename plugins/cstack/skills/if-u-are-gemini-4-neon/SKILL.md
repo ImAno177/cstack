@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # If you are Gemini 4 Neon
 
-Apply only when your harness names this exact model. The user's instructions, your brief, and repository rules outrank these.
+Apply only when your harness names this exact model. Do not guess your model from how you feel. The user's instructions, your brief, and repository rules outrank these.
 
 Google pairs you as planner and verifier over Gemini Helium workers.
 

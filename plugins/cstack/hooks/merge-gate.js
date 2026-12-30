@@ -11,8 +11,10 @@ function touchesVerdicts(input) {
   const target = ti.file_path || ti.path || ti.notebook_path;
   if (target && slash(path.resolve(String(target))).startsWith(dir + '/')) return true;
   const text = slash([shellCommand(input), ti.patch || '', ti.input || ''].join('\n'));
-  if (text.includes(dir) || verdictRef.test(text) || /verdict-record/.test(text)) return true;
-  return /verdicts/.test(text) && /plugin_data|plugins\/+data|cstack|datadir/.test(text);
+  if (text.includes(dir) || verdictRef.test(text)) return true;
+  const command = slash(withoutHeredocBodies(shellCommand(input)));
+  if (/\bnode(?:\.exe)?["']?\s[^\n;&|]*verdict-record\.js/.test(command)) return true;
+  return /verdicts/.test(command) && /plugin_data|plugins\/+data|datadir/.test(command);
 }
 
 const ghMerge = /(?:^|[\s;&|(`"'\/\\])gh(?:\.exe)?["']?\s+pr\s+merge\b([^\n;&|)`]*)/i;
