@@ -35,7 +35,7 @@ The goal is a complete coverage map; document a null result rather than skipping
 
 Classify by server name, instructions, and tool names. Use a two-category server's primary evidence and note the ambiguity in the coverage map.
 
-Start one investigator per category that has a source, all together, each owning exactly one tool or MCP server. Each investigator's prompt is [references/investigator-prompt.md](references/investigator-prompt.md) filled in, plus the category playbook from `references/sources/` adapted from [references/source-playbook.md](references/source-playbook.md), plus `references/sources/incident-postmortem.md` when the target looks defensive (null checks, retries, timeouts, rate limits, feature flags, OOM handlers), plus the anchor and the user's question. A fast model suits investigators.
+Start one investigator per category that has a source, all together, each owning exactly one tool or MCP server. Each investigator's prompt is [references/investigator-prompt.md](references/investigator-prompt.md) filled in, plus its category section of [references/source-playbook.md](references/source-playbook.md) (with `references/sources/incident-postmortem.md` when the target looks defensive), plus the anchor and the user's question. A fast model suits investigators.
 
 What each category is best at surfacing: source control, implementation-time rationale from review; tickets, the product or business forcing function; docs, design rationale written before the code; chat, deliberation that never reached a doc; observability, the runtime reality behind timeouts, retries, and limits; error tracking, the exceptions that motivated defensive code; analytics, the data behind flags, experiments, and "where did this number come from".
 
