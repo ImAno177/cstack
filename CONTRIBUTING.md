@@ -35,6 +35,8 @@ python -m unittest discover -s tests -p 'test_*.py'
 python scripts/check_change_rules.py --base origin/main
 ```
 
+A change that trims or deletes Markdown also runs `python plugins/cstack/skills/md-docs/scripts/prune_ledger.py --base origin/main` and accounts for each line it prints in the PR.
+
 `check_change_rules.py` fails a change that changes code without a test or adds code comments. Git history is the change log. The validators' messages name the fix for every other rule.
 
 The Python dependency is `pyyaml`; the hook tests need Node.js. Run `claude plugin validate plugins/<plugin>` when Claude Code is installed.

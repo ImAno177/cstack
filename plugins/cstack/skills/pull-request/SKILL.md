@@ -17,4 +17,4 @@ metadata:
 
 To edit a PR on `gh` older than 2.82.1, or when `gh pr edit` fails with "Projects (classic) is being deprecated", use `gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -f title='<title>' -F body=@"$BODY"`.
 
-If the PR already exists, edit it instead of opening another. After two failed attempts, stop and report the exact `gh` error.
+If the PR already exists, edit it instead of opening another. After two failed attempts, stop and report the exact `gh` error. Never paste tokens into commands.
