@@ -20,7 +20,7 @@ Do not copy another project's published skills into this repository. Link to the
 
 ## Add a plugin
 
-Add an entry to `.cstack/catalog.json`, create `plugins/<name>/skills/`, and run `python scripts/build_manifests.py`. `validate_plugin.py` fails when the catalog and the `plugins/` folders disagree.
+Add an entry to `.cstack/catalog.json`, create `plugins/<name>/skills/`, and run `python scripts/build_manifests.py`. Everything an installed plugin needs lives in its `plugins/<name>/` folder, because hosts copy only that folder. `validate_plugin.py` fails when the catalog and the `plugins/` folders disagree.
 
 ## Validate before a pull request
 

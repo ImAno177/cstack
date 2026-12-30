@@ -19,7 +19,7 @@ claude plugin install cstack-harness@cstack
 claude plugin install cstack-research@cstack
 ```
 
-Claude Code updates a plugin only when its version changes. Turn on auto-update for `cstack` under `/plugin`, Marketplaces, or run `claude plugin marketplace update cstack` and `claude plugin update cstack@cstack`.
+Claude Code updates a plugin only when its version changes, and third-party marketplaces do not auto-update by default. Turn on auto-update for `cstack` under `/plugin`, Marketplaces, or run `claude plugin marketplace update cstack` and `claude plugin update cstack@cstack`.
 
 Skills load as `/cstack:<skill>`, and subagents as `cstack:verifier`, `cstack:researcher`, and `cstack:implementer`. Plugins do not load instruction files; to use `AGENTS.md` everywhere, add `@~/.claude/plugins/marketplaces/cstack/AGENTS.md` to `~/.claude/CLAUDE.md`.
 
