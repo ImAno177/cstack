@@ -11,28 +11,9 @@ Generate or refresh README.md based on codebase analysis.
 
 Target length: `--minimal` 100-200 lines, default 200-400, `--thorough` 400-600.
 
-## Language/Stack Detection
+## Stack detection
 
-| Signal | Stack |
-|--------|-------|
-| `package.json` | Node.js / TypeScript / JavaScript |
-| `pyproject.toml`, `setup.py` | Python |
-| `composer.json` | PHP |
-| `*.pine` files | PineScript |
-| `*.sh`, `Makefile` | Bash / Shell |
-
-**Extract from config files:** name, version, description, license, dependencies, scripts, repo URL.
-
-**Prefer verified `packageManager` configuration, then detect from lock files:**
-- `package-lock.json` → npm
-- `pnpm-lock.yaml` → pnpm
-- `yarn.lock` → yarn
-- `bun.lock` or legacy `bun.lockb` → bun
-- `composer.lock` → composer
-- `uv.lock` → uv
-- `poetry.lock` → poetry
-
-If configuration and lock files disagree, inspect repository scripts and CI to establish the active package manager before writing commands.
+Read name, version, description, license, scripts, and repo URL from the config files. Take the package manager from a verified `packageManager` field, then the lock file; when they disagree, check the repository's scripts and CI before writing commands.
 
 ## Section Order
 
@@ -57,15 +38,6 @@ If configuration and lock files disagree, inspect repository scripts and CI to e
 7. Scripts / Commands
 8. Project Structure (`--thorough` only)
 9. License
-
-**PineScript indicators/strategies:**
-
-1. Title
-2. Description (what it measures/trades)
-3. Inputs and parameters
-4. Usage (how to add to TradingView chart)
-5. Logic overview
-6. Alerts (if applicable)
 
 ## Section Guidelines
 
