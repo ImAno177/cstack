@@ -12,7 +12,7 @@ metadata:
 1. Commit with `conventional-commit`. Work on a task branch `<type>/<topic>` (e.g. `fix/merge-gate-sha`) holding only this task's commits, or the branch the host assigned. If behind the base, merge it in; never force-push.
 2. Read `git log <base>..HEAD` and `git diff <base>...HEAD` in full.
 3. Fill the repository's PR template if it has one. Otherwise write, in order: what changed and why in one paragraph; `Scope:` what it leaves out; `Blast radius:` what else could break, with `file:line`; `Verification:` the commands run and results. No `Test plan` heading, checkbox lists, or diff recap. Run `unslop` on it and add any attribution line the host requires.
-4. Write the body to a file, `git push -u origin HEAD`, then `gh pr create --title "<type>(<scope>): <subject>" --body-file "$BODY"`, not as a draft. One concern per PR.
+4. Write the body to a file, `git push -u origin HEAD`, then `gh pr create --title "<type>(<scope>): <subject>" --body-file "$BODY"`, not as a draft. Bundle small changes into one PR so it is verified once.
 5. Confirm with `gh pr view --json url,title,body,isDraft` and post the URL. Opening a PR does not authorize merging it.
 
 To edit a PR on `gh` older than 2.82.1, or when `gh pr edit` fails with "Projects (classic) is being deprecated", use `gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -f title='<title>' -F body=@"$BODY"`.
