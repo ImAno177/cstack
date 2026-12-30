@@ -63,6 +63,8 @@ The principle skills behind these playbooks are indexed, with when to apply each
 - Cleanup: list what exists, verify merges on the remote, then delete. Never remove a worktree or branch you did not create in this session without listing it first.
 - In a repository with submodules, never `git commit -a`; stage paths explicitly.
 - Ask before installing tools outside the project's own dependency manager.
+- Run emulators, browsers, and simulators headless unless the user wants to watch. When the task ends, stop the emulators, servers, and daemons you started.
+- While iterating, run only the module or tests the change reaches, and the full gate once before landing. A documentation-only change skips builds and unit tests.
 - Write generated files with the repository's line endings.
 
 ## Finish
